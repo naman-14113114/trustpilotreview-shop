@@ -17,7 +17,7 @@ import {
   type ToothbrushGuideProduct,
 } from "./toothbrushGuides";
 
-export const MIROOOO_URL = "https://www.trymiroooo.com/products/miroooo-x2";
+export const MIROOOO_URL = "https://www.trymiroooo.com/products/miroooo-x2?market=intl";
 
 export type ToothbrushGuideSlugUS =
   | "miroooo-vs-oral-b-io6-us"

@@ -12201,3 +12201,25 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `pnpm --filter @trustpilotreview/site build`: Passed cleanly; 114/114 static pages generated successfully via Next.js Turbopack.
 - **Commit & Deployment**:
   - Clean commit and pushed directly to `origin/main`.
+
+
+## 2026-11-27 — Market-Aware Default Country Selection for Trymiroooo Outbound Links (AU & US)
+- **User Intent & Scope**:
+  - Direct user trigger: "Open AU and US selected by defalut if user goes from AU open AU country sleeted in trymiroooo"
+  - Strict Scope Lock: Confined strictly to brush outbound CTAs, datasets, and exit modals in `trustpilotreview-shop`.
+- **Changes Implemented**:
+  1. `ElectricToothbrushesAdvertorial.tsx`:
+     - In `handleOutboundClick`, dynamically attaches `market=au&country=AU` for AU pages, and `market=intl&country=US` for US pages to all outbound URLs directed to `www.trymiroooo.com`.
+     - In `PackagePanel`, updated all 3 free gift cards (Travel Case, Wall-Mounted Storage, Free Brush Heads) and the main package CTA to use market-aware `mirooooTargetUrl` with active click attribution.
+     - Updated the `DentistVerdict` CTA and sticky mobile bottom CTA to point to `mirooooTargetUrl`.
+  2. `apps/site/src/data/toothbrushes.ts`:
+     - Set `ctaUrl` and `sourceLinks[0].href` in `MIROOOO_X_DATASET_AU` to `https://www.trymiroooo.com/products/miroooo-x2?market=au`.
+     - Set `ctaUrl` and `sourceLinks[0].href` in `MIROOOO_X_DATASET_US` to `https://www.trymiroooo.com/products/miroooo-x2?market=intl`.
+  3. `apps/site/src/data/toothbrushGuidesAU.ts` & `toothbrushGuidesUS.ts`:
+     - Updated `MIROOOO_URL` to `https://www.trymiroooo.com/products/miroooo-x2?market=au` (AU) and `https://www.trymiroooo.com/products/miroooo-x2?market=intl` (US).
+  4. Exit Popup Scripts (`apps/site/public/assets/miroooo-x-electric-toothbrush-exit-popup.js` & root mirror):
+     - Dynamically appends `&market=au&country=AU` on AU routes and `&market=intl&country=US` on US routes to the exit popup CTA URL.
+- **Verification Completed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: 0 errors.
+  - `pnpm --filter @trustpilotreview/site build`: 114/114 static pages generated with 0 errors.
+  - Live probe on `https://www.trymiroooo.com/products/miroooo-x2?market=au` confirmed `market: au`, `lang: en-AU`, and `A$129` pricing loaded by default.

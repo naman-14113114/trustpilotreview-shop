@@ -137,6 +137,8 @@ export const MIROOOO_X2_DATASET = MIROOOO_X_DATASET;
 
 export const MIROOOO_X_DATASET_US: RankedToothbrushProduct = {
   ...MIROOOO_X_DATASET,
+  ctaUrl: "https://www.trymiroooo.com/products/miroooo-x2?market=intl",
+  sourceLinks: [{ label: "Official Miroooo Brush X2 product page", href: "https://www.trymiroooo.com/products/miroooo-x2?market=intl" }],
   imageAlt: "Miroooo Brush X2 Sonic Electric Toothbrush with Precision Bristle Heads & 45° Bass Sweep - #1 Ranked Electric Toothbrush US 2026",
   price: "$85",
   compareAt: "$179",
@@ -189,6 +191,8 @@ export const MIROOOO_X2_DATASET_US = MIROOOO_X_DATASET_US;
 
 export const MIROOOO_X_DATASET_AU: RankedToothbrushProduct = {
   ...MIROOOO_X_DATASET,
+  ctaUrl: "https://www.trymiroooo.com/products/miroooo-x2?market=au",
+  sourceLinks: [{ label: "Official Miroooo Brush X2 product page", href: "https://www.trymiroooo.com/products/miroooo-x2?market=au" }],
   imageAlt: "Miroooo Brush X2 Sonic Electric Toothbrush with Precision Bristle Heads & 45° Bass Sweep - #1 Ranked Electric Toothbrush AU 2026",
   price: "$129",
   compareAt: "$259",

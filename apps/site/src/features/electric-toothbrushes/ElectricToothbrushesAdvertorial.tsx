@@ -116,6 +116,14 @@ function handleOutboundClick(
         destination.searchParams.set("utm_campaign", campaignName);
       }
 
+      if (market === "au") {
+        destination.searchParams.set("market", "au");
+        destination.searchParams.set("country", "AU");
+      } else if (market === "us") {
+        destination.searchParams.set("market", "intl");
+        destination.searchParams.set("country", "US");
+      }
+
       event.currentTarget.href = destination.toString();
 
       const trackingWindow = window as TrackingWindow;
@@ -327,10 +335,18 @@ function RankRibbon({
 function PackagePanel({
   loadingTarget,
   setLoadingTarget,
+  market = "uk",
 }: {
   loadingTarget: string | null;
   setLoadingTarget: (target: string) => void;
+  market?: "uk" | "us" | "au";
 }) {
+  const mirooooTargetUrl =
+    market === "au"
+      ? "https://www.trymiroooo.com/products/miroooo-x2?market=au"
+      : market === "us"
+      ? "https://www.trymiroooo.com/products/miroooo-x2?market=intl"
+      : "https://www.trymiroooo.com/products/miroooo-x2";
   return (
     <motion.div
       initial={false}
@@ -369,9 +385,12 @@ function PackagePanel({
               FREE
             </div>
             <a
-              href="https://www.trymiroooo.com/products/miroooo-x2"
+              href={mirooooTargetUrl}
               rel="noopener noreferrer sponsored"
               aria-label="View the Miroooo Brush X2 package with Luxury Travel Case"
+              onClick={(event) =>
+                handleOutboundClick(event, setLoadingTarget, "miroooo-package-case", market)
+              }
               className="block relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <img
@@ -396,9 +415,12 @@ function PackagePanel({
               FREE
             </div>
             <a
-              href="https://www.trymiroooo.com/products/miroooo-x2"
+              href={mirooooTargetUrl}
               rel="noopener noreferrer sponsored"
               aria-label="View the Miroooo Brush X2 package with Wall-Mounted Storage"
+              onClick={(event) =>
+                handleOutboundClick(event, setLoadingTarget, "miroooo-package-dock", market)
+              }
               className="block relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <img
@@ -423,9 +445,12 @@ function PackagePanel({
               FREE
             </div>
             <a
-              href="https://www.trymiroooo.com/products/miroooo-x2"
+              href={mirooooTargetUrl}
               rel="noopener noreferrer sponsored"
               aria-label="View the Miroooo Brush X2 package with Free Brush Heads"
+              onClick={(event) =>
+                handleOutboundClick(event, setLoadingTarget, "miroooo-package-heads", market)
+              }
               className="block relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               <img
@@ -443,11 +468,12 @@ function PackagePanel({
         </div>
 
         <OfficialButton
-          href="https://www.trymiroooo.com/products/miroooo-x2"
+          href={mirooooTargetUrl}
           targetId="miroooo-package-panel"
           loadingTarget={loadingTarget}
           setLoadingTarget={setLoadingTarget}
           testId="miroooo-cta-package"
+          market={market}
           className="w-full !bg-blue-600 hover:!bg-blue-700 !shadow-blue-600/30 !border-2 !border-blue-500"
         >
           Check Availability
@@ -698,6 +724,7 @@ function ProductCard({
             <PackagePanel
               loadingTarget={loadingTarget}
               setLoadingTarget={setLoadingTarget}
+              market={market}
             />
           )}
 
@@ -1356,6 +1383,12 @@ export default function ElectricToothbrushesAdvertorial({
     formatMarketDate(new Date(), market),
   );
   const [loadingTarget, setLoadingTarget] = useState<string | null>(null);
+  const mirooooTargetUrl =
+    market === "au"
+      ? "https://www.trymiroooo.com/products/miroooo-x2?market=au"
+      : market === "us"
+      ? "https://www.trymiroooo.com/products/miroooo-x2?market=intl"
+      : "https://www.trymiroooo.com/products/miroooo-x2";
 
   const displayProducts: RankedProduct[] =
     guide && guide.products && guide.products.length > 0
@@ -1593,7 +1626,7 @@ export default function ElectricToothbrushesAdvertorial({
                 </div>
 
                 <OfficialButton
-                  href="https://www.trymiroooo.com/products/miroooo-x2"
+                  href={mirooooTargetUrl}
                   targetId="verdict-cta"
                   loadingTarget={loadingTarget}
                   setLoadingTarget={setLoadingTarget}
@@ -1615,7 +1648,7 @@ export default function ElectricToothbrushesAdvertorial({
       {/* Sticky Mobile CTA */}
       <div className="fixed bottom-0 left-0 right-0 p-3 bg-white border-t border-slate-200 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-50 md:hidden flex items-center justify-center">
         <a
-          href="https://www.trymiroooo.com/products/miroooo-x2"
+          href={mirooooTargetUrl}
           rel="noopener noreferrer sponsored"
           data-testid="mobile-sticky-cta"
           onClick={(event) =>
