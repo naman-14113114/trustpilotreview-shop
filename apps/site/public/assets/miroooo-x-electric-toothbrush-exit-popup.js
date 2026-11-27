@@ -13,13 +13,49 @@
     "/miroooo-vs-philips-sonicare",
     "/miroooo-vs-suri",
     "/most-durable-electric-toothbrush-uk-2026",
-    "/why-switch-from-legacy-electric-toothbrushes-uk"
+    "/why-switch-from-legacy-electric-toothbrushes-uk",
+    "/best-electric-toothbrush-us-2026",
+    "/best-battery-life-electric-toothbrush-us-2026",
+    "/best-electric-toothbrush-for-braces-us-2026",
+    "/best-electric-toothbrush-for-sensitive-teeth-us-2026",
+    "/best-lightweight-electric-toothbrush-us-2026",
+    "/best-quiet-electric-toothbrush-us-2026",
+    "/best-travel-electric-toothbrush-us-2026",
+    "/miroooo-brush-x-us-review-2026",
+    "/miroooo-vs-oral-b-io3-us",
+    "/miroooo-vs-oral-b-io6-us",
+    "/miroooo-vs-philips-sonicare-us",
+    "/miroooo-vs-suri-us",
+    "/most-durable-electric-toothbrush-us-2026",
+    "/why-switch-from-legacy-electric-toothbrushes-us",
+    "/best-electric-toothbrush-au-2026",
+    "/best-battery-life-electric-toothbrush-au-2026",
+    "/best-electric-toothbrush-for-braces-au-2026",
+    "/best-electric-toothbrush-for-sensitive-teeth-au-2026",
+    "/best-lightweight-electric-toothbrush-au-2026",
+    "/best-quiet-electric-toothbrush-au-2026",
+    "/best-travel-electric-toothbrush-au-2026",
+    "/miroooo-brush-x-au-review-2026",
+    "/miroooo-vs-oral-b-io3-au",
+    "/miroooo-vs-oral-b-io6-au",
+    "/miroooo-vs-philips-sonicare-au",
+    "/miroooo-vs-suri-au",
+    "/most-durable-electric-toothbrush-au-2026",
+    "/why-switch-from-legacy-electric-toothbrushes-au"
   ];
 
   var STORAGE_KEY = "miroooo_x_exit_popup_seen_v1";
   var SHOW_DELAY_MS = 7000;
   var MOBILE_DELAY_MS = 14000;
-  var CTA_URL = "https://www.trymiroooo.com/products/miroooo-x2?utm_source=trustpilotreview.shop&utm_medium=exit_popup&utm_campaign=toothbrush_exit&utm_content=last_chance";
+  var currentCampaign = "toothbrush_exit";
+  if (typeof window !== "undefined") {
+    if (window.location.pathname.indexOf("-us") !== -1) {
+      currentCampaign = "toothbrush_exit_us";
+    } else if (window.location.pathname.indexOf("-au") !== -1) {
+      currentCampaign = "toothbrush_exit_au";
+    }
+  }
+  var CTA_URL = "https://www.trymiroooo.com/products/miroooo-x2?utm_source=trustpilotreview.shop&utm_medium=exit_popup&utm_campaign=" + currentCampaign + "&utm_content=last_chance";
 
   function isEligiblePath(pathname) {
     return ELIGIBLE_PATHS.some(function (eligiblePath) {
@@ -48,6 +84,11 @@
   }
 
   var offerPriceText = "£69 instead of £139";
+  if (window.location.pathname.indexOf("-us") !== -1) {
+    offerPriceText = "$85 instead of $179";
+  } else if (window.location.pathname.indexOf("-au") !== -1) {
+    offerPriceText = "$129 instead of $259";
+  }
 
   var armed = false;
   var shown = false;

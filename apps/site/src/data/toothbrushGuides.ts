@@ -71,7 +71,7 @@ export type ToothbrushGuideProduct = RankedToothbrushProduct & {
 };
 
 export type ToothbrushGuide = {
-  slug: ToothbrushGuideSlug;
+  slug: ToothbrushGuideSlug | string;
   group: ToothbrushGuideGroup;
   cardCode: string;
   cardTitle: string;

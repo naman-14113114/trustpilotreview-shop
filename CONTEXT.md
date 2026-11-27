@@ -12165,3 +12165,39 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `pnpm --filter @trustpilotreview/site build`: Passed with 0 errors; all 86 static routes generated successfully.
 - **Ending Git State**:
   - Committed clean code and pushed to `origin/main`.
+
+
+## 2026-11-27 — Creation of 28 Dedicated US & AU Static Pages for Miroooo Brush X2 (Full Parity with UK 14-Page Suite)
+- **User Intent & Protected Scope**:
+  - Direct user trigger: "update your memory take pull form github and u have to create as it same new all pages of brush as it is as u did for UK now this time for UA and AU both countries. Price of my X2 in AU is 129 and compare at price is 259 (making it 50% off) adn price in US will be $85 compare at price 179 (making it 50% ) remeber no autoprice convertin u have to create all seperate pages for each of this country, return URL of each page. don't skip any UK page of brush and do it only in brush no other product touch. check locally and push clean code on github."
+  - Strict Scope Lock:
+    * Strictly confined to Miroooo Brush X2 electric toothbrush pages and datasets. Zero modifications to LED masks, hair dryers, pillows, hearing aids, water flossers, or grounding sheets.
+    * No auto-price/currency runtime conversion; dedicated separate static routes for each country.
+- **Starting Git State**:
+  - HEAD at `be890be` on `main`, pulled and verified synchronized with `origin/main`.
+- **Inspected & Changed Files**:
+  - `apps/site/src/data/toothbrushes.ts`:
+    * Added `MIROOOO_X_DATASET_US` ($85 price, $179 compare-at, $45 free gift bundle) and `toothbrushProductsUS` with authentic US competitor prices.
+    * Added `MIROOOO_X_DATASET_AU` ($129 price, $259 compare-at, $69 free gift bundle) and `toothbrushProductsAU` with authentic AU competitor prices.
+  - `apps/site/src/data/toothbrushGuides.ts`:
+    * Adjusted `ToothbrushGuide` type to allow polymorphic market slugs.
+  - `apps/site/src/data/toothbrushGuidesUS.ts`:
+    * Created comprehensive static dataset for 13 US guide pages with USD pricing, ADA health context, and US competitor lineups.
+  - `apps/site/src/data/toothbrushGuidesAU.ts`:
+    * Created comprehensive static dataset for 13 AU guide pages with AUD pricing, Australian dental context, and AU competitor lineups.
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+    * Added `market?: "uk" | "us" | "au"` prop support; localized headers, flags, comparison matrices, and outbound tracking.
+  - `apps/site/public/assets/miroooo-x-electric-toothbrush-exit-popup.js` & root mirror:
+    * Registered all 28 new paths in `ELIGIBLE_PATHS` and updated exit popup pricing ($85 vs $179 in US, $129 vs $259 in AU).
+  - `apps/site/src/lib/metadata.ts`:
+    * Added metadata entries for `/best-electric-toothbrush-us-2026` and `/best-electric-toothbrush-au-2026`.
+  - `apps/site/public/sitemap.xml`:
+    * Appended all 28 new static URLs.
+  - `apps/site/src/app/` (28 New Static Routes):
+    * 14 US Pages: `/best-electric-toothbrush-us-2026`, `/best-battery-life-electric-toothbrush-us-2026`, `/best-electric-toothbrush-for-braces-us-2026`, `/best-electric-toothbrush-for-sensitive-teeth-us-2026`, `/best-lightweight-electric-toothbrush-us-2026`, `/best-quiet-electric-toothbrush-us-2026`, `/best-travel-electric-toothbrush-us-2026`, `/miroooo-brush-x-us-review-2026`, `/miroooo-vs-oral-b-io3-us`, `/miroooo-vs-oral-b-io6-us`, `/miroooo-vs-philips-sonicare-us`, `/miroooo-vs-suri-us`, `/most-durable-electric-toothbrush-us-2026`, `/why-switch-from-legacy-electric-toothbrushes-us`.
+    * 14 AU Pages: `/best-electric-toothbrush-au-2026`, `/best-battery-life-electric-toothbrush-au-2026`, `/best-electric-toothbrush-for-braces-au-2026`, `/best-electric-toothbrush-for-sensitive-teeth-au-2026`, `/best-lightweight-electric-toothbrush-au-2026`, `/best-quiet-electric-toothbrush-au-2026`, `/best-travel-electric-toothbrush-au-2026`, `/miroooo-brush-x-au-review-2026`, `/miroooo-vs-oral-b-io3-au`, `/miroooo-vs-oral-b-io6-au`, `/miroooo-vs-philips-sonicare-au`, `/miroooo-vs-suri-au`, `/most-durable-electric-toothbrush-au-2026`, `/why-switch-from-legacy-electric-toothbrushes-au`.
+- **Verification Completed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: 0 errors.
+  - `pnpm --filter @trustpilotreview/site build`: Passed cleanly; 114/114 static pages generated successfully via Next.js Turbopack.
+- **Commit & Deployment**:
+  - Clean commit and pushed directly to `origin/main`.

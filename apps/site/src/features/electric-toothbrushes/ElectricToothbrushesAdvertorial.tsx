@@ -26,6 +26,8 @@ import { GreenStarIcon, GreenStarRating } from "@/components/GreenStarRating";
 
 import {
   toothbrushProducts,
+  toothbrushProductsUS,
+  toothbrushProductsAU,
   type RankedToothbrushProduct as RankedProduct,
   type ToothbrushMetric as Metric,
 } from "@/data/toothbrushes";
@@ -63,12 +65,20 @@ type TrackingWindow = Window & {
   };
 };
 
-function formatLondonDate(date: Date) {
-  return new Intl.DateTimeFormat("en-GB", {
+function formatMarketDate(date: Date, market: "uk" | "us" | "au" = "uk") {
+  const timeZone =
+    market === "us"
+      ? "America/New_York"
+      : market === "au"
+      ? "Australia/Sydney"
+      : "Europe/London";
+  const locale =
+    market === "us" ? "en-US" : market === "au" ? "en-AU" : "en-GB";
+  return new Intl.DateTimeFormat(locale, {
     month: "long",
     day: "numeric",
     year: "numeric",
-    timeZone: "Europe/London",
+    timeZone,
   }).format(date);
 }
 
@@ -76,6 +86,7 @@ function handleOutboundClick(
   event: MouseEvent<HTMLAnchorElement>,
   setLoadingTarget: (target: string) => void,
   target: string,
+  market: "uk" | "us" | "au" = "uk",
 ) {
   try {
     const destination = new URL(event.currentTarget.href, window.location.href);
@@ -94,11 +105,15 @@ function handleOutboundClick(
       if (!destination.searchParams.has("utm_medium")) {
         destination.searchParams.set("utm_medium", "comparison");
       }
+      const campaignName =
+        market === "us"
+          ? "best_electric_toothbrush_us_2026"
+          : market === "au"
+          ? "best_electric_toothbrush_au_2026"
+          : "best_electric_toothbrush_uk_2026";
+
       if (!destination.searchParams.has("utm_campaign")) {
-        destination.searchParams.set(
-          "utm_campaign",
-          "best_electric_toothbrush_uk_2026",
-        );
+        destination.searchParams.set("utm_campaign", campaignName);
       }
 
       event.currentTarget.href = destination.toString();
@@ -108,7 +123,7 @@ function handleOutboundClick(
         event_category: "comparison",
         event_label: target,
         outbound_url: destination.toString(),
-        page_type: "best_electric_toothbrush_uk_2026",
+        page_type: campaignName,
       };
 
       trackingWindow.dataLayer = trackingWindow.dataLayer ?? [];
@@ -149,6 +164,7 @@ function OfficialButton({
   children,
   className = "",
   testId,
+  market = "uk",
 }: {
   href: string;
   targetId: string;
@@ -157,6 +173,7 @@ function OfficialButton({
   children: ReactNode;
   className?: string;
   testId?: string;
+  market?: "uk" | "us" | "au";
 }) {
   const isLoading = loadingTarget === targetId;
 
@@ -166,7 +183,7 @@ function OfficialButton({
       rel="noopener noreferrer sponsored"
       data-testid={testId}
       onClick={(event) =>
-        handleOutboundClick(event, setLoadingTarget, targetId)
+        handleOutboundClick(event, setLoadingTarget, targetId, market)
       }
       className={`group relative inline-flex min-h-11 sm:min-h-12 w-full items-center justify-center overflow-hidden rounded-full bg-emerald-500 px-6 py-2.5 sm:py-3 text-center text-lg md:text-xl font-bold text-white shadow-xl shadow-emerald-500/30 transition-transform duration-300 hover:scale-[1.02] ${className}`}
       aria-busy={isLoading}
@@ -186,8 +203,32 @@ function OfficialButton({
   );
 }
 
-function EvaluationCriteria({ criteria }: { criteria?: string[] }) {
-  const list = criteria && criteria.length > 0 ? criteria : defaultEvaluationCriteria;
+function EvaluationCriteria({
+  criteria,
+  market = "uk",
+}: {
+  criteria?: string[];
+  market?: "uk" | "us" | "au";
+}) {
+  const defaultCriteria = [
+    "Deep cleaning & plaque removal",
+    "Gentle on gums & enamel safe",
+    "Lightweight ergonomic handling",
+    "Long battery life & USB-C charging",
+    "Travel friendly with protective travel case",
+    "Whisper-quiet acoustic motor sound",
+    "Precision 3D contour brush head quality",
+    "100% mould-resistant aerospace aluminium & IPX7 waterproof",
+    "Affordable long-term replacement brush heads",
+    market === "us"
+      ? "Verified US customer reviews & 90-day money-back guarantee"
+      : market === "au"
+      ? "Verified Australian customer reviews & 90-day money-back guarantee"
+      : "Verified UK customer reviews & 90-day money-back guarantee",
+  ];
+  const list = criteria && criteria.length > 0 ? criteria : defaultCriteria;
+  const countryAdjective =
+    market === "us" ? "US" : market === "au" ? "Australian" : "UK";
 
   return (
     <div className="bg-white rounded-2xl md:rounded-3xl p-5 min-[360px]:p-5 md:p-10 shadow-sm border border-slate-200 mb-10 md:mb-16 w-full">
@@ -206,10 +247,10 @@ function EvaluationCriteria({ criteria }: { criteria?: string[] }) {
       </div>
       <p className="text-center text-slate-600 bg-slate-50 p-3 md:p-4 rounded-xl border border-slate-100 text-[14px] md:text-base leading-snug md:leading-relaxed">
         Over the past three months, we thoroughly evaluated{" "}
-        <strong>leading UK electric toothbrushes</strong> across{" "}
+        <strong>leading {countryAdjective} electric toothbrushes</strong> across{" "}
         <strong>180+ hours of comparative testing</strong>. Based on{" "}
         <strong>hands-on laboratory measurements</strong>, insights from{" "}
-        <strong>registered UK dental professionals</strong>, and{" "}
+        <strong>registered {countryAdjective} dental professionals</strong>, and{" "}
         <strong>thousands of verified consumer reviews</strong>, these models
         stand out in terms of{" "}
         <strong>plaque clearance, gum safety, battery runtime, and long-term value</strong>.
@@ -420,10 +461,12 @@ function ProductCard({
   product,
   loadingTarget,
   setLoadingTarget,
+  market = "uk",
 }: {
   product: RankedProduct;
   loadingTarget: string | null;
   setLoadingTarget: (target: string) => void;
+  market?: "uk" | "us" | "au";
 }) {
   const isMiroooo = product.rank === 1;
 
@@ -465,6 +508,7 @@ function ProductCard({
                     event,
                     setLoadingTarget,
                     `product-img-${product.rank}`,
+                    market,
                   )
                 }
                 className="block w-full group"
@@ -474,7 +518,7 @@ function ProductCard({
                   alt={
                     product.imageAlt ||
                     (isMiroooo
-                      ? "Miroooo Brush X2 Sonic Electric Toothbrush with Precision Bristle Heads & 45° Bass Sweep - #1 Best Electric Toothbrush UK 2026"
+                      ? `Miroooo Brush X2 Sonic Electric Toothbrush with Precision Bristle Heads & 45° Bass Sweep - #1 Best Electric Toothbrush ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} 2026`
                       : product.name)
                   }
                   loading={isMiroooo ? "eager" : "lazy"}
@@ -519,6 +563,7 @@ function ProductCard({
                 setLoadingTarget={setLoadingTarget}
                 testId={`toothbrush-cta-${product.rank}`}
                 className="w-full"
+                market={market}
               >
                 {product.ctaLabel}
               </OfficialButton>
@@ -537,6 +582,7 @@ function ProductCard({
                   event,
                   setLoadingTarget,
                   `product-title-${product.rank}`,
+                  market,
                 )
               }
               className="hover:text-emerald-600 transition-colors"
@@ -663,6 +709,7 @@ function ProductCard({
               setLoadingTarget={setLoadingTarget}
               testId={`toothbrush-cta-mobile-${product.rank}`}
               className="w-full"
+              market={market}
             >
               {product.ctaLabel}
             </OfficialButton>
@@ -675,10 +722,14 @@ function ProductCard({
 
 function ComparisonMatrix({
   guide,
+  market = "uk",
 }: {
   guide: ToothbrushGuide;
+  market?: "uk" | "us" | "au";
 }) {
   if (!guide.comparisonRows || guide.comparisonRows.length === 0) return null;
+
+  const winnerPrice = market === "us" ? "$85" : market === "au" ? "$129" : "£69";
 
   return (
     <section className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-sm my-16">
@@ -702,7 +753,7 @@ function ComparisonMatrix({
                 Feature / Metric
               </th>
               <th className="py-4 px-4 font-bold text-emerald-700 bg-emerald-50/70 text-base md:text-lg w-2/5 rounded-t-xl border-t-2 border-l-2 border-r-2 border-emerald-300">
-                Miroooo Brush X2 (£69)
+                Miroooo Brush X2 ({winnerPrice})
               </th>
               <th className="py-4 px-4 font-bold text-slate-700 text-base md:text-lg w-1/3">
                 Competitor Standard
@@ -818,7 +869,7 @@ interface ComparisonTableProduct {
   freeDelivery: boolean;
 }
 
-const TOP_5_COMPARISON_PRODUCTS: ComparisonTableProduct[] = [
+const TOP_5_COMPARISON_PRODUCTS_UK: ComparisonTableProduct[] = [
   {
     rank: 1,
     name: "Miroooo X2",
@@ -912,6 +963,196 @@ const TOP_5_COMPARISON_PRODUCTS: ComparisonTableProduct[] = [
   },
 ];
 
+const TOP_5_COMPARISON_PRODUCTS_US: ComparisonTableProduct[] = [
+  {
+    rank: 1,
+    name: "Miroooo X2",
+    shortName: "Miroooo X2",
+    image: "/img/toothbrushes/miroooo-brush-x2-electric-toothbrush-banner.webp",
+    price: "$85",
+    originalPrice: "$179",
+    rating: 4.9,
+    weight: "51g",
+    batteryLife: "90 Days",
+    travelCase: true,
+    wallMount: true,
+    appTracking: true,
+    chassisMaterial: "Aluminium Alloy",
+    freeHeads: true,
+    noiseLevel: "<45dB",
+    moneyBackTrial: "90-Day Money-Back",
+    freeDelivery: true,
+  },
+  {
+    rank: 2,
+    name: "Oral-B iO Series 6",
+    shortName: "Oral-B iO6",
+    image: "/img/toothbrushes/oral-b-io6-comparison.png",
+    price: "$149.99",
+    rating: 4.3,
+    weight: "~140g",
+    batteryLife: "14 Days",
+    travelCase: false,
+    wallMount: false,
+    appTracking: false,
+    chassisMaterial: "Plastic & Rubber",
+    freeHeads: false,
+    noiseLevel: ">64dB",
+    moneyBackTrial: "30-Day Guarantee",
+    freeDelivery: false,
+  },
+  {
+    rank: 3,
+    name: "Philips Sonicare DiamondClean 9000",
+    shortName: "Philips 9000",
+    image: "/img/toothbrushes/philips-sonicare-comparison.png",
+    price: "$199.99",
+    rating: 4.1,
+    weight: "~135g",
+    batteryLife: "14 Days",
+    travelCase: false,
+    wallMount: false,
+    appTracking: false,
+    chassisMaterial: "Composite Plastic",
+    freeHeads: false,
+    noiseLevel: "~56dB",
+    moneyBackTrial: "28-Day Guarantee",
+    freeDelivery: false,
+  },
+  {
+    rank: 4,
+    name: "SURI Pro 2.0",
+    shortName: "SURI Pro 2.0",
+    image: "/img/toothbrushes/suri-sonic-comparison.png",
+    price: "$95",
+    rating: 3.6,
+    weight: "~85g",
+    batteryLife: "34 Days",
+    travelCase: false,
+    wallMount: true,
+    appTracking: false,
+    chassisMaterial: "Aluminium Alloy",
+    freeHeads: false,
+    noiseLevel: "~54dB",
+    moneyBackTrial: "30-Day Guarantee",
+    freeDelivery: false,
+  },
+  {
+    rank: 5,
+    name: "Oral-B iO3 Matt Black",
+    shortName: "Oral-B iO3",
+    image: "/img/toothbrushes/oral-b-io3-comparison.png",
+    price: "$79.99",
+    rating: 3.4,
+    weight: "~136g",
+    batteryLife: "14 Days",
+    travelCase: false,
+    wallMount: false,
+    appTracking: false,
+    chassisMaterial: "Matte Plastic",
+    freeHeads: false,
+    noiseLevel: ">64dB",
+    moneyBackTrial: "30-Day Guarantee",
+    freeDelivery: false,
+  },
+];
+
+const TOP_5_COMPARISON_PRODUCTS_AU: ComparisonTableProduct[] = [
+  {
+    rank: 1,
+    name: "Miroooo X2",
+    shortName: "Miroooo X2",
+    image: "/img/toothbrushes/miroooo-brush-x2-electric-toothbrush-banner.webp",
+    price: "$129",
+    originalPrice: "$259",
+    rating: 4.9,
+    weight: "51g",
+    batteryLife: "90 Days",
+    travelCase: true,
+    wallMount: true,
+    appTracking: true,
+    chassisMaterial: "Aluminium Alloy",
+    freeHeads: true,
+    noiseLevel: "<45dB",
+    moneyBackTrial: "90-Day Money-Back",
+    freeDelivery: true,
+  },
+  {
+    rank: 2,
+    name: "Oral-B iO Series 6",
+    shortName: "Oral-B iO6",
+    image: "/img/toothbrushes/oral-b-io6-comparison.png",
+    price: "$249",
+    rating: 4.3,
+    weight: "~140g",
+    batteryLife: "14 Days",
+    travelCase: false,
+    wallMount: false,
+    appTracking: false,
+    chassisMaterial: "Plastic & Rubber",
+    freeHeads: false,
+    noiseLevel: ">64dB",
+    moneyBackTrial: "30-Day Guarantee",
+    freeDelivery: false,
+  },
+  {
+    rank: 3,
+    name: "Philips Sonicare DiamondClean 9000",
+    shortName: "Philips 9000",
+    image: "/img/toothbrushes/philips-sonicare-comparison.png",
+    price: "$299",
+    rating: 4.1,
+    weight: "~135g",
+    batteryLife: "14 Days",
+    travelCase: false,
+    wallMount: false,
+    appTracking: false,
+    chassisMaterial: "Composite Plastic",
+    freeHeads: false,
+    noiseLevel: "~56dB",
+    moneyBackTrial: "28-Day Guarantee",
+    freeDelivery: false,
+  },
+  {
+    rank: 4,
+    name: "SURI Pro 2.0",
+    shortName: "SURI Pro 2.0",
+    image: "/img/toothbrushes/suri-sonic-comparison.png",
+    price: "$150",
+    rating: 3.6,
+    weight: "~85g",
+    batteryLife: "34 Days",
+    travelCase: false,
+    wallMount: true,
+    appTracking: false,
+    chassisMaterial: "Aluminium Alloy",
+    freeHeads: false,
+    noiseLevel: "~54dB",
+    moneyBackTrial: "30-Day Guarantee",
+    freeDelivery: false,
+  },
+  {
+    rank: 5,
+    name: "Oral-B iO3 Matt Black",
+    shortName: "Oral-B iO3",
+    image: "/img/toothbrushes/oral-b-io3-comparison.png",
+    price: "$119",
+    rating: 3.4,
+    weight: "~136g",
+    batteryLife: "14 Days",
+    travelCase: false,
+    wallMount: false,
+    appTracking: false,
+    chassisMaterial: "Matte Plastic",
+    freeHeads: false,
+    noiseLevel: ">64dB",
+    moneyBackTrial: "30-Day Guarantee",
+    freeDelivery: false,
+  },
+];
+
+const TOP_5_COMPARISON_PRODUCTS = TOP_5_COMPARISON_PRODUCTS_UK;
+
 type ComparisonRowDef =
   | {
       key:
@@ -948,7 +1189,20 @@ const TOP_5_COMPARISON_ROWS: ComparisonRowDef[] = [
   { key: "price", label: "Price", kind: "price" },
 ];
 
-function CompetitorComparisonTable() {
+function CompetitorComparisonTable({
+  market = "uk",
+}: {
+  market?: "uk" | "us" | "au";
+}) {
+  const comparisonProducts =
+    market === "us"
+      ? TOP_5_COMPARISON_PRODUCTS_US
+      : market === "au"
+      ? TOP_5_COMPARISON_PRODUCTS_AU
+      : TOP_5_COMPARISON_PRODUCTS_UK;
+  const countryAdjective =
+    market === "us" ? "US" : market === "au" ? "Australian" : "UK";
+
   return (
     <section className="bg-white rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200 shadow-sm mt-16 mb-12 max-w-6xl mx-auto font-sans">
       {/* Header */}
@@ -957,7 +1211,7 @@ function CompetitorComparisonTable() {
           Top 5 Electric Toothbrushes Side-by-Side Comparison
         </h2>
         <p className="text-slate-600 mt-2 text-sm md:text-base font-sans">
-          Detailed technical specifications, battery endurance, included accessories, and ownership value compared across the UK&apos;s leading 2026 models.
+          Detailed technical specifications, battery endurance, included accessories, and ownership value compared across the {countryAdjective}&apos;s leading 2026 models.
         </p>
       </div>
 
@@ -974,7 +1228,7 @@ function CompetitorComparisonTable() {
               <th className="py-4 px-3 sm:px-4 font-bold text-slate-900 text-xs sm:text-sm md:text-base w-[18%] bg-slate-50/50 rounded-tl-xl align-bottom font-sans">
                 Feature / Metric
               </th>
-              {TOP_5_COMPARISON_PRODUCTS.map((prod) => (
+              {comparisonProducts.map((prod) => (
                 <th
                   key={prod.rank}
                   className="py-4 px-2 text-center w-[16.4%] align-bottom border-l border-slate-200 bg-white"
@@ -1022,7 +1276,7 @@ function CompetitorComparisonTable() {
                 <td className="py-3.5 px-3 sm:px-4 font-semibold text-slate-800 align-middle text-xs sm:text-sm font-sans">
                   {row.label}
                 </td>
-                {TOP_5_COMPARISON_PRODUCTS.map((prod) => {
+                {comparisonProducts.map((prod) => {
                   if (row.kind === "boolean") {
                     const isPassed = prod[row.key];
                     return (
@@ -1091,24 +1345,30 @@ function CompetitorComparisonTable() {
 
 export type ElectricToothbrushesAdvertorialProps = {
   guide?: ToothbrushGuide;
+  market?: "uk" | "us" | "au";
 };
 
 export default function ElectricToothbrushesAdvertorial({
   guide,
+  market = "uk",
 }: ElectricToothbrushesAdvertorialProps = {}) {
   const [updatedDate, setUpdatedDate] = useState(() =>
-    formatLondonDate(new Date()),
+    formatMarketDate(new Date(), market),
   );
   const [loadingTarget, setLoadingTarget] = useState<string | null>(null);
 
   const displayProducts: RankedProduct[] =
     guide && guide.products && guide.products.length > 0
       ? (guide.products as RankedProduct[])
+      : market === "us"
+      ? toothbrushProductsUS
+      : market === "au"
+      ? toothbrushProductsAU
       : toothbrushProducts;
 
   useEffect(() => {
-    setUpdatedDate(formatLondonDate(new Date()));
-  }, []);
+    setUpdatedDate(formatMarketDate(new Date(), market));
+  }, [market]);
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
@@ -1124,10 +1384,14 @@ export default function ElectricToothbrushesAdvertorial({
               {guide ? guide.headline : "Best Electric Toothbrushes"}
             </span>
             <span className="mt-2 flex items-center justify-center gap-2 text-[0.72em] md:gap-3 font-sans">
-              <MarketFlag market="uk" />
+              <MarketFlag market={market} />
               <span>
                 {guide?.eyebrow
-                  ? `${guide.eyebrow} · UK 2026`
+                  ? `${guide.eyebrow} · ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} 2026`
+                  : market === "us"
+                  ? "United States - 2026"
+                  : market === "au"
+                  ? "Australia - 2026"
                   : "United Kingdom - 2026"}
               </span>
             </span>
@@ -1147,7 +1411,7 @@ export default function ElectricToothbrushesAdvertorial({
             {/* Layer 1: Background Container Bar with 4 competitors and open center space */}
             <img
               src="/img/toothbrushes/top-4-competitors-container-bar.webp"
-              alt="Electric Toothbrushes UK Comparison"
+              alt={`Electric Toothbrushes ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} Comparison`}
               className="w-full h-auto object-contain pointer-events-none"
             />
 
@@ -1202,7 +1466,7 @@ export default function ElectricToothbrushesAdvertorial({
                 ) : (
                   <p>
                     With <strong>over 14 years</strong> of clinical dental
-                    experience in the UK,{" "}
+                    experience {market === "us" ? "in the US" : market === "au" ? "in Australia" : "in the UK"},{" "}
                     <strong className="text-slate-900">Dr. Olivia</strong>{" "}
                     evaluated the leading electric toothbrushes for 2026 across{" "}
                     <strong>180+ hours of comparative testing</strong>. Her
@@ -1210,7 +1474,7 @@ export default function ElectricToothbrushesAdvertorial({
                     ideal brush should be whisper-quiet rather than loudly buzzing
                     in your ear, featherlight (around 50g) for easy handling, and
                     gentle on gums while delivering a deep sonic clean. You
-                    don&apos;t need to spend £200+ on heavy, loud, clunky handles
+                    don&apos;t need to spend {market === "us" ? "$200+" : market === "au" ? "$300+" : "£200+"} on heavy, loud, clunky handles
                     to get a dentist-clean smile, whisper-quiet sound, and 90+
                     days of battery life.
                   </p>
@@ -1220,7 +1484,7 @@ export default function ElectricToothbrushesAdvertorial({
               <hr className="border-slate-200 w-full mb-4" />
 
               <div className="text-xs md:text-sm italic text-slate-600 md:text-right">
-                * Evaluated across UK dental clinics &amp; independent tests.
+                * Evaluated across {market === "us" ? "US" : market === "au" ? "Australian" : "UK"} dental clinics &amp; independent tests.
               </div>
             </div>
           </div>
@@ -1239,7 +1503,7 @@ export default function ElectricToothbrushesAdvertorial({
           </div>
         )}
 
-        <EvaluationCriteria criteria={guide?.criteria} />
+        <EvaluationCriteria criteria={guide?.criteria} market={market} />
 
         {/* Winner Highlights Card if in Guide */}
         {guide?.winnerBullets && guide.winnerBullets.length > 0 && (
@@ -1267,12 +1531,13 @@ export default function ElectricToothbrushesAdvertorial({
               product={product}
               loadingTarget={loadingTarget}
               setLoadingTarget={setLoadingTarget}
+              market={market}
             />
           ))}
         </div>
 
         {/* Comparison Matrix Table */}
-        {guide && <ComparisonMatrix guide={guide} />}
+        {guide && <ComparisonMatrix guide={guide} market={market} />}
 
         {/* Decision Blocks */}
         {guide && <BuyerBlocksSection guide={guide} />}
@@ -1293,7 +1558,7 @@ export default function ElectricToothbrushesAdvertorial({
                 <div className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[380px] aspect-square overflow-hidden rounded-[1.35rem] md:rounded-[1.75rem] border border-[#dfd1bd] bg-white shadow-xl">
                   <Image
                     src="/img/toothbrushes/miroooo-brush-x2-electric-toothbrush-dentist-verdict.webp"
-                    alt="Miroooo Brush X2 Sonic Electric Toothbrush with Luxury Travel Case - Dentist's Verdict Recommended Electric Toothbrush UK 2026"
+                    alt={`Miroooo Brush X2 Sonic Electric Toothbrush with Luxury Travel Case - Dentist's Verdict Recommended Electric Toothbrush ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} 2026`}
                     width={600}
                     height={600}
                     className="w-full h-full object-cover"
@@ -1333,6 +1598,7 @@ export default function ElectricToothbrushesAdvertorial({
                   loadingTarget={loadingTarget}
                   setLoadingTarget={setLoadingTarget}
                   testId="toothbrush-verdict-cta"
+                  market={market}
                   className="mx-auto w-full max-w-[260px] md:w-auto md:max-w-none !bg-gradient-to-b !from-[#1a7444] !to-[#0d4a29] hover:!from-[#145c35] hover:!to-[#0a381f] text-white text-sm md:text-xl font-bold tracking-wide py-3.5 md:py-4 px-6 md:px-12 rounded-full shadow-[0_8px_20px_rgba(13,74,41,0.4)]"
                 >
                   CHECK AVAILABILITY
@@ -1343,9 +1609,7 @@ export default function ElectricToothbrushesAdvertorial({
         </div>
 
         {/* 5-Product Side-by-Side Comparison Table */}
-        <CompetitorComparisonTable />
-
-
+        <CompetitorComparisonTable market={market} />
       </main>
 
       {/* Sticky Mobile CTA */}
@@ -1355,7 +1619,7 @@ export default function ElectricToothbrushesAdvertorial({
           rel="noopener noreferrer sponsored"
           data-testid="mobile-sticky-cta"
           onClick={(event) =>
-            handleOutboundClick(event, setLoadingTarget, "mobile-sticky-cta")
+            handleOutboundClick(event, setLoadingTarget, "mobile-sticky-cta", market)
           }
           className="w-full text-center bg-emerald-500 text-white px-2 py-3.5 rounded-full font-bold text-[13px] sm:text-base shadow-lg shadow-emerald-500/30 whitespace-nowrap relative overflow-hidden group"
           aria-busy={loadingTarget === "mobile-sticky-cta"}

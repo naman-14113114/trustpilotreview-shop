@@ -84,6 +84,20 @@ const routeMetadata: Record<string, RouteMetadata> = {
     canonical: `${SITE_URL}/best-electric-toothbrush-uk-2026`,
     image: "/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"
   },
+  "/best-electric-toothbrush-us-2026": {
+    title: "Best Electric Toothbrush US 2026: Top 5 Compared & Reviewed",
+    description:
+      "Compare the five best electric toothbrushes in the US for 2026 by price, battery life, pressure control, brush heads, warranties and overall value today.",
+    canonical: `${SITE_URL}/best-electric-toothbrush-us-2026`,
+    image: "/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"
+  },
+  "/best-electric-toothbrush-au-2026": {
+    title: "Best Electric Toothbrush AU 2026: Top 5 Compared & Reviewed",
+    description:
+      "Compare the five best electric toothbrushes in Australia for 2026 by price, battery life, pressure control, brush heads, warranties and overall value today.",
+    canonical: `${SITE_URL}/best-electric-toothbrush-au-2026`,
+    image: "/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"
+  },
   "/best-water-flosser-uk-2026": {
     title: "Best Water Flosser UK 2026 | Top 5 Cordless Water Flossers Compared",
     description:
