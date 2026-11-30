@@ -358,7 +358,7 @@ export default function MissingColorsExpose() {
                         £449
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                        BIGGEST BLACK FRIDAY SALE
+                        BIGGEST CYBER MONDAY SALE
                       </span>
                     </div>
 
@@ -401,7 +401,7 @@ export default function MissingColorsExpose() {
                   <p className="text-slate-600 leading-relaxed">
                     Featuring 192 high-output medical LEDs, integrated neck
                     treatment, and Health Canada approval, it provides unmatched
-                    versatility at £179 during the Black Friday Sale with a{" "}
+                    versatility at £179 during the Cyber Monday Sale with a{" "}
                     <strong>90-day money-back guarantee</strong>.
                   </p>
                 </div>
@@ -431,7 +431,7 @@ export default function MissingColorsExpose() {
                       "Treats Acne & Aging Together: Switch between collagen building and bacteria eliminating in seconds.",
                       "Fades Hyperpigmentation: Dedicated 525nm Green light clears age spots and uneven skin tone.",
                       "Integrated Neck Coverage: Full face and neck coverage without paying extra.",
-                      "60% Off Black Friday Discount: £179 with £128 in included free gifts.",
+                      "60% Off Cyber Monday Discount: £179 with £128 in included free gifts.",
                     ].map((pro, idx) => {
                       const [bold, ...rest] = pro.split(":");
                       return (

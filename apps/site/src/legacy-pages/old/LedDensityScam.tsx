@@ -328,7 +328,7 @@ export default function LedDensityScam() {
                         £449
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                        BIGGEST BLACK FRIDAY SALE
+                        BIGGEST CYBER MONDAY SALE
                       </span>
                     </div>
 
@@ -370,7 +370,7 @@ export default function LedDensityScam() {
                   <p className="text-slate-600 leading-relaxed">
                     Equipped with 7 therapeutic colours, tap technology, and Health
                     Canada Approval, it provides premium clinical power for only
-                    £179 during the Black Friday Sale with a{" "}
+                    £179 during the Cyber Monday Sale with a{" "}
                     <strong>90-day money-back guarantee</strong>.
                   </p>
                 </div>
@@ -400,7 +400,7 @@ export default function LedDensityScam() {
                       "Uniform Cellular Stimulation: Every pore receives consistent, medical-grade photon energy.",
                       "Integrated Neck Coverage: Treats neck and jawline with the same high-density power.",
                       "7 Clinical Colours: From deep 830nm NIR to acne-clearing 415nm Blue.",
-                      "60% Off Black Friday Discount: £179 with £128 in included free gifts.",
+                      "60% Off Cyber Monday Discount: £179 with £128 in included free gifts.",
                     ].map((pro, idx) => {
                       const [bold, ...rest] = pro.split(":");
                       return (
