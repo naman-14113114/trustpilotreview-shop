@@ -12223,3 +12223,57 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `pnpm --filter @trustpilotreview/site typecheck`: 0 errors.
   - `pnpm --filter @trustpilotreview/site build`: 114/114 static pages generated with 0 errors.
   - Live probe on `https://www.trymiroooo.com/products/miroooo-x2?market=au` confirmed `market: au`, `lang: en-AU`, and `A$129` pricing loaded by default.
+
+
+## 2026-12-03 — New Local Route `/currentbody-vs-buudy-led-mask` (Cloned from `/currentbody-vs-buudy`, #5 Removed, Pros/Cons Synced, 4-Column Table Reordered)
+
+- **Date / Time**: 2026-12-03T14:12:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: "update your memory take pull and create new page for currentbody-vs-buudy name it currentbody-vs-buudy-led-mask, clone as it same page as of older page of currentbody-vs-buudy. do some chanegs like remove that #5 Dr Denis mask and update rest of the mask pros and cons according best led face mask page: https://trustpilotreview-shop-six.vercel.app/best-led-face-mask-uk-2026 and in comparison compare curentbody with all other 3 mask keeping buudy in 2nd colum then omnilux then shark. do this all locally without any comit and push and show it locally in live browser."
+  - Protected Scope: Strictly local-only in `trustpilotreview-shop`. Zero edits to `CurrentbodyComparison.tsx` (`/currentbody-vs-buudy`), `BestLedFaceMaskAdvertorial.tsx` (`/best-led-face-mask-uk-2026`), `mobileProsCons.ts`, any non-mask route, or any outside repository. Zero git commit, push, branch, PR, or Vercel deployment.
+- **Starting & Synchronized Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - Starting HEAD: `05a2be6` (clean worktree).
+  - Executed `git pull --ff-only`: fast-forwarded `05a2be6..ebc5e68` (`Switch Buudy LED mask pages on trustpilotreview.shop to Cyber Monday`).
+- **Inspected Files & Live Reference**:
+  - Live URL inspected: `https://trustpilotreview-shop-six.vercel.app/best-led-face-mask-uk-2026` (confirmed Cyber Monday copy and identical pros/cons to `BestLedFaceMaskAdvertorial.tsx`).
+  - `apps/site/src/legacy-pages/old/CurrentbodyComparison.tsx`
+  - `apps/site/src/legacy-pages/BestLedFaceMaskAdvertorial.tsx`
+  - `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`
+  - `apps/site/src/features/legacy/LegacyRouteClient.tsx`
+  - `apps/site/src/app/[[...path]]/page.tsx`
+  - `apps/site/src/lib/metadata.ts`
+  - `apps/site/public/sitemap.xml`
+- **Files Created & Modified**:
+  1. `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx` (Created):
+     - Cloned `CurrentbodyComparison.tsx` with export `CurrentbodyLedMaskComparison`.
+     - Removed `#5 Dr. Dennis Gross DRx SpectraLite` completely from `products` (leaving `#1 Buudy 7 Colour LED Mask` £179/£449, `#2 CurrentBody LED Mask` £399.99, `#3 Omnilux LED Mask` £348, `#4 Shark CryoGlow LED Mask` £299.99).
+     - Updated `pros` and `cons` of all 4 masks character-for-character to match `BestLedFaceMaskAdvertorial.tsx` / `https://trustpilotreview-shop-six.vercel.app/best-led-face-mask-uk-2026` (Buudy: 9 pros / 3 cons; CurrentBody: 4 pros / 8 cons; Omnilux: 4 pros / 7 cons; Shark: 4 pros / 6 cons, including `Silicone Mask Dangers` report links).
+     - Configured `<CompetitorComparisonTable />` with 4 columns in exact requested order: Column 1 = CurrentBody (`rank: 2`), Column 2 = Buudy 7 Colour (`rank: 1`, `#1 Winner` + `BIGGEST CYBER MONDAY SALE`), Column 3 = Omnilux (`rank: 3`), Column 4 = Shark CryoGlow (`rank: 4`), title `"Top 4 LED Face Masks Side-by-Side Comparison"`, and swipe hint `"← Swipe horizontally to compare all 4 masks →"`.
+  2. `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx` (Modified):
+     - Added backward-compatible optional props `title`, `subtitle`, and `swipeHint` to `CompetitorComparisonTable` (defaulting to the existing 5-mask copy) and responsive 4-column widths (`w-[22%]` / `w-[19.5%]` when `products.length === 4`, preserving `w-[18%]` / `w-[16.4%]` otherwise).
+  3. `apps/site/src/features/legacy/LegacyRouteClient.tsx` (Modified):
+     - Registered `"/currentbody-vs-buudy-led-mask": CurrentbodyLedMaskComparison` in `noShellPages`.
+  4. `apps/site/src/app/[[...path]]/page.tsx` (Modified):
+     - Added `"/currentbody-vs-buudy-led-mask"` to `staticRoutes`.
+  5. `apps/site/src/lib/metadata.ts` (Modified):
+     - Added `"/currentbody-vs-buudy-led-mask"` metadata (`title: "CurrentBody vs Buudy LED Mask UK (2026 Comparison)"`, canonical `https://www.trustpilotreview.shop/currentbody-vs-buudy-led-mask`).
+  6. `apps/site/public/sitemap.xml` (Modified):
+     - Added `<url>` entry for `https://www.trustpilotreview.shop/currentbody-vs-buudy-led-mask` (`lastmod`: `2026-12-03`).
+- **Verification Performed**:
+  - Multi-agent QA parity audit (`qa_parity_auditor`): Confirmed 100% character-for-character pros/cons match against `BestLedFaceMaskAdvertorial.tsx`, complete absence of `#5 Dr. Dennis Gross`, exact 4-column order, untouched `CurrentbodyComparison.tsx` and `BestLedFaceMaskAdvertorial.tsx`, and 0 mojibake.
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (Exit Code 0, 115/115 static pages generated). Note: default `next build` (Turbopack) hit a TLS/proxy failure fetching Google Fonts (`fonts.googleapis.com`) in this environment, whereas `--webpack` used Node's proxy/CA environment and succeeded cleanly.
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - `snyk_code_scan`: Not completed (`User not authenticated. Please run 'snyk_auth' first`).
+  - Live local server (`http://localhost:3000/currentbody-vs-buudy-led-mask`) verified via Chrome DevTools MCP (desktop 1440x900 & mobile 390x844) and `browser` subagent:
+    - 4 product cards, 4-column table (`CurrentBody` | `Buudy` | `Omnilux` | `Shark`), `hasDrDennis: false`, `hasMojibake: false`, 0 console errors/warnings, 0 horizontal overflow on desktop and mobile, all 13 visible images loaded (`naturalWidth > 0`), and older `/currentbody-vs-buudy` verified HTTP 200 with Dr. Dennis Gross intact.
+- **Commit / Push / Deployment Status**:
+  - Local working tree only. Zero commits, zero pushes, zero branches, zero PRs, and zero Vercel deployments performed per user instruction.
+
+- **Follow-up Publish Directive (`2026-12-03T14:15:00+05:30`)**:
+  - User instructed: `"push clean code on github after taking pull"`.
+  - Verified `git fetch --all --prune` (`HEAD` and `origin/main` both at `ebc5e68`, `0/0`) and ran `git pull --ff-only`.
+  - Staging and pushing the clean 7-file changeset (`CONTEXT.md`, `apps/site/public/sitemap.xml`, `apps/site/src/app/[[...path]]/page.tsx`, `apps/site/src/features/legacy/LegacyRouteClient.tsx`, `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`, `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`, `apps/site/src/lib/metadata.ts`) directly to `origin/main`.

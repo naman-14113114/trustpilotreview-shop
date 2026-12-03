@@ -693,24 +693,33 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
 
 export function CompetitorComparisonTable({
   products = CANONICAL_5_COMPARISON_PRODUCTS,
+  title = "Top 5 LED Face Masks Side-by-Side Comparison",
+  subtitle = "Detailed technical specifications, light wavelengths, included coverage, and ownership value compared across the UK's leading 2026 models.",
+  swipeHint = "← Swipe horizontally to compare all 5 masks →",
 }: {
   products?: ComparisonTableItem[];
+  title?: string;
+  subtitle?: string;
+  swipeHint?: string;
 }) {
+  const featureColWidth = products.length === 4 ? "w-[22%]" : "w-[18%]";
+  const productColWidth = products.length === 4 ? "w-[19.5%]" : "w-[16.4%]";
+
   return (
     <section className="bg-white rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200 shadow-sm mt-16 mb-12 max-w-6xl mx-auto font-sans">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
         <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
-          Top 5 LED Face Masks Side-by-Side Comparison
+          {title}
         </h2>
         <p className="text-slate-600 mt-2 text-sm md:text-base font-sans">
-          Detailed technical specifications, light wavelengths, included coverage, and ownership value compared across the UK&apos;s leading 2026 models.
+          {subtitle}
         </p>
       </div>
 
       {/* Mobile Swipe Hint */}
       <div className="block lg:hidden text-center text-xs text-slate-500 font-medium mb-4 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100 font-sans">
-        ← Swipe horizontally to compare all 5 masks →
+        {swipeHint}
       </div>
 
       {/* Table Container */}
@@ -718,13 +727,15 @@ export function CompetitorComparisonTable({
         <table className="w-full text-left border-collapse min-w-[720px] lg:min-w-full table-fixed font-sans">
           <thead>
             <tr className="border-b-2 border-slate-200">
-              <th className="py-4 px-3 sm:px-4 font-bold text-slate-900 text-xs sm:text-sm md:text-base w-[18%] bg-slate-50/50 rounded-tl-xl align-bottom font-sans">
+              <th
+                className={`py-4 px-3 sm:px-4 font-bold text-slate-900 text-xs sm:text-sm md:text-base ${featureColWidth} bg-slate-50/50 rounded-tl-xl align-bottom font-sans`}
+              >
                 Feature / Metric
               </th>
               {products.map((prod) => (
                 <th
                   key={prod.rank}
-                  className={`py-4 px-2 text-center w-[16.4%] align-top border-l border-slate-200 ${
+                  className={`py-4 px-2 text-center ${productColWidth} align-top border-l border-slate-200 ${
                     prod.rank === 1 ? "bg-emerald-50/40" : "bg-white"
                   }`}
                 >

@@ -10,6 +10,7 @@ import Home from "@/legacy-pages/old/Home";
 import Legal from "@/legacy-pages/old/Legal";
 import BrandNamePremium from "@/legacy-pages/old/BrandNamePremium";
 import CurrentbodyComparison from "@/legacy-pages/old/CurrentbodyComparison";
+import CurrentbodyLedMaskComparison from "@/legacy-pages/old/CurrentbodyLedMaskComparison";
 import DeluxeskinComparison from "@/legacy-pages/old/DeluxeskinComparison";
 import FloatingHeadWarning from "@/legacy-pages/old/FloatingHeadWarning";
 import LedDensityScam from "@/legacy-pages/old/LedDensityScam";
@@ -39,6 +40,7 @@ const noShellPages: Record<string, ComponentType> = {
 
   // Direct comparison pages (canonical & legacy slugs)
   "/currentbody-vs-buudy": CurrentbodyComparison,
+  "/currentbody-vs-buudy-led-mask": CurrentbodyLedMaskComparison,
   "/currentbody-skin-led-light-therapy-mask-review-uk": CurrentbodyComparison,
   "/deluxeskin-vs-buudy": DeluxeskinComparison,
   "/deluxskin-led-facial-mask-review-uk": DeluxeskinComparison,

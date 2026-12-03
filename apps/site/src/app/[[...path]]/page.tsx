@@ -22,6 +22,7 @@ const staticRoutes = [
 
   // Direct comparison routes
   "/currentbody-vs-buudy",
+  "/currentbody-vs-buudy-led-mask",
   "/currentbody-skin-led-light-therapy-mask-review-uk",
   "/deluxeskin-vs-buudy",
   "/deluxskin-led-facial-mask-review-uk",

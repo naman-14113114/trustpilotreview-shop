@@ -112,6 +112,12 @@ const routeMetadata: Record<string, RouteMetadata> = {
     canonical: `${SITE_URL}/best-hearing-aids-uk-2026`,
     image: "/img/hearing-aids/top-5-hearing-aids-uk.webp"
   },
+  "/currentbody-vs-buudy-led-mask": {
+    title: "CurrentBody vs Buudy LED Mask UK (2026 Comparison)",
+    description:
+      "Compare CurrentBody and Buudy LED face masks in the UK by price, light wavelengths, face and neck coverage, comfort, trial guarantee and overall value.",
+    canonical: `${SITE_URL}/currentbody-vs-buudy-led-mask`
+  },
   "/currentbody-skin-led-light-therapy-mask-review-uk": {
     title: "CurrentBody vs Buudy LED Mask UK (2026 Comparison)",
     description: "Compare CurrentBody and Buudy LED masks by UK price, wavelengths, face and neck coverage, session time, features and guarantee.",
