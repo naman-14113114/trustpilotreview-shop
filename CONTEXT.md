@@ -12277,3 +12277,42 @@ ext/image unconfigured host 500 error that was crashing the page.
   - User instructed: `"push clean code on github after taking pull"`.
   - Verified `git fetch --all --prune` (`HEAD` and `origin/main` both at `ebc5e68`, `0/0`) and ran `git pull --ff-only`.
   - Staging and pushing the clean 7-file changeset (`CONTEXT.md`, `apps/site/public/sitemap.xml`, `apps/site/src/app/[[...path]]/page.tsx`, `apps/site/src/features/legacy/LegacyRouteClient.tsx`, `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`, `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`, `apps/site/src/lib/metadata.ts`) directly to `origin/main`.
+
+
+## 2026-12-04 — Switch All Electric Toothbrush (Brush) Pages from Black Friday Early Access to Biggest Christmas Sale
+
+- **Date / Time**: 2026-12-04T08:25:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: "update your memory, take pull from github first, then just like naman did on maks do it on all brush pages too instead of this black friday sale apply Christams Sale, same way as in mask on all brush pages including best page. Check locally and take pull again before pushing clean code on github" (with attached screenshot of `/currentbody-vs-buudy` showing `BIGGEST CHRISTMAS SALE` badge).
+  - Protected Scope: Strictly confined to electric toothbrush pages via `ElectricToothbrushesAdvertorial.tsx` inside `trustpilotreview-shop`. Zero edits to LED mask pages, hair dryer pages, grounding sheet pages, pillow pages, water flosser pages, hearing aid pages, `PackagePanel` copy, `toothbrushes.ts`, `toothbrushGuides*.ts`, exit popups, tracking, or any outside repository. Preserved the Nov 2 rule keeping `BIGGEST CHRISTMAS SALE` out of the `CompetitorComparisonTable` `<thead>` header ("below is enough").
+- **Starting & Synchronized Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - Starting HEAD: `09fb37b` (clean worktree, 1 commit behind `origin/main` at `abfbaad`).
+  - Executed `git pull --ff-only origin main`: fast-forwarded `09fb37b..abfbaad` (`Switch Buudy LED mask pages on trustpilotreview.shop to Christmas Sale` by Naman).
+- **Inspected Files**:
+  - `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx` (reference commit `abfbaad`)
+  - `apps/site/src/legacy-pages/BestLedFaceMaskAdvertorial.tsx`
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`
+  - `apps/site/src/data/toothbrushes.ts`
+  - `apps/site/src/app/best-electric-toothbrush-uk-2026/page.tsx`
+  - `apps/site/public/assets/miroooo-x-electric-toothbrush-exit-popup.js`
+- **Changed Files**:
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+    1. Line 569 (`ProductCard`, `#1 Miroooo X2` left column price row): Replaced `BLACK FRIDAY EARLY ACCESS` with `BIGGEST CHRISTMAS SALE` inside the existing pill badge (`bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap`).
+    2. Line 1344 (`CompetitorComparisonTable`, `prod.rank === 1` price row): Replaced `BLACK FRIDAY EARLY ACCESS` with `BIGGEST CHRISTMAS SALE` inside the existing pill badge (`bg-slate-900 text-amber-300 border border-amber-400/40 px-2 py-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap`).
+- **Routes Covered (All 42 Electric Toothbrush Pages: 14 UK + 14 US + 14 AU)**:
+  - All 42 brush `page.tsx` routes import and render `ElectricToothbrushesAdvertorial`, including `/best-electric-toothbrush-uk-2026`, `/best-electric-toothbrush-us-2026`, `/best-electric-toothbrush-au-2026`, and all comparison/guide/review routes.
+- **Verification Executed**:
+  - Repo-wide `rg -i "black friday|cyber monday"` across `apps/site/src`, `apps/site/public`, `packages`, and `assets`: 0 matches remaining.
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (Exit Code 0, 115/115 static pages generated).
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - Built HTML audit across all 42 brush HTML files in `apps/site/.next/server/app/`: 84 total `BIGGEST CHRISTMAS SALE` matches (exact 2 per page) and 0 `BLACK FRIDAY` / `CYBER MONDAY` matches.
+  - Local Next.js server (`http://localhost:3022`) inspected via Chrome DevTools MCP:
+    - `/best-electric-toothbrush-uk-2026` (desktop `1440x900` & mobile `390x844`): 2 `BIGGEST CHRISTMAS SALE` badges verified visually and in DOM, 0 Black Friday/Cyber Monday strings, 0 mojibake, 0 horizontal overflow, 0 broken local images.
+    - `/best-electric-toothbrush-us-2026`, `/best-electric-toothbrush-au-2026`, and `/miroooo-vs-oral-b-io6`: 2 `BIGGEST CHRISTMAS SALE` badges each, 0 Black Friday/Cyber Monday strings, 0 horizontal overflow.
+  - `snyk_code_scan` on `ElectricToothbrushesAdvertorial.tsx`: Skipped/blocked because Snyk MCP returned `User not authenticated. Please run 'snyk_auth' first`.
+- **Commit & Push Status**:
+  - Ran `git fetch --all --prune` (`0/0` against `origin/main` at `abfbaad`), then committed and pushed clean changeset (`ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) to `origin/main` per explicit user instruction.

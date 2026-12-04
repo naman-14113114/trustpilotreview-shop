@@ -566,7 +566,7 @@ function ProductCard({
                 ) : null}
                 {isMiroooo && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                    BLACK FRIDAY EARLY ACCESS
+                    BIGGEST CHRISTMAS SALE
                   </span>
                 )}
               </div>
@@ -1341,7 +1341,7 @@ function CompetitorComparisonTable({
                           </div>
                           {prod.rank === 1 && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2 py-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                              BLACK FRIDAY EARLY ACCESS
+                              BIGGEST CHRISTMAS SALE
                             </span>
                           )}
                         </div>
