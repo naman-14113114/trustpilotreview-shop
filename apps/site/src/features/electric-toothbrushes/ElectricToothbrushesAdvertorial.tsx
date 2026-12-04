@@ -341,6 +341,11 @@ function PackagePanel({
   setLoadingTarget: (target: string) => void;
   market?: "uk" | "us" | "au";
 }) {
+  const giftValues = {
+    uk: { total: "£39 Value", case: "£19 value", dock: "£10 value", heads: "£10 value" },
+    au: { total: "$69 Value", case: "$35 value", dock: "$18 value", heads: "$16 value" },
+    us: { total: "$49 Value", case: "$25 value", dock: "$12 value", heads: "$12 value" },
+  }[market] || { total: "£39 Value", case: "£19 value", dock: "£10 value", heads: "£10 value" };
   const mirooooTargetUrl =
     market === "au"
       ? "https://www.trymiroooo.com/products/miroooo-x2?market=au"
@@ -370,17 +375,22 @@ function PackagePanel({
         <h4 className="font-extrabold text-2xl md:text-3xl text-gray-900 mb-4 leading-tight">
           Free Gifts Included in{" "}
           <span className="text-blue-600 bg-blue-100 px-2 rounded-md inline-block transform -rotate-1">
-            Your Package
+            Your Package ({giftValues.total})
           </span>
         </h4>
 
         <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8">
-          Every Miroooo Brush X2 order includes these essential accessories in the box for complete oral care at home and on the go.
+          While doing our research, we found that Miroooo is currently running a{" "}
+          <strong className="font-extrabold text-slate-900 bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">
+            Biggest Christmas Sale
+          </strong>{" "}
+          where you can get these premium accessories bundled for free with
+          every Miroooo Brush X2 order.
         </p>
 
         <div className="grid grid-cols-3 gap-2 sm:gap-6 mb-8">
           {/* Luxury Travel Case */}
-          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative">
+          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative flex flex-col justify-between">
             <div className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce">
               FREE
             </div>
@@ -401,13 +411,18 @@ function PackagePanel({
                 className="w-full aspect-square object-cover"
               />
             </a>
-            <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
-              Luxury Travel Case
-            </p>
+            <div>
+              <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
+                Luxury Travel Case
+              </p>
+              <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
+                {giftValues.case}
+              </p>
+            </div>
           </div>
 
           {/* Wall-Mounted Storage */}
-          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative">
+          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative flex flex-col justify-between">
             <div
               className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce"
               style={{ animationDelay: "0.2s" }}
@@ -431,13 +446,18 @@ function PackagePanel({
                 className="w-full aspect-square object-cover"
               />
             </a>
-            <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
-              Wall-Mounted Storage
-            </p>
+            <div>
+              <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
+                Wall-Mounted Storage
+              </p>
+              <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
+                {giftValues.dock}
+              </p>
+            </div>
           </div>
 
           {/* Free Brush Heads */}
-          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative">
+          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative flex flex-col justify-between">
             <div
               className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce"
               style={{ animationDelay: "0.4s" }}
@@ -461,9 +481,14 @@ function PackagePanel({
                 className="w-full aspect-square object-cover"
               />
             </a>
-            <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
-              Free Brush Heads
-            </p>
+            <div>
+              <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
+                Free Brush Heads
+              </p>
+              <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
+                {giftValues.heads}
+              </p>
+            </div>
           </div>
         </div>
 

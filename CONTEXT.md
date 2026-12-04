@@ -12316,3 +12316,45 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `snyk_code_scan` on `ElectricToothbrushesAdvertorial.tsx`: Skipped/blocked because Snyk MCP returned `User not authenticated. Please run 'snyk_auth' first`.
 - **Commit & Push Status**:
   - Ran `git fetch --all --prune` (`0/0` against `origin/main` at `abfbaad`), then committed and pushed clean changeset (`ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) to `origin/main` per explicit user instruction.
+
+
+## 2026-12-04 (Follow-up) — Align Brush PackagePanel with BestProductVerdict Gift Values, Cut Prices & Biggest Christmas Sale (Local Only)
+
+- **Date / Time**: 2026-12-04T08:36:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: "just like on best verdict fix this section on your brush pages why u not mentiontiong price and in cards below cut prices same as on best verdict, but strictly don't add that coupon code contianer keep that aside rest fix this are mention CHristmans sale here too as happening on best mask page" (with attached screenshot of `bestproductverdict.com/best-electric-toothbrush-uk-2026`).
+  - Protected Scope: Strictly confined to `PackagePanel` in `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` inside `trustpilotreview-shop`. Strictly excluded the coupon code + countdown container. Preserved existing gift card titles (`Luxury Travel Case`, `Wall-Mounted Storage`, `Free Brush Heads`), images, outbound links, `Check Availability` CTA, all non-brush pages, and `Best_Product_Verdict` (read-only reference). No commit or push performed because the follow-up request did not explicitly request GitHub publication.
+- **Starting & Ending Git State**:
+  - Branch: `main` at `60757a9` matching `origin/main` (`0/0` before edits).
+  - Ending: Modified locally in `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` and `CONTEXT.md`.
+- **Inspected Reference Files**:
+  - `E:\1st YEAR DTU\New folder\Best_Product_Verdict\src\components\LuxuryToothbrushLandingPage.tsx` (read-only)
+  - `apps/site/src/legacy-pages/BestLedFaceMaskAdvertorial.tsx`
+- **Changed Files**:
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (`PackagePanel`, lines 335–502):
+    - Added market-aware `giftValues`:
+      - UK: `£39 Value` (`£19 value`, `£10 value`, `£10 value`)
+      - US: `$49 Value` (`$25 value`, `$12 value`, `$12 value`)
+      - AU: `$69 Value` (`$35 value`, `$18 value`, `$16 value`)
+    - Updated package heading to `Free Gifts Included in Your Package ({giftValues.total})`.
+    - Updated paragraph copy to match the mask page's Christmas Sale highlight (`While doing our research, we found that Miroooo is currently running a <strong className="font-extrabold text-slate-900 bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">Biggest Christmas Sale</strong> where you can get these premium accessories bundled for free with every Miroooo Brush X2 order.`).
+    - Added cut-price `line-through` labels (`{giftValues.case}`, `{giftValues.dock}`, `{giftValues.heads}`) below each gift card title with `flex flex-col justify-between` alignment.
+    - Kept coupon code container excluded.
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (Exit Code 0, 115/115 static pages generated).
+  - Built HTML audit across all 42 brush HTML files: 14 UK (`£39 Value`), 14 US (`$49 Value`), 14 AU (`$69 Value`), 42 `Biggest Christmas Sale`, 0 `COUPON:` / `MIROOOO10`.
+  - Chrome DevTools MCP verification on `http://localhost:3023`:
+    - `/best-electric-toothbrush-uk-2026` (desktop `1440x900` & mobile `390x844`): Verified `Your Package (£39 Value)`, `Biggest Christmas Sale` amber pill, `£19 value` / `£10 value` / `£10 value` cut prices, no coupon box, 0 horizontal overflow.
+    - `/best-electric-toothbrush-us-2026` & `/best-electric-toothbrush-au-2026`: Verified `$49 Value` (`$25`/`$12`/`$12`) and `$69 Value` (`$35`/`$18`/`$16`) with `Biggest Christmas Sale` and no coupon box.
+  - `snyk_code_scan` on `ElectricToothbrushesAdvertorial.tsx`: Blocked (`User not authenticated. Please run 'snyk_auth' first`).
+- **Commit / Push Status**:
+  - Local working tree only. No commit, push, branch, PR, or deployment performed; awaiting user confirmation to push to GitHub.
+
+- **Follow-up Publish Directive (`2026-12-04T08:46:30+05:30`)**:
+  - User instructed: `"yes push clean code on github after taking pull"`.
+  - Verified `git fetch --all --prune` and `git pull --ff-only origin main` (`Already up to date` at `60757a9`, `0/0`).
+  - Staging and pushing the clean 2-file changeset (`apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) directly to `origin/main`.
