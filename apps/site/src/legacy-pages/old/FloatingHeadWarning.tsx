@@ -331,7 +331,7 @@ export default function FloatingHeadWarning() {
                         £449
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                        BIGGEST CHRISTMAS SALE
+                        BIGGEST CYBER MONDAY SALE
                       </span>
                     </div>
 
@@ -373,7 +373,7 @@ export default function FloatingHeadWarning() {
                   <p className="text-slate-600 leading-relaxed">
                     With 7 therapeutic wavelengths, wireless tap operation, and
                     Health Canada Approval, it gives you over £700 worth of clinical
-                    technology for just £179 during the Christmas Sale, backed
+                    technology for just £179 during the Cyber Monday Sale, backed
                     by a <strong>90-day money-back guarantee</strong>.
                   </p>
                 </div>
