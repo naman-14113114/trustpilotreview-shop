@@ -328,7 +328,7 @@ export default function BrandNamePremium() {
                         £449
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                        24H CYBER MONDAY EXTENDED
+                        CYBER MONDAY EXTENDED
                       </span>
                     </div>
 
@@ -371,7 +371,7 @@ export default function BrandNamePremium() {
                     Health Canada Approved, with 192 high-density LEDs and 7
                     clinical colours, it comes with a{" "}
                     <strong>90-day money-back guarantee</strong> and £128 in free
-                    gifts for £179 during the 24-Hour Cyber Monday Extended Sale.
+                    gifts for £179 during the Cyber Monday Extended Sale.
                   </p>
                 </div>
 
