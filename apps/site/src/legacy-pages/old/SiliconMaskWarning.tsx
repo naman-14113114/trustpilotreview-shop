@@ -390,7 +390,7 @@ export default function SiliconMaskWarning() {
                         £449
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                        BIGGEST CYBER MONDAY SALE
+                        24H CYBER MONDAY EXTENDED
                       </span>
                     </div>
 
@@ -466,7 +466,7 @@ export default function SiliconMaskWarning() {
                         "100% Light Transmission: Direct photonic energy without the 15-25% light absorption loss seen in silicone covers.",
                         "7-Colour Spectrum: Full treatment range (Red, Blue, Green, Cyan, Yellow, Purple & White) plus 830nm NIR.",
                         "Integrated Neck Coverage: Simultaneous face and neck rejuvenation included standard.",
-                        "60% Off Cyber Monday Offer: Available today for £179 with a full 90-day risk-free trial.",
+                        "60% Off 24h Cyber Monday Extended Offer: Available today for £179 with a full 90-day risk-free trial.",
                       ].map((pro, idx) => {
                         const [bold, ...rest] = pro.split(":");
                         return (
