@@ -762,21 +762,29 @@ export function CompetitorComparisonTable({
       {/* Table Container */}
       <div className="overflow-x-auto -mx-2 sm:mx-0">
         <table
-          className={`w-full text-left border-collapse table-fixed font-sans ${
-            isTwoProducts ? "min-w-full" : "min-w-[720px] lg:min-w-full"
+          className={`w-full text-left border-collapse font-sans ${
+            isTwoProducts
+              ? "min-w-full table-fixed md:table-auto"
+              : "min-w-[720px] lg:min-w-full table-fixed"
           }`}
         >
           <thead>
             <tr className="border-b-2 border-slate-200">
               <th
-                className={`py-4 px-3 sm:px-4 font-bold text-slate-900 text-xs sm:text-sm md:text-base ${featureColWidth} bg-slate-50/50 rounded-tl-xl align-bottom font-sans`}
+                className={`py-4 px-3 sm:px-4 font-bold text-slate-900 text-xs sm:text-sm md:text-base ${
+                  isTwoProducts
+                    ? "w-[30%] md:w-[1%] md:whitespace-nowrap"
+                    : featureColWidth
+                } bg-slate-50/50 rounded-tl-xl align-bottom font-sans`}
               >
                 Feature / Metric
               </th>
               {products.map((prod) => (
                 <th
                   key={prod.rank}
-                  className={`py-4 px-2 text-center ${productColWidth} align-top border-l border-slate-200 ${
+                  className={`py-4 px-2 text-center ${
+                    isTwoProducts ? "w-[35%] md:w-1/2" : productColWidth
+                  } align-top border-l border-slate-200 ${
                     prod.rank === 1 ? "bg-emerald-50/40" : "bg-white"
                   }`}
                 >
@@ -791,8 +799,16 @@ export function CompetitorComparisonTable({
                     <div
                       className={
                         prod.rank === 1
-                          ? "w-full max-w-[95px] sm:max-w-[110px] md:max-w-[125px] aspect-square mb-2.5 rounded-2xl overflow-hidden bg-white border-2 border-emerald-500/50 shadow-md flex items-center justify-center p-0"
-                          : "w-full max-w-[95px] sm:max-w-[110px] md:max-w-[125px] aspect-square mb-2.5 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm flex items-center justify-center p-1.5"
+                          ? `w-full ${
+                              isTwoProducts
+                                ? "max-w-[105px] sm:max-w-[155px] md:max-w-[195px] lg:max-w-[215px]"
+                                : "max-w-[95px] sm:max-w-[110px] md:max-w-[125px]"
+                            } aspect-square mb-2.5 rounded-2xl overflow-hidden bg-white border-2 border-emerald-500/50 shadow-md flex items-center justify-center p-0`
+                          : `w-full ${
+                              isTwoProducts
+                                ? "max-w-[105px] sm:max-w-[155px] md:max-w-[195px] lg:max-w-[215px]"
+                                : "max-w-[95px] sm:max-w-[110px] md:max-w-[125px]"
+                            } aspect-square mb-2.5 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm flex items-center justify-center p-1.5`
                       }
                     >
                       <img
@@ -807,7 +823,13 @@ export function CompetitorComparisonTable({
                         }
                       />
                     </div>
-                    <span className="font-bold text-slate-900 text-sm sm:text-base md:text-lg line-clamp-1 mb-1 font-sans">
+                    <span
+                      className={`font-bold text-slate-900 mb-1 font-sans ${
+                        isTwoProducts
+                          ? "text-[13px] sm:text-base md:text-lg leading-tight"
+                          : "text-sm sm:text-base md:text-lg line-clamp-1"
+                      }`}
+                    >
                       {prod.shortName}
                     </span>
                     <div className="mb-2 scale-90 sm:scale-100">
@@ -841,7 +863,11 @@ export function CompetitorComparisonTable({
                 key={row.key}
                 className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/60"}
               >
-                <td className="py-3.5 px-3 sm:px-4 font-semibold text-slate-800 align-middle text-xs sm:text-sm font-sans">
+                <td
+                  className={`py-3.5 px-3 sm:px-4 font-semibold text-slate-800 align-middle text-xs sm:text-sm font-sans ${
+                    isTwoProducts ? "md:whitespace-nowrap" : ""
+                  }`}
+                >
                   {row.label}
                 </td>
                 {products.map((prod) => {
@@ -860,7 +886,11 @@ export function CompetitorComparisonTable({
                               <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                               <span>3 Free Gifts (£128)</span>
                             </div>
-                            <div className="grid grid-cols-3 gap-1 sm:gap-2.5 w-full max-w-[290px]">
+                            <div
+                              className={`grid grid-cols-3 gap-1 sm:gap-2.5 w-full ${
+                                isTwoProducts ? "max-w-[340px]" : "max-w-[290px]"
+                              }`}
+                            >
                               {giftItems.map((gift) => (
                                 <div
                                   key={gift.name}

@@ -12405,3 +12405,62 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Desktop (`1440x900`, subagent `a3a10c65-249a-4c58-90c5-a572c893fb45`) and Mobile (`390x844`, subagent `cbddc276-0f48-485c-98d7-881783be4ef2`) browser QA on local Next.js server (`http://localhost:3025` and `http://localhost:3026`): Confirmed HTTP `200`, H1 `"CurrentBody vs Buudy"`, centered VS hero showcase, comparison table directly after Dr. Megan Vincze card, all 3 eager-loaded free gift thumbnails visibly painted, only `#1 Buudy` and `#2 CurrentBody` cards, `0` console errors, `0` local asset errors, `0` horizontal overflow, `0` mojibake, and `/currentbody-vs-buudy` regression check passed intact.
 - **Commit & Push Status**:
   - Checked `git fetch --all --prune` before push, then committed and pushed clean changeset (`MaskAdvertorialCommon.tsx`, `CurrentbodyLedMaskComparison.tsx`, `CONTEXT.md`) to `origin/main` per explicit user request.
+
+
+## 2026-12-10 (Follow-up) — `/currentbody-vs-buudy-led-mask`: Light VS Hero with Top5 Buudy Image, Red VS Badge & Tighter Comparison Feature Column (Local Only)
+
+- **Date / Time**: 2026-12-10T00:55:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop` / `https://trustpilotreview-shop-six.vercel.app/currentbody-vs-buudy-led-mask`)
+- **User Intent & Protected Scope**:
+  - Request: `"no need fo this dark backgorund behind above image section and no nee to mention #1 and conteder above image, increase price size show it clearly and use that top5 buudy imaeg in this section not this #1 image. No border on buudy no need to highlight it and vs bg is not green it should be same red as of cross. 2. see 2nd image u are taking so much space for these feature column keep buudy and currnetbody column size same but reduce this feature column size so that buudy and current body column size increase so do there imaegs and they look bigger, no need to reduce text size thats all ok and no need to go in other line in same row"` (with 2 desktop screenshots of the live Vercel deployment at `abbf6cf`).
+  - Protected Scope: Strictly confined to `/currentbody-vs-buudy-led-mask` (`CurrentbodyLedMaskComparison.tsx`), opt-in `isTwoProducts` styling in `MaskAdvertorialCommon.tsx`, and new local asset `apps/site/public/img/buudy-top5-panel.webp`. Held strictly locally without commit/push per Rule 4 (no explicit push/commit request in this follow-up turn).
+- **Starting & Ending Git State**:
+  - Starting: Clean at commit `abbf6cf` (`feat(mask-pages): focus /currentbody-vs-buudy-led-mask strictly on Buudy vs CurrentBody`) matching `origin/main` (`0/0`).
+  - Ending: Modified locally in `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`, `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`, `CONTEXT.md`, and untracked `apps/site/public/img/buudy-top5-panel.webp`.
+- **Changes Implemented**:
+  1. **New Asset (`apps/site/public/img/buudy-top5-panel.webp`, `306x460`)**:
+     - Extracted cleanly via `ffmpeg` (`crop=306:461:615:0`) from the middle Buudy panel of `apps/site/public/img/TOP 5 LED Mask uk.png`.
+  2. **Hero VS Section (`BuudyVsCurrentBodyHero` in `CurrentbodyLedMaskComparison.tsx`)**:
+     - Removed dark gradient container (`bg-gradient-to-br from-slate-950...`), `#1 Pick` / `Contender` pills, and Buudy's emerald border/glow so it sits cleanly on the white header surface with matching neutral card frames (`bg-white shadow-md rounded-2xl`).
+     - Replaced `/img/57-w.webp` in the hero VS banner with `/img/buudy-top5-panel.webp` (`object-cover object-center`).
+     - Changed `VS` badge background from emerald to `bg-red-500` (matching the `text-red-500` comparison cross).
+     - Enlarged product titles (`text-sm sm:text-xl md:text-2xl text-slate-900`) and prices (`£179` `£449` and `£399.99` at `text-xl sm:text-3xl md:text-4xl font-black text-slate-900`).
+  3. **Comparison Table Column Sizing & Image Scale (`CompetitorComparisonTable` in `MaskAdvertorialCommon.tsx`, scoped to `isTwoProducts`)**:
+     - Switched desktop table layout to `table-fixed md:table-auto`, first column to `w-[30%] md:w-[1%] md:whitespace-nowrap`, and both product columns to `w-[35%] md:w-1/2` (plus `md:whitespace-nowrap` on feature row `<td>` labels so every row stays on one line with zero extra space).
+     - Enlarged 2-product table thumbnails from `max-w-[95px] sm:max-w-[110px] md:max-w-[125px]` to `max-w-[105px] sm:max-w-[155px] md:max-w-[195px] lg:max-w-[215px]` and free-gift grid max width to `max-w-[340px]`.
+     - Removed `line-clamp-1` truncation for `isTwoProducts` header `shortName` so `"Buudy 7 Colour"` displays completely on `390px` mobile without ellipsis.
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (`0` errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (`0` errors).
+  - `pnpm verify:parity`: Passed (`Exit Code 0`).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (`Exit Code 0`, `115/115` static routes).
+  - Desktop (`1440x900`, subagent `a3a10c65-249a-4c58-90c5-a572c893fb45`) and Mobile (`390x844`, subagent `cbddc276-0f48-485c-98d7-881783be4ef2`) browser QA on `http://localhost:3027` & `http://localhost:3028`:
+    - Desktop column widths measured: `th[0]` = `267.09px` (all 8 labels single-line), `th[1]` (`Buudy`) = `388.21px`, `th[2]` (`CurrentBody`) = `383.36px`; table product images `211x211px` and `201.67x201.67px`; hero VS banner verified at `y = 0` (`buudy-top5-panel.webp` `270x270px`, `currentbody.png` `246x246px`, red `VS` circle, no `#1`/`Contender` labels, no dark box, no green border).
+    - Mobile (`390x844`): `"Buudy 7 Colour"` renders in full without ellipsis, all 3 free gift thumbnails visible, `0` horizontal overflow, `0` console errors, `0` local asset errors.
+- **Commit & Push Status**:
+  - Local working tree only (`abbf6cf` remains `HEAD` and `origin/main`). Awaiting explicit user confirmation to commit and push.
+
+
+## 2026-12-10 (Final Hero Polish & Push) — `/currentbody-vs-buudy-led-mask`: Full 1:1 Buudy Image & Background-Free Red Italic `VS`
+
+- **Date / Time**: 2026-12-10T01:12:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop` / `https://trustpilotreview-shop-six.vercel.app/currentbody-vs-buudy-led-mask`)
+- **User Intent & Protected Scope**:
+  - Request: `'"E:\1st YEAR DTU\New folder\Buddy\Images\compressed.webp" this is 1;1 of buudy I wnatu to use in VS at above why u crop it show it fully and VS not in circle write something stylish like no bg only VS with same red color text rest all okay check locally and push clean code on github after completion'`
+  - Scope: Confined strictly to the hero VS banner image & `VS` typography in `CurrentbodyLedMaskComparison.tsx`, plus replacing temporary `buudy-top5-panel.webp` with `apps/site/public/img/buudy-7-colour-led-mask-uk.webp`.
+- **Changes Implemented**:
+  1. Copied `E:\1st YEAR DTU\New folder\Buddy\Images\compressed.webp` (`1254x1254` 1:1, SHA256 `317D83B453ED439E4A9993BCFA48EBA52571E36040627C2EA9B4B5151F276626`) to `apps/site/public/img/buudy-7-colour-led-mask-uk.webp` and deleted `apps/site/public/img/buudy-top5-panel.webp`.
+  2. Updated `BuudyVsCurrentBodyHero` in `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`:
+     - Rendered `/img/buudy-7-colour-led-mask-uk.webp` uncropped (`object-contain`) inside `aspect-square`.
+     - Replaced the `bg-red-500` circle around `VS` with stylish background-free red typography (`<span aria-label="versus" className="font-serif italic font-black text-red-500 text-2xl sm:text-4xl md:text-5xl tracking-[0.06em] leading-none select-none">VS</span>`).
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`, `pnpm --filter @trustpilotreview/site lint`, `pnpm verify:parity`, and `pnpm --filter @trustpilotreview/site exec next build --webpack` (`115/115` static routes) all passed (`Exit Code 0`).
+  - Browser subagents (`a3a10c65` & `cbddc276`) hit `RESOURCE_EXHAUSTED (code 429)`, so verified directly via `chrome-devtools-mcp` on `http://localhost:3029/currentbody-vs-buudy-led-mask` (`1440x900` desktop & `390x844` mobile request / `501px` Chrome minimum window width):
+    - `h1`: `"CurrentBody vs Buudy\nUnited Kingdom - 2026"`
+    - `buudyHero`: `naturalWidth: 1254`, `naturalHeight: 1254`, rendered `270x270px` desktop / `164x164px` mobile
+    - `cbHero`: `naturalWidth: 1080`, `naturalHeight: 1080`, rendered `246x246px` desktop / `148x148px` mobile
+    - `vs`: `bg: rgba(0, 0, 0, 0)`, `color: oklch(0.637 0.237 25.331)` (red-500), `fontSize: 48px`, `fontStyle: italic`
+    - `ths`: `Feature / Metric` (`267.09px`), `#1 WINNER` (`388.21px`), `#2 RANKED` (`383.36px`)
+    - `overflowX: false`, `hasOtherBrands: false`, `hasMojibake: false`, all local `/img/*`, `/_next/*`, `/assets/*` HTTP `200`/`206`/`304` (`va.tawk.to/v1/session/start` returned 400 on localhost).
+- **Commit & Push Status**:
+  - Checked `git fetch --all --prune`, then committed and pushed clean changeset (`CONTEXT.md`, `apps/site/public/img/buudy-7-colour-led-mask-uk.webp`, `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`, `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`) to `origin/main` per explicit user request.

@@ -141,56 +141,46 @@ const comparisonRows: ComparisonRowDef[] = TOP_5_LED_MASK_COMPARISON_ROWS.map(
 
 function BuudyVsCurrentBodyHero() {
   return (
-    <div className="w-full max-w-5xl mx-auto mb-10 md:mb-12 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 border border-slate-800 shadow-2xl p-4 sm:p-8 md:p-10 relative overflow-hidden">
-      <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-slate-400/10 blur-3xl" />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-6 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent"
-      />
-
-      <div className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-6 md:gap-10">
+    <div className="w-full max-w-4xl mx-auto mb-10 md:mb-12 py-2 sm:py-4">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-6 md:gap-10">
         {/* Left: Buudy */}
         <div className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider mb-2.5 sm:mb-4">
-            <Award size={12} className="sm:w-3.5 sm:h-3.5 shrink-0" />
-            #1 Pick
-          </span>
-          <div className="w-full max-w-[130px] min-[420px]:max-w-[160px] sm:max-w-[230px] md:max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-white border-2 border-emerald-400/70 shadow-[0_12px_35px_rgba(16,185,129,0.28)]">
+          <div className="w-full max-w-[136px] min-[420px]:max-w-[164px] sm:max-w-[240px] md:max-w-[270px] aspect-square rounded-2xl overflow-hidden bg-white shadow-md flex items-center justify-center">
             <img
-              src="/img/57-w.webp"
+              src="/img/buudy-7-colour-led-mask-uk.webp"
               alt="Buudy 7 Colour LED Mask"
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
-          <p className="mt-2.5 sm:mt-4 font-serif font-bold text-white text-xs sm:text-lg md:text-xl leading-tight">
+          <p className="mt-3 sm:mt-4 font-serif font-bold text-slate-900 text-sm sm:text-xl md:text-2xl leading-tight">
             Buudy 7 Colour
           </p>
-          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm font-semibold text-emerald-300">
-            £179{" "}
-            <span className="text-slate-400 line-through font-normal ml-1">
+          <p className="mt-1 sm:mt-1.5 flex items-baseline justify-center gap-1.5 sm:gap-2">
+            <span className="text-xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+              £179
+            </span>
+            <span className="text-sm sm:text-lg md:text-xl text-slate-400 line-through font-semibold">
               £449
             </span>
           </p>
         </div>
 
-        {/* Center VS Medallion */}
-        <div className="flex flex-col items-center justify-center shrink-0">
-          <div className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 text-white font-serif font-black text-sm sm:text-xl md:text-2xl tracking-wider flex items-center justify-center shadow-[0_0_28px_rgba(16,185,129,0.55)] ring-4 ring-slate-900 border border-emerald-300/60">
+        {/* Center Stylish VS (no background, same red as comparison cross) */}
+        <div className="flex flex-col items-center justify-center shrink-0 px-1 sm:px-2">
+          <span
+            aria-label="versus"
+            className="font-serif italic font-black text-red-500 text-2xl sm:text-4xl md:text-5xl tracking-[0.06em] leading-none select-none"
+          >
             VS
-          </div>
+          </span>
         </div>
 
         {/* Right: CurrentBody */}
         <div className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 text-slate-300 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 sm:mb-4">
-            Contender
-          </span>
-          <div className="w-full max-w-[130px] min-[420px]:max-w-[160px] sm:max-w-[230px] md:max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-white border border-slate-300/40 shadow-xl p-2 sm:p-3 flex items-center justify-center">
+          <div className="w-full max-w-[136px] min-[420px]:max-w-[164px] sm:max-w-[240px] md:max-w-[270px] aspect-square rounded-2xl overflow-hidden bg-white shadow-md p-2 sm:p-3 flex items-center justify-center">
             <img
               src="/img/currentbody.png"
               alt="CurrentBody LED Mask"
@@ -200,11 +190,13 @@ function BuudyVsCurrentBodyHero() {
               className="w-full h-full object-contain"
             />
           </div>
-          <p className="mt-2.5 sm:mt-4 font-serif font-bold text-white text-xs sm:text-lg md:text-xl leading-tight">
+          <p className="mt-3 sm:mt-4 font-serif font-bold text-slate-900 text-sm sm:text-xl md:text-2xl leading-tight">
             CurrentBody Skin
           </p>
-          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm font-semibold text-slate-300">
-            £399.99
+          <p className="mt-1 sm:mt-1.5 flex items-baseline justify-center">
+            <span className="text-xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+              £399.99
+            </span>
           </p>
         </div>
       </div>
