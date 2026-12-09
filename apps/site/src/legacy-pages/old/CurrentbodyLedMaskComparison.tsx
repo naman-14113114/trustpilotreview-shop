@@ -7,6 +7,7 @@ import {
   BUUDY_OFFICIAL_URL,
   BUUDY_7_COLOR_DOTS,
   CANONICAL_5_COMPARISON_PRODUCTS,
+  TOP_5_LED_MASK_COMPARISON_ROWS,
   EXPERT_PROFILE,
   CTAButton,
   MetricBar,
@@ -19,6 +20,8 @@ import {
   StickyMobileCta,
   MaskFooter,
   preventPlaceholderNavigation,
+  type ComparisonRowDef,
+  type ComparisonTableItem,
 } from "@/features/mask-common/MaskAdvertorialCommon";
 
 const products = [
@@ -100,93 +103,127 @@ const products = [
       { label: "Affordability", value: 42 },
     ],
   },
+];
+
+const comparisonProducts: ComparisonTableItem[] = [
   {
-    id: 3,
-    rank: "#3",
-    name: "Omnilux LED Mask",
-    image: "/img/omnilux.png",
-    price: "£348",
-    rating: "4.6 / 5",
-    link: "https://amzn.to/4s0Zcf7",
-    isWinner: false,
-    siliconWarning: true,
-    description: [
-      "Omnilux remains a preeminent name in the light therapy industry, recognized for bringing professional-grade standards to the home skincare market. Utilizing a clinically proven combination of red and near-infrared LED light, this device is specifically engineered to target deep-set wrinkles and revitalize skin texture.",
-      "While it carries a premium price point of £348, the mask is highly regarded for its ergonomic design, offering a comfortable fit that ensures a seamless user experience. Favored by dermatological experts, it has earned praise for delivering high-quality results.",
-      "For buyers prioritizing multi-spectrum skin health and full face-plus-neck therapy, Omnilux's £348 face-only price and lack of blue or yellow light make it a narrower investment than our winning pick.",
-    ],
-    pros: [
-      'Strong Clinical Backing: The device is FDA-cleared and dermatologist-recommended, with clinical studies showing high user satisfaction (e.g., "95% reported brighter & plumper skin").',
-      "Good Guarantee: Offers a 30-day, no-hassle, money-back guarantee, which is more straightforward than some competitors.",
-      "High-Quality Brand: Omnilux is a well-known, trusted brand that originated in the professional medical device market.",
-      "Portable Design: The mask is flexible, portable, and comes with a rechargeable controller and carry bag.",
-    ],
-    cons: [
-      "Extremely High Price: At £348, it is significantly more expensive than the Buudy mask (£179).",
-      "No Neck Coverage: The £348 price is for the face mask only. A separate neck and chest piece must be purchased for an additional £348, making the total cost for full coverage nearly £696.",
-      "Very Limited Treatment Modes: This mask is an anti-aging device only. It is limited to just 2 light wavelengths (Red and NIR) and is missing the 5 other modes (like Blue, Green, and Yellow) that come standard with the Buudy mask.",
-      'Not a Complete Solution: The company explicitly states the Contour mask "will not clear acne breakouts" and that customers must buy a different $395 mask ("Omnilux Clear") for that purpose. The Buudy mask handles both concerns in one device.',
-      "Fewer LEDs: It is equipped with only 132 LEDs, which is significantly fewer than the Buudy mask's 192 high-density LEDs, offering less complete light coverage.",
-      'Mixed User Results: Despite the high rating, some verified reviewers report issues, stating they "Not noticed any difference yet" even after using it 5 times a week for a couple of months.',
-      "Silicone Mask Dangers: Recent studies have highlighted potential safety and hygiene concerns with flexible silicone LED masks. <a href='https://www.bestledfacemask.org/silicone-led-mask-dangers' target='_blank' class='text-red-500 hover:text-red-700 underline font-bold'>Read Full Report</a>",
-    ],
-    metrics: [
-      { label: "Light Effectiveness", value: 76 },
-      { label: "Skin Comfort and Fit", value: 88 },
-      { label: "Ease of Use", value: 87 },
-      { label: "Material Quality", value: 92 },
-      { label: "Affordability", value: 45 },
+    ...CANONICAL_5_COMPARISON_PRODUCTS[0],
+    freeGiftItems: [
+      {
+        name: "Travel Box",
+        image: "/img/93-w.webp",
+        value: "£39",
+      },
+      {
+        name: "LED Torch",
+        image: "/img/35-w.webp",
+        value: "£69",
+      },
+      {
+        name: "Skincare Guide",
+        image: "/img/94-w.webp",
+        value: "£20",
+      },
     ],
   },
   {
-    id: 4,
-    rank: "#4",
-    name: "Shark CryoGlow LED Mask",
-    image: "/img/shark.png",
-    price: "£299.99",
-    rating: "4.6 / 5",
-    link: "https://link.amazon/B0cFRb4P4",
-    isWinner: false,
-    description: [
-      "The Shark CryoGlow LED Face Mask features integrated under-eye cooling technology, making it a unique 2-in-1 solution for facial care. Endorsed by beauty editors, it offers three chill levels and four treatment modes, utilizing Red and Blue light.",
-      "The independent clinical studies excel at brightening the under-eye area with cooling pads that visibly reduce puffiness after a single use.",
-      "However, at 675g, it is exceptionally heavy, rigid, lacks neck coverage, and misses out on 5 therapeutic wavelengths found in Buudy.",
-    ],
-    pros: [
-      'Unique Cooling Technology: Its main selling point is the "Insta-Chill" cryo-therapy for the under-eyes, a feature not found in standard LED masks, which helps to soothe and depuff.',
-      "Developed with Dermatologists: The product is backed by dermatologists, which adds to its credibility.",
-      "Strong Brand & Reviews: Shark is a well-known, trusted brand, and the mask has a high 4.6-star rating from over 500 reviews.",
-      "Fast Treatment Times: With pre-programmed sessions as short as 6-8 minutes, it offers a very quick daily treatment.",
-    ],
-    cons: [
-      "Extremely High Price: At £299.99, it is significantly more expensive than the Buudy mask (£179) for what is arguably less technology.",
-      "No Neck Coverage: The device is for the face only and offers no treatment for the neck, a key area of concern for aging that is included with the Buudy mask.",
-      "Severely Limited Light Modes: The mask is heavily focused on its cooling gimmick and offers very few light options. It is missing 5 of the 7 wavelengths (Green, Yellow, Cyan, Purple, White) that the Buudy mask has for targeting dark spots, skin balancing, and reducing swelling.",
-      "Unspecified LED Count: A major red flag. The page does not state the number of LEDs, suggesting the count is low. A lower LED count (compared to Buudy's 192 high-density LEDs) means less power and less even skin coverage.",
-      "Very Heavy & Rigid: At 675g, this mask is exceptionally heavy. This, combined with a rigid (non-silicone) design, can make it uncomfortable to wear and may not fit all face shapes well.",
-      "Not a Complete Solution: It's a 2-in-1 device that compromises on the LED therapy. A customer wanting to treat hyperpigmentation (Green light) or balance skin texture (Yellow light) would get no benefit from this mask.",
-    ],
-    metrics: [
-      { label: "Light Effectiveness", value: 65 },
-      { label: "Skin Comfort and Fit", value: 52 },
-      { label: "Ease of Use", value: 75 },
-      { label: "Material Quality", value: 85 },
-      { label: "Affordability", value: 55 },
-    ],
+    ...CANONICAL_5_COMPARISON_PRODUCTS[1],
+    image: "/img/currentbody.png",
   },
 ];
+
+const comparisonRows: ComparisonRowDef[] = TOP_5_LED_MASK_COMPARISON_ROWS.map(
+  (row) =>
+    row.key === "freeGifts"
+      ? { ...row, label: "3 Free Gifts Included (£128 Value)" }
+      : row
+);
+
+function BuudyVsCurrentBodyHero() {
+  return (
+    <div className="w-full max-w-5xl mx-auto mb-10 md:mb-12 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 border border-slate-800 shadow-2xl p-4 sm:p-8 md:p-10 relative overflow-hidden">
+      <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-slate-400/10 blur-3xl" />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-6 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent"
+      />
+
+      <div className="relative z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-6 md:gap-10">
+        {/* Left: Buudy */}
+        <div className="flex flex-col items-center text-center">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider mb-2.5 sm:mb-4">
+            <Award size={12} className="sm:w-3.5 sm:h-3.5 shrink-0" />
+            #1 Pick
+          </span>
+          <div className="w-full max-w-[130px] min-[420px]:max-w-[160px] sm:max-w-[230px] md:max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-white border-2 border-emerald-400/70 shadow-[0_12px_35px_rgba(16,185,129,0.28)]">
+            <img
+              src="/img/57-w.webp"
+              alt="Buudy 7 Colour LED Mask"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <p className="mt-2.5 sm:mt-4 font-serif font-bold text-white text-xs sm:text-lg md:text-xl leading-tight">
+            Buudy 7 Colour
+          </p>
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm font-semibold text-emerald-300">
+            £179{" "}
+            <span className="text-slate-400 line-through font-normal ml-1">
+              £449
+            </span>
+          </p>
+        </div>
+
+        {/* Center VS Medallion */}
+        <div className="flex flex-col items-center justify-center shrink-0">
+          <div className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-700 text-white font-serif font-black text-sm sm:text-xl md:text-2xl tracking-wider flex items-center justify-center shadow-[0_0_28px_rgba(16,185,129,0.55)] ring-4 ring-slate-900 border border-emerald-300/60">
+            VS
+          </div>
+        </div>
+
+        {/* Right: CurrentBody */}
+        <div className="flex flex-col items-center text-center">
+          <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 text-slate-300 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 sm:mb-4">
+            Contender
+          </span>
+          <div className="w-full max-w-[130px] min-[420px]:max-w-[160px] sm:max-w-[230px] md:max-w-[260px] aspect-square rounded-2xl overflow-hidden bg-white border border-slate-300/40 shadow-xl p-2 sm:p-3 flex items-center justify-center">
+            <img
+              src="/img/currentbody.png"
+              alt="CurrentBody LED Mask"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <p className="mt-2.5 sm:mt-4 font-serif font-bold text-white text-xs sm:text-lg md:text-xl leading-tight">
+            CurrentBody Skin
+          </p>
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm font-semibold text-slate-300">
+            £399.99
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function CurrentbodyLedMaskComparison() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
       {/* Emerald Masthead */}
       <EmeraldMasthead
-        title="CurrentBody vs Buudy: Best LED Face Mask UK"
+        title="CurrentBody vs Buudy"
         badgeText="United Kingdom - 2026"
       />
 
-      {/* Expert Reviewer Card */}
+      {/* Hero VS Banner & Expert Reviewer Card */}
       <ExpertReviewerCard
+        customBanner={<BuudyVsCurrentBodyHero />}
         customBio={
           <p>
             With {EXPERT_PROFILE.yearsExperience} years of experience in
@@ -203,6 +240,16 @@ export default function CurrentbodyLedMaskComparison() {
       />
 
       <main className="max-w-6xl mx-auto px-4 py-12">
+        {/* Head-to-Head Comparison Table (right after Dr section) */}
+        <CompetitorComparisonTable
+          products={comparisonProducts}
+          rows={comparisonRows}
+          title="Buudy vs CurrentBody Side-by-Side Comparison"
+          subtitle="Detailed technical specifications, light wavelengths, included neck coverage, 3 free gifts (£128 value), and ownership value compared between Buudy and CurrentBody."
+          swipeHint=""
+          className="mt-0 mb-14"
+        />
+
         {/* Intro */}
         <div className="prose prose-lg prose-slate w-full max-w-none mb-16 space-y-6">
           <p>
@@ -221,7 +268,7 @@ export default function CurrentbodyLedMaskComparison() {
         </div>
 
         {/* 10 Evaluation Criteria */}
-        <EvaluationCriteriaSection />
+        <EvaluationCriteriaSection testedCount="both Buudy 7 Colour and CurrentBody LED masks" />
 
         {/* Product Cards */}
         <div className="space-y-16">
@@ -461,19 +508,6 @@ export default function CurrentbodyLedMaskComparison() {
 
         {/* Dermatologist's Verdict Video Section */}
         <DermatologistVerdictSection />
-
-        {/* 4-Product Comparison Table */}
-        <CompetitorComparisonTable
-          products={[
-            CANONICAL_5_COMPARISON_PRODUCTS[1],
-            CANONICAL_5_COMPARISON_PRODUCTS[0],
-            CANONICAL_5_COMPARISON_PRODUCTS[2],
-            CANONICAL_5_COMPARISON_PRODUCTS[3],
-          ]}
-          title="Top 4 LED Face Masks Side-by-Side Comparison"
-          subtitle="Detailed technical specifications, light wavelengths, included coverage, and ownership value compared across CurrentBody, Buudy, Omnilux, and Shark."
-          swipeHint="← Swipe horizontally to compare all 4 masks →"
-        />
       </main>
 
       <MaskFooter />

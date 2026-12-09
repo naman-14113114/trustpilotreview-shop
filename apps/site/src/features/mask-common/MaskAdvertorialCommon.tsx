@@ -180,24 +180,28 @@ export function EmeraldMasthead({
 
 export function ExpertReviewerCard({
   customBio,
+  customBanner,
   bannerImage = "/img/TOP 5 LED Mask uk.png",
   bannerAlt = "Top LED masks comparison for the UK",
 }: {
   customBio?: React.ReactNode;
+  customBanner?: React.ReactNode;
   bannerImage?: string;
   bannerAlt?: string;
 }) {
   return (
     <header className="bg-white border-b border-slate-200 pt-10 pb-12 px-4 md:pt-12 md:pb-16">
       <div className="max-w-6xl mx-auto text-center">
-        <img
-          src={bannerImage}
-          alt={bannerAlt}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="w-full max-w-5xl mx-auto aspect-[1536/461] object-cover rounded-3xl shadow-xl border border-slate-100 mb-10 md:mb-12"
-        />
+        {customBanner ?? (
+          <img
+            src={bannerImage}
+            alt={bannerAlt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full max-w-5xl mx-auto aspect-[1536/461] object-cover rounded-3xl shadow-xl border border-slate-100 mb-10 md:mb-12"
+          />
+        )}
 
         <div className="bg-white p-6 md:p-8 rounded-sm shadow-[0_4px_12px_rgba(0,0,0,0.1)] max-w-5xl mx-auto border border-slate-100 text-slate-800">
           <div className="flex flex-col md:block items-center text-center md:text-left w-full">
@@ -544,6 +548,12 @@ export function DermatologistVerdictSection({
   );
 }
 
+export interface ComparisonFreeGiftItem {
+  name: string;
+  image: string;
+  value: string;
+}
+
 export interface ComparisonTableItem {
   rank: number;
   name: string;
@@ -560,6 +570,7 @@ export interface ComparisonTableItem {
   eyeProtection: boolean;
   cordlessRechargeable: boolean;
   freeGifts: boolean;
+  freeGiftItems?: ComparisonFreeGiftItem[];
   moneyBackTrial: string;
   freeDelivery?: boolean;
 }
@@ -693,22 +704,46 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
 
 export function CompetitorComparisonTable({
   products = CANONICAL_5_COMPARISON_PRODUCTS,
+  rows = TOP_5_LED_MASK_COMPARISON_ROWS,
   title = "Top 5 LED Face Masks Side-by-Side Comparison",
   subtitle = "Detailed technical specifications, light wavelengths, included coverage, and ownership value compared across the UK's leading 2026 models.",
   swipeHint = "← Swipe horizontally to compare all 5 masks →",
+  className = "mt-16 mb-12",
 }: {
   products?: ComparisonTableItem[];
+  rows?: ComparisonRowDef[];
   title?: string;
   subtitle?: string;
   swipeHint?: string;
+  className?: string;
 }) {
-  const featureColWidth = products.length === 4 ? "w-[22%]" : "w-[18%]";
-  const productColWidth = products.length === 4 ? "w-[19.5%]" : "w-[16.4%]";
+  const isTwoProducts = products.length === 2;
+  const hasFreeGiftShowcase = products.some(
+    (prod) => prod.freeGiftItems && prod.freeGiftItems.length > 0
+  );
+  const featureColWidth = isTwoProducts
+    ? "w-[28%] sm:w-[32%]"
+    : products.length === 4
+      ? "w-[22%]"
+      : "w-[18%]";
+  const productColWidth = isTwoProducts
+    ? "w-[36%] sm:w-[34%]"
+    : products.length === 4
+      ? "w-[19.5%]"
+      : "w-[16.4%]";
 
   return (
-    <section className="bg-white rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200 shadow-sm mt-16 mb-12 max-w-6xl mx-auto font-sans">
+    <section
+      className={`bg-white rounded-3xl ${
+        isTwoProducts ? "p-3 sm:p-8 md:p-10" : "p-5 sm:p-8 md:p-10"
+      } border border-slate-200 shadow-sm max-w-6xl mx-auto font-sans ${className}`}
+    >
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
+      <div
+        className={`text-center max-w-3xl mx-auto ${
+          isTwoProducts ? "mb-6 md:mb-10" : "mb-8 md:mb-10"
+        }`}
+      >
         <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
           {title}
         </h2>
@@ -718,13 +753,19 @@ export function CompetitorComparisonTable({
       </div>
 
       {/* Mobile Swipe Hint */}
-      <div className="block lg:hidden text-center text-xs text-slate-500 font-medium mb-4 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100 font-sans">
-        {swipeHint}
-      </div>
+      {swipeHint && (
+        <div className="block lg:hidden text-center text-xs text-slate-500 font-medium mb-4 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100 font-sans">
+          {swipeHint}
+        </div>
+      )}
 
       {/* Table Container */}
       <div className="overflow-x-auto -mx-2 sm:mx-0">
-        <table className="w-full text-left border-collapse min-w-[720px] lg:min-w-full table-fixed font-sans">
+        <table
+          className={`w-full text-left border-collapse table-fixed font-sans ${
+            isTwoProducts ? "min-w-full" : "min-w-[720px] lg:min-w-full"
+          }`}
+        >
           <thead>
             <tr className="border-b-2 border-slate-200">
               <th
@@ -757,7 +798,7 @@ export function CompetitorComparisonTable({
                       <img
                         src={prod.image}
                         alt={prod.name}
-                        loading="lazy"
+                        loading={isTwoProducts ? "eager" : "lazy"}
                         decoding="async"
                         className={
                           prod.rank === 1
@@ -795,7 +836,7 @@ export function CompetitorComparisonTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-xs sm:text-sm font-sans">
-            {TOP_5_LED_MASK_COMPARISON_ROWS.map((row, idx) => (
+            {rows.map((row, idx) => (
               <tr
                 key={row.key}
                 className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/60"}
@@ -804,6 +845,61 @@ export function CompetitorComparisonTable({
                   {row.label}
                 </td>
                 {products.map((prod) => {
+                  if (row.key === "freeGifts" && hasFreeGiftShowcase) {
+                    const giftItems = prod.freeGiftItems ?? [];
+                    return (
+                      <td
+                        key={`${prod.rank}-${row.key}`}
+                        className={`py-4 px-1.5 sm:px-3 text-center align-middle border-l border-slate-100 ${
+                          prod.rank === 1 ? "bg-emerald-50/20" : ""
+                        }`}
+                      >
+                        {giftItems.length > 0 ? (
+                          <div className="flex flex-col items-center">
+                            <div className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-[10px] sm:text-xs font-extrabold mb-2">
+                              <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <span>3 Free Gifts (£128)</span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-1 sm:gap-2.5 w-full max-w-[290px]">
+                              {giftItems.map((gift) => (
+                                <div
+                                  key={gift.name}
+                                  className="flex flex-col items-center bg-white rounded-lg sm:rounded-xl p-1 sm:p-1.5 border border-emerald-200/80 shadow-2xs"
+                                >
+                                  <div className="relative w-full aspect-square rounded-md sm:rounded-lg overflow-hidden bg-slate-50 border border-slate-100">
+                                    <span className="absolute top-0.5 right-0.5 bg-blue-600 text-white font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded-full leading-tight z-10">
+                                      FREE
+                                    </span>
+                                    <img
+                                      src={gift.image}
+                                      alt={gift.name}
+                                      loading="eager"
+                                      decoding="async"
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  <span className="mt-1 text-[8px] sm:text-[11px] font-bold text-slate-900 leading-tight line-clamp-2">
+                                    {gift.name}
+                                  </span>
+                                  <span className="text-[8px] sm:text-[10px] text-slate-400 line-through font-medium">
+                                    {gift.value}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center justify-center gap-1">
+                            <XCircle className="w-5 h-5 text-red-500 shrink-0" />
+                            <span className="text-[11px] sm:text-xs font-semibold text-red-600">
+                              None Included
+                            </span>
+                          </div>
+                        )}
+                      </td>
+                    );
+                  }
+
                   if (row.kind === "boolean") {
                     const isPassed = (prod as any)[row.key];
                     return (

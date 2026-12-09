@@ -12358,3 +12358,50 @@ ext/image unconfigured host 500 error that was crashing the page.
   - User instructed: `"yes push clean code on github after taking pull"`.
   - Verified `git fetch --all --prune` and `git pull --ff-only origin main` (`Already up to date` at `60757a9`, `0/0`).
   - Staging and pushing the clean 2-file changeset (`apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) directly to `origin/main`.
+
+
+## 2026-12-10 — `/currentbody-vs-buudy-led-mask`: 2-Brand Only Face-Off (Buudy vs CurrentBody), VS Hero Banner, Comparison Moved Below Dr Card with 3 Free Gift Images
+
+- **Date / Time**: 2026-12-10T00:35:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop` / `https://trustpilotreview-shop-six.vercel.app/currentbody-vs-buudy-led-mask`)
+- **User Intent & Protected Scope**:
+  - Request: `"update your memory, take pull from github and make changes on this page only: https://trustpilotreview-shop-six.vercel.app/currentbody-vs-buudy-led-mask Iwnat this page totaly of buudy and currentBody no other brand should be there on this page. 1. Best LED Face Mask UK remove this from heading only CurrentBody vs Buudy 2. instead of that top5 iameg only show Buudy and CurrentBody image at center seperate with VS inbetween them (show it like premium good competitive look) 3. move that comparison from below just after Dr section ends and compare only Buudy and currentBody and add 3free gift point in comparison with imaegs of Buudy free gift 4. The no need to show other #3, omnilux and shark remove them totally, check locally use multple sub agents and push clean code on github"`
+  - Protected Scope: Strictly confined to `/currentbody-vs-buudy-led-mask` (`CurrentbodyLedMaskComparison.tsx`) and backward-compatible optional props in `MaskAdvertorialCommon.tsx`. Zero visual or structural changes to `/currentbody-vs-buudy` (`CurrentbodyComparison.tsx`), `/best-led-face-mask-uk-2026` (`BestLedFaceMaskAdvertorial.tsx`), all other mask/warning/blog routes, all non-mask routes (hair dryers, electric toothbrushes, grounding sheets, pillows, water flossers, hearing aids), and any outside repository.
+- **Starting & Synchronized Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - Starting local `HEAD`: `b24388e` (`feat(brush): add package gift values, cut prices and Christmas Sale callout across all 42 brush pages`, clean worktree).
+  - Executed `git pull --ff-only origin main`: fast-forwarded `b24388e..7685c8a` (incorporating `60757a9`, `abfbaad`, `09fb37b`, `ebc5e68`, `e6202cc`, `2638d79`, `61a7eb8`, `7685c8a` — latest: `Switch Buudy LED Mask sale to Holiday Sale`).
+- **Inspected Files & Live Reference**:
+  - Live URL inspected via browser subagent: `https://trustpilotreview-shop-six.vercel.app/currentbody-vs-buudy-led-mask` (HTTP `200`).
+  - `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`
+  - `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`
+  - `apps/site/src/legacy-pages/old/CurrentbodyComparison.tsx` (read-only reference)
+  - `apps/site/src/legacy-pages/BestLedFaceMaskAdvertorial.tsx` (read-only reference)
+  - `apps/site/src/lib/expertProfile.ts`, `apps/site/src/lib/metadata.ts`
+- **Changed Files & Implementation Details**:
+  1. `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`:
+     - Added optional `customBanner?: React.ReactNode` prop on `ExpertReviewerCard` (defaults to the existing `/img/TOP 5 LED Mask uk.png` `<img>` when omitted).
+     - Added `ComparisonFreeGiftItem` interface and optional `freeGiftItems?: ComparisonFreeGiftItem[]` on `ComparisonTableItem`.
+     - Added optional `rows`, `className`, `isTwoProducts = products.length === 2`, and `hasFreeGiftShowcase` support on `CompetitorComparisonTable`:
+       - For 2-product tables (`isTwoProducts`), sets `w-[28%] sm:w-[32%]` / `w-[36%] sm:w-[34%]`, `min-w-full`, `p-3 sm:p-8 md:p-10`, `mb-6 md:mb-10`, eager image loading (`loading="eager"`), and hides `swipeHint` when empty `""`.
+       - When `row.key === "freeGifts"` and `hasFreeGiftShowcase` is true, renders the `3 Free Gifts (£128)` badge + 3 eager-loaded gift thumbnails (`grid-cols-3`) for Buudy and `None Included` for CurrentBody.
+       - All 4-product and 5-product callers preserve exact existing padding, margins, column widths, swipe hint, and boolean check/cross rendering.
+  2. `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`:
+     - **Heading**: Updated `<EmeraldMasthead title="CurrentBody vs Buudy" badgeText="United Kingdom - 2026" />` (removed `"Best LED Face Mask UK"`).
+     - **Hero VS Showcase (`BuudyVsCurrentBodyHero`)**: Passed via `customBanner` to `ExpertReviewerCard`. Renders `#1 Pick` **Buudy 7 Colour** (`/img/57-w.webp`, `£179` / `£449`) on the left and `Contender` **CurrentBody Skin** (`/img/currentbody.png`, `£399.99`) on the right inside a dark slate/emerald arena separated by a centered **VS** medallion (`grid-cols-[1fr_auto_1fr]`, visible on both desktop and mobile).
+     - **Comparison Table Moved Below Dr. Megan Vincze Card**: Moved `<CompetitorComparisonTable />` from bottom of `<main>` to the very first section inside `<main>` (`className="mt-0 mb-14"`), comparing ONLY `#1 Winner Buudy 7 Colour` and `#2 Ranked CurrentBody` (`/img/currentbody.png`) across 8 rows including `"3 Free Gifts Included (£128 Value)"` with `/img/93-w.webp` (`Travel Box`, `£39`), `/img/35-w.webp` (`LED Torch`, `£69`), and `/img/94-w.webp` (`Skincare Guide`, `£20`).
+     - **Removed #3 Omnilux & #4 Shark**: Deleted Omnilux and Shark product cards and table columns completely (`products` now contains only `#1 Buudy 7 Colour LED Mask` and `#2 CurrentBody LED Mask`; `EvaluationCriteriaSection` uses `testedCount="both Buudy 7 Colour and CurrentBody LED masks"`).
+     - Preserved Buudy checkout URL (`https://www.buudy.co.uk/products/buudy-led-face-mask`), `HOLIDAY SALE` badges, `FreeGiftsBox`, `DermatologistVerdictSection`, `MaskFooter`, and `StickyMobileCta`.
+- **Mistakes Caught & Fixed During Verification**:
+  - Initial `MaskAdvertorialCommon.tsx` edit changed mobile padding/margin on `CompetitorComparisonTable` for all callers; scoped `p-3` / `mb-6` strictly to `isTwoProducts` so 4- and 5-product callers remain identical on mobile.
+  - Initial desktop screenshot showed lazy-loaded 3 free gift thumbnails in the moved table painting as grey placeholders right on scroll; changed those thumbnails and 2-product table header images to `loading="eager"` and re-verified painted pixels on both desktop and mobile.
+- **Verification Executed**:
+  - Multi-agent Code & Parity Audit (`23a31eba-3740-4577-b093-4df317a2b742`): Confirmed zero Omnilux/Shark/Dr. Dennis Gross/Top 5 text, zero mojibake, and all local asset paths present on disk.
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (`0` errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (`0` errors).
+  - `pnpm verify:parity`: Passed (`Exit Code 0`).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (`Exit Code 0`, `115/115` static routes).
+  - `snyk_code_scan`: Blocked (`User not authenticated. Please run 'snyk_auth' first`).
+  - Desktop (`1440x900`, subagent `a3a10c65-249a-4c58-90c5-a572c893fb45`) and Mobile (`390x844`, subagent `cbddc276-0f48-485c-98d7-881783be4ef2`) browser QA on local Next.js server (`http://localhost:3025` and `http://localhost:3026`): Confirmed HTTP `200`, H1 `"CurrentBody vs Buudy"`, centered VS hero showcase, comparison table directly after Dr. Megan Vincze card, all 3 eager-loaded free gift thumbnails visibly painted, only `#1 Buudy` and `#2 CurrentBody` cards, `0` console errors, `0` local asset errors, `0` horizontal overflow, `0` mojibake, and `/currentbody-vs-buudy` regression check passed intact.
+- **Commit & Push Status**:
+  - Checked `git fetch --all --prune` before push, then committed and pushed clean changeset (`MaskAdvertorialCommon.tsx`, `CurrentbodyLedMaskComparison.tsx`, `CONTEXT.md`) to `origin/main` per explicit user request.
