@@ -8,7 +8,7 @@
   var verdict = loader && loader.getAttribute("data-popup-site") === "bestproductverdict";
   var site = verdict ? "bestproductverdict.com" : "trustpilotreview.shop";
   var key = "buudy_exit_popup_seen_v3";
-  var paths = ["/best-led-face-mask-uk-2026", "/top-10/best-led-face-mask-uk-2026"];
+  var paths = ["/best-led-face-mask-uk-2026", "/best-led-face-mask", "/top-10/best-led-face-mask-uk-2026"];
   var started = Date.now();
   var shown = false;
   var blocked = false;

@@ -624,11 +624,47 @@ function getCanadaProducts(market: AdvertorialMarket) {
   return [buudy, currentBody, ...canadaCompetitorProducts];
 }
 
-function getProductsForMarket(market: AdvertorialMarket) {
-  if (market.key === "uk") return baseProducts;
-  if (market.key === "ca") return getCanadaProducts(market);
+type AdvertorialKeywordVariant = "default" | "best-led-face-mask";
 
-  return baseProducts.map((product) => localizeBaseProduct(product, market));
+function localizeProductNameForFaceMask(name: string) {
+  return name
+    .replace("Buudy 7 Colour LED Mask", "Buudy 7 Colour LED Face Mask")
+    .replace("CurrentBody LED Mask", "CurrentBody LED Face Mask")
+    .replace("Omnilux LED Mask", "Omnilux LED Face Mask")
+    .replace("Shark CryoGlow LED Mask", "Shark CryoGlow LED Face Mask")
+    .replace(
+      "Dr. Dennis Gross DRx SpectraLite",
+      "Dr. Dennis Gross DRx SpectraLite LED Face Mask",
+    );
+}
+
+function getProductsForMarket(
+  market: AdvertorialMarket,
+  keywordVariant: AdvertorialKeywordVariant = "default",
+) {
+  const localized =
+    market.key === "uk"
+      ? baseProducts
+      : market.key === "ca"
+        ? getCanadaProducts(market)
+        : baseProducts.map((product) => localizeBaseProduct(product, market));
+
+  if (keywordVariant !== "best-led-face-mask") {
+    return localized;
+  }
+
+  return localized.map((product) => ({
+    ...product,
+    name: localizeProductNameForFaceMask(product.name),
+    description: product.description.map((paragraph) =>
+      localizeProductNameForFaceMask(
+        paragraph.replace(
+          "Our top pick is the Buudy 7 Colour LED Mask",
+          "Our #1 pick for the best LED face mask is the Buudy 7 Colour LED Face Mask",
+        ),
+      ),
+    ),
+  }));
 }
 
 function preventPlaceholderNavigation(
@@ -1011,15 +1047,28 @@ function getComparisonProducts(market: AdvertorialMarket): ComparisonTableProduc
   ];
 }
 
-function CompetitorComparisonTable({ market }: { market: AdvertorialMarket }) {
-  const comparisonProducts = getComparisonProducts(market);
+function CompetitorComparisonTable({
+  market,
+  keywordVariant = "default",
+}: {
+  market: AdvertorialMarket;
+  keywordVariant?: AdvertorialKeywordVariant;
+}) {
+  const isFaceMaskKeyword = keywordVariant === "best-led-face-mask";
+  const comparisonProducts = getComparisonProducts(market).map((prod) =>
+    isFaceMaskKeyword
+      ? { ...prod, name: localizeProductNameForFaceMask(prod.name) }
+      : prod,
+  );
 
   return (
     <section className="bg-white rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200 shadow-sm mt-16 mb-12 max-w-6xl mx-auto font-sans">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
         <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
-          Top 5 LED Face Masks Side-by-Side Comparison
+          {isFaceMaskKeyword
+            ? "Top 5 Best LED Face Masks Side-by-Side Comparison"
+            : "Top 5 LED Face Masks Side-by-Side Comparison"}
         </h2>
         <p className="text-slate-600 mt-2 text-sm md:text-base font-sans">
           Detailed technical specifications, light wavelengths, included coverage, and ownership value compared across the {market.countryAdjective ? market.countryAdjective : "UK"}&apos;s leading 2026 models.
@@ -1028,7 +1077,9 @@ function CompetitorComparisonTable({ market }: { market: AdvertorialMarket }) {
 
       {/* Mobile Swipe Hint */}
       <div className="block lg:hidden text-center text-xs text-slate-500 font-medium mb-4 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100 font-sans">
-        ← Swipe horizontally to compare all 5 masks →
+        {isFaceMaskKeyword
+          ? "← Swipe horizontally to compare all 5 LED face masks →"
+          : "← Swipe horizontally to compare all 5 masks →"}
       </div>
 
       {/* Table Container */}
@@ -1219,11 +1270,28 @@ function CompetitorComparisonTable({ market }: { market: AdvertorialMarket }) {
 
 export default function Home({
   market: marketKey = "uk",
+  keywordVariant = "default",
   context,
-}: { market?: AdvertorialMarketKey } & MarketContextProps) {
+}: {
+  market?: AdvertorialMarketKey;
+  keywordVariant?: AdvertorialKeywordVariant;
+} & MarketContextProps) {
   const market = getAdvertorialMarket(marketKey);
+  const isFaceMaskKeyword = keywordVariant === "best-led-face-mask";
+  const canonicalPageUrl = isFaceMaskKeyword
+    ? "https://www.trustpilotreview.shop/best-led-face-mask"
+    : "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026";
+  const pageTitleText = isFaceMaskKeyword
+    ? "Best LED Face Mask (2026) | Top 5 Best LED Face Masks Tested UK"
+    : "Best LED Face Mask UK (2026) | Top 5 Light Therapy Masks Compared";
+  const pageDescriptionText = isFaceMaskKeyword
+    ? "Compare the top 5 best LED face masks in the UK for 2026. Independently tested for red & near-infrared wavelengths, face and neck coverage, safety, comfort, and value."
+    : "Compare the top 5 best LED face masks in the UK for 2026. Ranked for light therapy wavelengths, face and neck coverage, red light therapy, wrinkles, acne and overall value.";
+  const buudySchemaName = isFaceMaskKeyword
+    ? "Buudy 7 Colour LED Face Mask (Face & Neck)"
+    : "Buudy 7 Colour LED Mask (Face & Neck)";
   const updatedDate = useMarketUpdatedDate(market, context.updatedDate);
-  const products = getProductsForMarket(market);
+  const products = getProductsForMarket(market, keywordVariant);
   const heroImage =
     market.key === "ca"
       ? "/img/TOP 5 LED Mask.png"
@@ -1239,6 +1307,38 @@ export default function Home({
       setIsVerdictVideoPlaying(false);
     });
   };
+
+  const faqItems = [
+    {
+      question: "What is the best LED face mask in the UK in 2026?",
+      answer: isFaceMaskKeyword
+        ? "The Buudy 7 Colour LED Face Mask ranks #1 in the UK for 2026. It features 7 therapeutic wavelengths plus 830nm near-infrared, built-in neck coverage, cordless tap controls, and a 90-day money-back guarantee at £179."
+        : "The Buudy 7 Colour LED Mask ranks #1 in the UK for 2026. It features 7 therapeutic wavelengths plus 830nm near-infrared, built-in neck coverage, cordless tap controls, and a 90-day money-back guarantee at £179.",
+    },
+    {
+      question: "Does LED light face mask therapy really work for wrinkles and acne?",
+      answer:
+        "Yes, clinical research confirms that specific LED wavelengths stimulate collagen synthesis (Red and Near-Infrared light) to reduce wrinkles and eliminate P. acnes bacteria (Blue light) to clear active breakouts.",
+    },
+    {
+      question: isFaceMaskKeyword
+        ? "What makes the Buudy 7 Colour LED Face Mask different from single-colour masks?"
+        : "What makes the Buudy 7 Colour LED Mask different from single-colour masks?",
+      answer: isFaceMaskKeyword
+        ? "While single-colour masks only emit red light, the Buudy 7 Colour LED Face Mask offers Red, Blue, Green, Cyan, Yellow, Purple, and White light plus 830nm Near-Infrared to target pigmentation, redness, acne, and deep wrinkles in one device."
+        : "While single-colour masks only emit red light, the Buudy 7 Colour LED Mask offers Red, Blue, Green, Cyan, Yellow, Purple, and White light plus 830nm Near-Infrared to target pigmentation, redness, acne, and deep wrinkles in one device.",
+    },
+    {
+      question: "Why is neck coverage important for LED face mask therapy?",
+      answer:
+        "The delicate neck and décolletage area ages faster than facial skin. Masks lacking neck coverage leave a noticeable age gap, whereas Buudy includes full face and neck coverage standard.",
+    },
+    {
+      question: "How often should you use an at-home LED light therapy face mask?",
+      answer:
+        "For optimal results, use an at-home LED face mask for 10 to 15 minutes, 3 to 5 times per week. Most users notice visible skin improvements within 4 to 8 weeks.",
+    },
+  ];
 
   const ledMaskJsonLd = {
     "@context": "https://schema.org",
@@ -1279,9 +1379,9 @@ export default function Home({
       },
       {
         "@type": "WebPage",
-        "@id": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#webpage",
-        "url": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026",
-        "name": "Best LED Face Mask UK (2026) | Top 5 Light Therapy Masks Compared",
+        "@id": `${canonicalPageUrl}#webpage`,
+        "url": canonicalPageUrl,
+        "name": pageTitleText,
         "isPartOf": {
           "@id": "https://www.trustpilotreview.shop/#website",
         },
@@ -1300,13 +1400,12 @@ export default function Home({
       },
       {
         "@type": "Article",
-        "@id": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#article",
+        "@id": `${canonicalPageUrl}#article`,
         "mainEntityOfPage": {
-          "@id": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#webpage",
+          "@id": `${canonicalPageUrl}#webpage`,
         },
-        "headline": "Best LED Face Mask UK (2026) | Top 5 Light Therapy Masks Compared",
-        "description":
-          "Compare the top 5 best LED face masks in the UK for 2026. Ranked for light therapy wavelengths, face and neck coverage, red light therapy, wrinkles, acne and overall value.",
+        "headline": pageTitleText,
+        "description": pageDescriptionText,
         "image": "https://www.trustpilotreview.shop/img/TOP%205%20LED%20Mask%20uk.png",
         "author": {
           "@id": "https://www.trustpilotreview.shop/#author-dr-megan-vincze",
@@ -1328,8 +1427,8 @@ export default function Home({
       },
       {
         "@type": "Product",
-        "@id": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#product-buudy",
-        "name": "Buudy 7 Colour LED Mask (Face & Neck)",
+        "@id": `${canonicalPageUrl}#product-buudy`,
+        "name": buudySchemaName,
         "image": "https://www.trustpilotreview.shop/img/57-w.webp",
         "description": "7-colour medical-grade LED face and neck therapy mask featuring 830nm near-infrared, cordless rechargeable tap technology, and Buudy AI guided sessions.",
         "brand": {
@@ -1366,93 +1465,37 @@ export default function Home({
             "ratingValue": "4.9",
             "bestRating": "5",
           },
-          "reviewBody": "Buudy 7 Colour LED Mask is our top pick in the UK for 2026. It combines 7 visible light wavelengths plus 830nm near-infrared with built-in neck coverage, offering superior at-home light therapy results at £179.",
+          "reviewBody": isFaceMaskKeyword
+            ? "Buudy 7 Colour LED Face Mask is our #1 pick for the best LED face mask in the UK for 2026. It combines 7 visible light wavelengths plus 830nm near-infrared with built-in neck coverage, offering superior at-home light therapy results at £179."
+            : "Buudy 7 Colour LED Mask is our top pick in the UK for 2026. It combines 7 visible light wavelengths plus 830nm near-infrared with built-in neck coverage, offering superior at-home light therapy results at £179.",
         },
       },
       {
         "@type": "ItemList",
-        "@id": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#itemlist",
-        "name": "Top 5 LED Face Masks UK 2026",
+        "@id": `${canonicalPageUrl}#itemlist`,
+        "name": isFaceMaskKeyword
+          ? "Top 5 Best LED Face Masks UK 2026"
+          : "Top 5 LED Face Masks UK 2026",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
         "numberOfItems": 5,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Buudy 7 Colour LED Mask",
-            "url": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#product-1",
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "CurrentBody LED Mask",
-            "url": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#product-2",
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Omnilux LED Mask",
-            "url": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#product-3",
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Shark CryoGlow LED Mask",
-            "url": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#product-4",
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "Dr. Dennis Gross DRx SpectraLite",
-            "url": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#product-5",
-          },
-        ],
+        "itemListElement": products.map((product) => ({
+          "@type": "ListItem",
+          "position": product.rank,
+          "name": product.name,
+          "url": `${canonicalPageUrl}#product-${product.id}`,
+        })),
       },
       {
         "@type": "FAQPage",
-        "@id": "https://www.trustpilotreview.shop/best-led-face-mask-uk-2026#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the best LED face mask in the UK in 2026?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The Buudy 7 Colour LED Mask ranks #1 in the UK for 2026. It features 7 therapeutic wavelengths plus 830nm near-infrared, built-in neck coverage, cordless tap controls, and a 90-day money-back guarantee at £179.",
-            },
+        "@id": `${canonicalPageUrl}#faq`,
+        "mainEntity": faqItems.map((item) => ({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.answer,
           },
-          {
-            "@type": "Question",
-            "name": "Does LED light face mask therapy really work for wrinkles and acne?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, clinical research confirms that specific LED wavelengths stimulate collagen synthesis (Red and Near-Infrared light) to reduce wrinkles and eliminate P. acnes bacteria (Blue light) to clear active breakouts.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "What makes the Buudy 7 Colour LED Mask different from single-colour masks?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "While single-colour masks only emit red light, the Buudy 7 Colour LED Mask offers Red, Blue, Green, Cyan, Yellow, Purple, and White light plus 830nm Near-Infrared to target pigmentation, redness, acne, and deep wrinkles in one device.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "Why is neck coverage important for LED face mask therapy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The delicate neck and décolletage area ages faster than facial skin. Masks lacking neck coverage leave a noticeable age gap, whereas Buudy includes full face and neck coverage standard.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "How often should you use an at-home LED light therapy face mask?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For optimal results, use an at-home LED face mask for 10 to 15 minutes, 3 to 5 times per week. Most users notice visible skin improvements within 4 to 8 weeks.",
-            },
-          },
-        ],
+        })),
       },
     ],
   };
@@ -1485,7 +1528,11 @@ export default function Home({
         <div className="max-w-6xl mx-auto text-center">
           <img
             src={heroImage}
-            alt={`Top LED masks comparison for ${market.titleCountry}`}
+            alt={
+              isFaceMaskKeyword
+                ? `Top 5 best LED face masks compared in ${market.titleCountry} for 2026`
+                : `Top LED masks comparison for ${market.titleCountry}`
+            }
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -1551,21 +1598,41 @@ export default function Home({
             results.
           </p>
           <p>
-            So we tested <strong>18 of the most popular LED masks</strong> over{" "}
-            <strong>200+ hours</strong>, comparing wavelengths, light coverage,
-            comfort, eye safety, neck treatment, ease of use, reviews, price,
-            and guarantees.
+            So we tested{" "}
+            <strong>
+              {isFaceMaskKeyword
+                ? "18 of the most popular LED face masks"
+                : "18 of the most popular LED masks"}
+            </strong>{" "}
+            over <strong>200+ hours</strong>, comparing wavelengths, light
+            coverage, comfort, eye safety, neck treatment, ease of use, reviews,
+            price, and guarantees.
           </p>
           <p>
             The biggest finding was simple: a higher price did not always mean
-            better results. The best masks used the right wavelengths, gave even
-            face and neck coverage, and were easy enough to use consistently at
-            home.
+            better results. The{" "}
+            {isFaceMaskKeyword ? (
+              <strong>best LED face masks</strong>
+            ) : (
+              "best masks"
+            )}{" "}
+            used the right wavelengths, gave even face and neck coverage, and
+            were easy enough to use consistently at home.
           </p>
           <p>
-            Below, we rank the LED masks that actually stood out, including the
-            one we believe offers the strongest balance of results, safety,
-            comfort, and value for {market.buyerLabel}.
+            {isFaceMaskKeyword ? (
+              <>
+                Below, we rank the best LED face masks that actually stood out,
+                including the #1 best LED face mask overall for results, safety,
+                comfort, and value for {market.buyerLabel}.
+              </>
+            ) : (
+              <>
+                Below, we rank the LED masks that actually stood out, including
+                the one we believe offers the strongest balance of results,
+                safety, comfort, and value for {market.buyerLabel}.
+              </>
+            )}
           </p>
         </div>
 
@@ -1655,7 +1722,11 @@ export default function Home({
                       {product.isWinner ? (
                         <a
                           href={product.link}
-                          aria-label="View the Buudy LED Mask and customer reviews"
+                          aria-label={
+                            isFaceMaskKeyword
+                              ? "View the Buudy 7 Colour LED Face Mask and customer reviews"
+                              : "View the Buudy LED Mask and customer reviews"
+                          }
                           className="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
                         >
                           <GreenStarRating
@@ -2005,7 +2076,11 @@ export default function Home({
                     playsInline
                     preload="metadata"
                     poster="/assets/buudy-dermatologist-verdict-poster.jpg"
-                    aria-label="Dermatologist walkthrough of the Buudy 7 Colour LED Mask"
+                    aria-label={
+                      isFaceMaskKeyword
+                        ? "Dermatologist walkthrough of the Buudy 7 Colour LED Face Mask"
+                        : "Dermatologist walkthrough of the Buudy 7 Colour LED Mask"
+                    }
                     onPlay={() => setIsVerdictVideoPlaying(true)}
                     onPause={() => setIsVerdictVideoPlaying(false)}
                     onEnded={() => setIsVerdictVideoPlaying(false)}
@@ -2041,7 +2116,9 @@ export default function Home({
               {/* Right Content Area */}
               <div className="flex flex-col justify-center text-center">
                 <h3 className="text-xl md:text-3xl lg:text-4xl font-bold text-black mb-3 md:mb-4 font-serif tracking-tight">
-                  Buudy 7 Colour LED Mask
+                  {isFaceMaskKeyword
+                    ? "Buudy 7 Colour LED Face Mask"
+                    : "Buudy 7 Colour LED Mask"}
                 </h3>
 
                 <div className="w-28 md:w-32 h-[1px] bg-[#d4af37] mx-auto mb-5 md:mb-6"></div>
@@ -2077,7 +2154,36 @@ export default function Home({
         </div>
 
         {/* 5-Product Side-by-Side Comparison Table */}
-        <CompetitorComparisonTable market={market} />
+        <CompetitorComparisonTable
+          market={market}
+          keywordVariant={keywordVariant}
+        />
+
+        {isFaceMaskKeyword && (
+          <section className="bg-white rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200 shadow-sm mb-12 max-w-6xl mx-auto font-sans">
+            <div className="text-center max-w-3xl mx-auto mb-8">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
+                Best LED Face Mask FAQs
+              </h2>
+              <p className="text-slate-600 mt-2 text-sm md:text-base">
+                Quick answers to the most common questions about choosing the
+                best LED face mask in the UK.
+              </p>
+            </div>
+            <div className="divide-y divide-slate-200 max-w-4xl mx-auto">
+              {faqItems.map((item) => (
+                <div key={item.question} className="py-5 first:pt-0 last:pb-0">
+                  <h3 className="text-base md:text-lg font-bold text-slate-900 mb-2">
+                    {item.question}
+                  </h3>
+                  <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+                    {item.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="mt-0 border-t border-slate-200 bg-white px-4 py-8 shadow-inner">
@@ -2098,10 +2204,18 @@ export default function Home({
       <div className="fixed bottom-0 left-0 right-0 p-3 bg-white border-t border-slate-200 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-50 md:hidden flex items-center justify-center">
         <OutboundButton
           href={market.buudyUrl}
-          ariaLabel="Take me to the winning LED Mask"
+          ariaLabel={
+            isFaceMaskKeyword
+              ? "Take me to the Best LED Face Mask"
+              : "Take me to the winning LED Mask"
+          }
           className="w-full text-center bg-emerald-500 text-white px-2 py-3.5 rounded-full font-bold text-[13px] sm:text-base shadow-lg shadow-emerald-500/30 whitespace-nowrap relative overflow-hidden group"
         >
-          <span className="relative z-10">Take me to the winning LED Mask</span>
+          <span className="relative z-10">
+            {isFaceMaskKeyword
+              ? "Take me to the Best LED Face Mask"
+              : "Take me to the winning LED Mask"}
+          </span>
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-[shimmer_2s_infinite]" />
         </OutboundButton>
       </div>

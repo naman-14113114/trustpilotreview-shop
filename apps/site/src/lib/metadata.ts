@@ -28,6 +28,12 @@ const routeMetadata: Record<string, RouteMetadata> = {
     description: defaultLedDescription,
     canonical: `${SITE_URL}/best-led-face-mask-uk-2026`
   },
+  "/best-led-face-mask": {
+    title: "Best LED Face Mask (2026) | Top 5 Best LED Face Masks Tested UK",
+    description:
+      "Compare the top 5 best LED face masks in the UK for 2026. Independently tested for red & near-infrared wavelengths, face and neck coverage, safety, comfort, and value.",
+    canonical: `${SITE_URL}/best-led-face-mask`
+  },
   "/best-led-face-mask-uk-2026-video-test": {
     title: "Best LED Face Mask UK (2026) | Best LED Light Therapy Mask Reviews",
     description: defaultLedDescription,
