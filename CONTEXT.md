@@ -12464,3 +12464,56 @@ ext/image unconfigured host 500 error that was crashing the page.
     - `overflowX: false`, `hasOtherBrands: false`, `hasMojibake: false`, all local `/img/*`, `/_next/*`, `/assets/*` HTTP `200`/`206`/`304` (`va.tawk.to/v1/session/start` returned 400 on localhost).
 - **Commit & Push Status**:
   - Checked `git fetch --all --prune`, then committed and pushed clean changeset (`CONTEXT.md`, `apps/site/public/img/buudy-7-colour-led-mask-uk.webp`, `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`, `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`) to `origin/main` per explicit user request.
+
+
+
+## 2026-12-11 — Mask Comparison Table Updates Across All LED Mask Pages (Treatment Time, App Companion, Cordless & Modes Cleanup)
+
+- **Date / Time**: 2026-12-11T11:25:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop` / `https://trustpilotreview-shop-six.vercel.app`)
+- **User Intent & Protected Scope**:
+  - Request: `"update your memory, take pull from github fix my compariosn below on all maks pages only if present: 1. remove (modes) from Light spectrum from all competitors 2. Remove this total skin helath point write Treatment Time Mine is 3 min rest see yourself 10 min or 15 min 3. Built-in Eype Protection is not in omnilux not in currentbody cross them 4. cordless handfree croos in omnilux and currentbody 5. add App companion point as on my prodcut page tick in buudy rest all cross check locally and push clean code on github"`
+  - Protected Scope: Strictly confined to the side-by-side `CompetitorComparisonTable` rows and product data on LED mask pages inside `trustpilotreview-shop`. Zero edits to non-mask routes (hair dryers, electric toothbrushes, grounding sheets, pillows, water flossers, hearing aids), non-comparison copy, prices, outbound links, tracking scripts, or any outside repository (`uk.Buudy Vercel Deployment` read-only reference for `App companion` wording only).
+- **Starting & Synchronized Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - Starting local `HEAD`: `0b54b2e` (clean worktree, 1 commit behind `origin/main` at `44cda4c` — `Add /best-led-face-mask clone optimized for best led face mask keyword`).
+  - Executed `git pull --ff-only origin main`: fast-forwarded cleanly `0b54b2e..44cda4c`.
+- **Inspected Files**:
+  - `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx`
+  - `apps/site/src/legacy-pages/BestLedFaceMaskAdvertorial.tsx`
+  - `apps/site/src/legacy-pages/old/CurrentbodyLedMaskComparison.tsx`
+  - `apps/site/src/legacy-pages/old/TherafaceComparison.tsx`
+  - `apps/site/src/legacy-pages/old/QureskincareComparison.tsx`
+  - `apps/site/src/legacy-pages/old/DeluxeskinComparison.tsx`
+  - `apps/site/src/legacy-pages/old/FloatingHeadWarning.tsx`, `SiliconMaskWarning.tsx`, `Article.tsx`, `LegacyRouteClient.tsx`, `app/[[...path]]/page.tsx`, `app/best-led-face-mask/page.tsx`, `app/best-led-face-mask-uk-2026/page.tsx`, `data/buudyEditorialPages.ts`, `features/buudy-comparisons/BuudyEditorialPage.tsx`, `lib/advertorialMarkets.ts`
+  - Read-only reference: `E:\1st YEAR DTU\New folder\uk.Buudy Vercel Deployment\src\components\product\ComparisonTable.tsx` (confirmed `App companion` row wording).
+- **Changed Files & Implementation Details**:
+  1. `apps/site/src/features/mask-common/MaskAdvertorialCommon.tsx` (shared across `/currentbody-vs-buudy-led-mask`, `/currentbody-vs-buudy`, `/theraface-vs-other-masks`, `/qureskincare-vs-buudy`, `/deluxeskin-vs-buudy`, `/silicone-led-mask-dangers`, `/floating-head-warning`, `/missing-colors-expose`, `/led-density-scam`, `/brand-name-premium`, `/new-advertorial`, `/best-led-face-mask-uk-2026-previous`, `/best-led-face-mask-uk-2026-video-test`, `/best-led-face-mask-video-review-uk`, `/blog/*`, and all legacy slug aliases):
+     - Removed `multiSkinModes` (`Total Skin Health (Acne, Tone, Aging)`) from `ComparisonTableItem`, `ComparisonRowDef`, `TOP_5_LED_MASK_COMPARISON_ROWS`, and `CANONICAL_5_COMPARISON_PRODUCTS`.
+     - Added `treatmentTime` (`Treatment Time`, `kind: "text"`) in row 3 and `appCompanion` (`App Companion`, `kind: "boolean"`) in row 6 (before `Free Deluxe Gift Bundle`).
+     - Updated `CANONICAL_5_COMPARISON_PRODUCTS`:
+       - `#1 Buudy 7 Colour LED Mask`: `lightWavelengths: "7 Colours + 830nm NIR"`, `treatmentTime: "3 min"`, `eyeProtection: true`, `cordlessRechargeable: true`, `appCompanion: true`.
+       - `#2 CurrentBody LED Mask`: `lightWavelengths: "Red & NIR"` (removed `(3 Modes)`), `treatmentTime: "10 min"`, `eyeProtection: false`, `cordlessRechargeable: false` (crossed), `appCompanion: false`.
+       - `#3 Omnilux LED Mask`: `lightWavelengths: "Red & NIR"` (removed `(2 Modes)`), `treatmentTime: "10 min"`, `eyeProtection: false`, `cordlessRechargeable: false` (crossed), `appCompanion: false`.
+       - `#4 Shark CryoGlow LED Mask`: `lightWavelengths: "Red & Blue"` (removed `(4 Modes)`), `treatmentTime: "6–8 min"`, `eyeProtection: true`, `cordlessRechargeable: false`, `appCompanion: false`.
+       - `#5 Dr. Dennis Gross DRx SpectraLite`: `lightWavelengths: "Red & Blue"` (removed `(3 Modes)`), `treatmentTime: "3 min"`, `eyeProtection: false`, `cordlessRechargeable: true`, `appCompanion: false`.
+  2. `apps/site/src/legacy-pages/BestLedFaceMaskAdvertorial.tsx` (powers `/best-led-face-mask-uk-2026` and `/best-led-face-mask`):
+     - Applied the exact same row schema (`Treatment Time` replacing `Total Skin Health (Acne, Tone, Aging)`, added `App Companion`) and product values across `TOP_5_LED_MASK_COMPARISON_ROWS` and `getComparisonProducts(market)` (including removing `(3 Modes)` from Kala and setting accurate `treatmentTime` + `appCompanion: false` on competitors in the `ca` fallback branch for type parity; note zero CA mask routes exist in `trustpilotreview-shop`).
+  3. `apps/site/src/legacy-pages/old/TherafaceComparison.tsx`:
+     - Updated `therafaceComparisonTableProducts`: CurrentBody & Omnilux `lightWavelengths` -> `"Red & NIR"`, `cordlessRechargeable: false`, `eyeProtection: false`; added `treatmentTime` (`3 min` Buudy, `9 min` TheraFace, `10 min` CurrentBody, `10 min` Omnilux, `6–8 min` Shark CryoGlow) and `appCompanion` (`true` Buudy, `false` all competitors).
+  4. `apps/site/src/legacy-pages/old/QureskincareComparison.tsx`:
+     - Updated `qureComparisonTableProducts`: CurrentBody & Omnilux `lightWavelengths` -> `"Red & NIR"`, `cordlessRechargeable: false`, `eyeProtection: false`; added `treatmentTime` (`3 min` Buudy, `3 min` Qure, `10 min` CurrentBody, `10 min` Omnilux, `6–8 min` Shark CryoGlow) and `appCompanion` (`true` Buudy, `false` all competitors).
+  5. `apps/site/src/legacy-pages/old/DeluxeskinComparison.tsx`:
+     - Updated `deluxeskinComparisonTableProducts`: CurrentBody & Omnilux `lightWavelengths` -> `"Red & NIR"`, `cordlessRechargeable: false`, `eyeProtection: false`; added `treatmentTime` (`3 min` Buudy, `10–15 min` DeluxeSkin, `10 min` CurrentBody, `10 min` Omnilux, `6–8 min` Shark CryoGlow) and `appCompanion` (`true` Buudy, `false` all competitors).
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (`0` errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (`0` errors).
+  - `pnpm verify:parity`: Passed (`Exit Code 0`).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (`Exit Code 0`, `116/116` static routes generated cleanly).
+  - `snyk_code_scan`: Blocked (`User not authenticated. Please run 'snyk_auth' first`).
+  - Local Next.js server (`http://localhost:3031`) verified via `chrome-devtools-mcp`:
+    - Desktop (`1283px` / `1440x900`) and mobile (`501px` Chrome minimum window width from `390x844` resize) inspected visually via screenshots on `/best-led-face-mask-uk-2026` and `/currentbody-vs-buudy-led-mask`: confirmed 9-row table, zero `(Modes)` suffixes, `Treatment Time` row replacing `Total Skin Health (Acne, Tone, Aging)`, `Built-in Eye Protection` & `Cordless & Hands-Free` crossed on CurrentBody & Omnilux, `App Companion` ticked on Buudy and crossed on all competitors, `0` horizontal overflow, `0` mojibake, `0` local asset HTTP >= 400 errors (external `va.tawk.to/v1/session/start` returned 400 on localhost).
+    - Verified all 15 mask & guide routes (`/best-led-face-mask-uk-2026`, `/best-led-face-mask`, `/currentbody-vs-buudy-led-mask`, `/currentbody-vs-buudy`, `/theraface-vs-other-masks`, `/qureskincare-vs-buudy`, `/deluxeskin-vs-buudy`, `/silicone-led-mask-dangers`, `/floating-head-warning`, `/missing-colors-expose`, `/led-density-scam`, `/brand-name-premium`, `/new-advertorial`, `/best-led-face-mask-uk-2026-video-test`, `/blog/red-light-therapy-ultimate-guide`) returned HTTP `200` with `hasTreatmentTime: true`, `hasAppCompanion: true`, `hasTotalSkin: false`, `hasModes: false`.
+  - Stopped local server (`task-98`) cleanly after verification.
+- **Commit & Push Status**:
+  - Verified clean diff (`5` source files + context files), committed and pushed cleanly to `origin/main` per user request.

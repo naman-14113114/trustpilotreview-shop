@@ -566,9 +566,10 @@ export interface ComparisonTableItem {
   lightWavelengths: string;
   colorDots?: ColorDot[];
   neckCoverage: boolean;
-  multiSkinModes: boolean;
+  treatmentTime: string;
   eyeProtection: boolean;
   cordlessRechargeable: boolean;
+  appCompanion: boolean;
   freeGifts: boolean;
   freeGiftItems?: ComparisonFreeGiftItem[];
   moneyBackTrial: string;
@@ -579,15 +580,15 @@ export type ComparisonRowDef =
   | {
       key:
         | "neckCoverage"
-        | "multiSkinModes"
         | "eyeProtection"
         | "cordlessRechargeable"
+        | "appCompanion"
         | "freeGifts";
       label: string;
       kind: "boolean";
     }
   | {
-      key: "lightWavelengths" | "moneyBackTrial";
+      key: "lightWavelengths" | "treatmentTime" | "moneyBackTrial";
       label: string;
       kind: "text";
     }
@@ -600,9 +601,10 @@ export type ComparisonRowDef =
 export const TOP_5_LED_MASK_COMPARISON_ROWS: ComparisonRowDef[] = [
   { key: "lightWavelengths", label: "Light Spectrum / Modes", kind: "text" },
   { key: "neckCoverage", label: "Integrated Neck Coverage", kind: "boolean" },
-  { key: "multiSkinModes", label: "Total Skin Health (Acne, Tone, Aging)", kind: "boolean" },
+  { key: "treatmentTime", label: "Treatment Time", kind: "text" },
   { key: "eyeProtection", label: "Built-in Eye Protection", kind: "boolean" },
   { key: "cordlessRechargeable", label: "Cordless & Hands-Free", kind: "boolean" },
+  { key: "appCompanion", label: "App Companion", kind: "boolean" },
   { key: "freeGifts", label: "Free Deluxe Gift Bundle", kind: "boolean" },
   { key: "moneyBackTrial", label: "Risk-Free Trial", kind: "text" },
   { key: "price", label: "Price", kind: "price" },
@@ -621,9 +623,10 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     lightWavelengths: "7 Colours + 830nm NIR",
     colorDots: BUUDY_7_COLOR_DOTS,
     neckCoverage: true,
-    multiSkinModes: true,
+    treatmentTime: "3 min",
     eyeProtection: true,
     cordlessRechargeable: true,
+    appCompanion: true,
     freeGifts: true,
     moneyBackTrial: "90-Day Money-Back",
     freeDelivery: true,
@@ -636,12 +639,13 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     price: "£399.99",
     rating: 4.7,
     ledCount: "132 LEDs",
-    lightWavelengths: "Red & NIR (3 Modes)",
+    lightWavelengths: "Red & NIR",
     colorDots: RED_NIR_DOTS,
     neckCoverage: false,
-    multiSkinModes: false,
+    treatmentTime: "10 min",
     eyeProtection: false,
-    cordlessRechargeable: true,
+    cordlessRechargeable: false,
+    appCompanion: false,
     freeGifts: false,
     moneyBackTrial: "60-Day (10% Fee)",
     freeDelivery: false,
@@ -654,12 +658,13 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     price: "£348",
     rating: 4.6,
     ledCount: "132 LEDs",
-    lightWavelengths: "Red & NIR (2 Modes)",
+    lightWavelengths: "Red & NIR",
     colorDots: RED_NIR_DOTS,
     neckCoverage: false,
-    multiSkinModes: false,
+    treatmentTime: "10 min",
     eyeProtection: false,
-    cordlessRechargeable: true,
+    cordlessRechargeable: false,
+    appCompanion: false,
     freeGifts: false,
     moneyBackTrial: "30-Day Guarantee",
     freeDelivery: false,
@@ -672,12 +677,13 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     price: "£299.99",
     rating: 4.6,
     ledCount: "Unspecified",
-    lightWavelengths: "Red & Blue (4 Modes)",
+    lightWavelengths: "Red & Blue",
     colorDots: RED_BLUE_DOTS,
     neckCoverage: false,
-    multiSkinModes: false,
+    treatmentTime: "6–8 min",
     eyeProtection: true,
     cordlessRechargeable: false,
+    appCompanion: false,
     freeGifts: false,
     moneyBackTrial: "30-Day Guarantee",
     freeDelivery: false,
@@ -690,12 +696,13 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     price: "£455",
     rating: 4.1,
     ledCount: "162 LEDs",
-    lightWavelengths: "Red & Blue (3 Modes)",
+    lightWavelengths: "Red & Blue",
     colorDots: RED_BLUE_DOTS,
     neckCoverage: false,
-    multiSkinModes: false,
+    treatmentTime: "3 min",
     eyeProtection: false,
     cordlessRechargeable: true,
+    appCompanion: false,
     freeGifts: false,
     moneyBackTrial: "30-Day Guarantee",
     freeDelivery: false,
