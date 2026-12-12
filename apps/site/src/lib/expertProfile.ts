@@ -1,7 +1,7 @@
 export const EXPERT_PROFILE = {
   name: "Dr. Megan Vincze",
   title: "Certified Dermatologist",
-  image: "/img/dr-megan-vincze.png",
+  image: "/img/dr-megan-vincze.webp",
   yearsExperience: "10+",
   masksReviewed: 18,
   testingHours: "200+",

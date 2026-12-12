@@ -374,7 +374,7 @@ export default function SiliconMaskWarning() {
                       <img
                         src="/img/57-w.webp"
                         alt="Buudy 7 Colour LED Mask"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                       />

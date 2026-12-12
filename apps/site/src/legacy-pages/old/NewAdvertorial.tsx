@@ -65,7 +65,7 @@ const products = [
     id: 2,
     rank: "#2",
     name: "CurrentBody LED Mask",
-    image: "/img/currentbody.png",
+    image: "/img/currentbody.webp",
     price: "£399.99",
     rating: "4.7 / 5",
     link: "https://amzn.to/4beNXsm",
@@ -100,7 +100,7 @@ const products = [
     id: 3,
     rank: "#3",
     name: "Omnilux LED Mask",
-    image: "/img/omnilux.png",
+    image: "/img/omnilux.webp",
     price: "£348",
     rating: "4.6 / 5",
     link: "https://amzn.to/4s0Zcf7",
@@ -133,7 +133,7 @@ const products = [
     id: 4,
     rank: "#4",
     name: "Shark CryoGlow LED Mask",
-    image: "/img/shark.png",
+    image: "/img/shark.webp",
     price: "£299.99",
     rating: "4.6 / 5",
     link: "https://link.amazon/B0cFRb4P4",
@@ -163,7 +163,7 @@ const products = [
     id: 5,
     rank: "#5",
     name: "Dr. Dennis Gross DRx SpectraLite",
-    image: "/img/Dr Dennis Gross.png",
+    image: "/img/Dr Dennis Gross.webp",
     price: "£455",
     rating: "4.1 / 5",
     link: "https://amzn.to/4cvWiJR",
@@ -269,7 +269,7 @@ export default function NewAdvertorial() {
                         <img
                           src={product.image}
                           alt={product.name}
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                         />

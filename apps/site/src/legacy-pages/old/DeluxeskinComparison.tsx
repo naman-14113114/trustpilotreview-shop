@@ -67,7 +67,7 @@ const products = [
     id: 2,
     rank: "#2",
     name: "LED Facial Beauty Mask by DeluxeSkin",
-    image: "/img/deluxskin.png",
+    image: "/img/deluxskin.webp",
     price: "£199",
     rating: "4.6 / 5",
     link: "#",
@@ -100,7 +100,7 @@ const products = [
     id: 3,
     rank: "#3",
     name: "CurrentBody LED Mask",
-    image: "/img/currentbody.png",
+    image: "/img/currentbody.webp",
     price: "£399.99",
     rating: "4.7 / 5",
     link: "https://amzn.to/4beNXsm",
@@ -132,7 +132,7 @@ const products = [
     id: 4,
     rank: "#4",
     name: "Omnilux LED Mask",
-    image: "/img/omnilux.png",
+    image: "/img/omnilux.webp",
     price: "£348",
     rating: "4.6 / 5",
     link: "https://amzn.to/4s0Zcf7",
@@ -162,7 +162,7 @@ const products = [
     id: 5,
     rank: "#5",
     name: "Shark CryoGlow LED Mask",
-    image: "/img/shark.png",
+    image: "/img/shark.webp",
     price: "£299.99",
     rating: "4.6 / 5",
     link: "https://link.amazon/B0cFRb4P4",
@@ -214,7 +214,7 @@ const deluxeskinComparisonTableProducts: ComparisonTableItem[] = [
     rank: 2,
     name: "DeluxeSkin Clinical LED Mask",
     shortName: "DeluxeSkin",
-    image: "/img/deluxskin.png",
+    image: "/img/deluxskin.webp",
     price: "£199",
     rating: 4.6,
     ledCount: "276 LEDs (Face+Neck)",
@@ -233,7 +233,7 @@ const deluxeskinComparisonTableProducts: ComparisonTableItem[] = [
     rank: 3,
     name: "CurrentBody LED Mask",
     shortName: "CurrentBody",
-    image: "/img/currentbody.png",
+    image: "/img/currentbody.webp",
     price: "£399.99",
     rating: 4.7,
     ledCount: "132 LEDs",
@@ -252,7 +252,7 @@ const deluxeskinComparisonTableProducts: ComparisonTableItem[] = [
     rank: 4,
     name: "Omnilux LED Mask",
     shortName: "Omnilux",
-    image: "/img/omnilux.png",
+    image: "/img/omnilux.webp",
     price: "£348",
     rating: 4.6,
     ledCount: "132 LEDs",
@@ -271,7 +271,7 @@ const deluxeskinComparisonTableProducts: ComparisonTableItem[] = [
     rank: 5,
     name: "Shark CryoGlow LED Mask",
     shortName: "Shark CryoGlow",
-    image: "/img/shark.png",
+    image: "/img/shark.webp",
     price: "£299.99",
     rating: 4.6,
     ledCount: "Unspecified",
@@ -372,7 +372,7 @@ export default function DeluxeskinComparison() {
                         <img
                           src={product.image}
                           alt={product.name}
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                         />

@@ -312,7 +312,7 @@ export default function LedDensityScam() {
                       <img
                         src="/img/57-w.webp"
                         alt="Buudy 192 LED High Density Mask"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                       />

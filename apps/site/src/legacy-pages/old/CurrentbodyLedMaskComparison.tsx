@@ -68,7 +68,7 @@ const products = [
     id: 2,
     rank: "#2",
     name: "CurrentBody LED Mask",
-    image: "/img/currentbody.png",
+    image: "/img/currentbody.webp",
     price: "£399.99",
     rating: "4.7 / 5",
     link: "https://amzn.to/4beNXsm",
@@ -128,7 +128,7 @@ const comparisonProducts: ComparisonTableItem[] = [
   },
   {
     ...CANONICAL_5_COMPARISON_PRODUCTS[1],
-    image: "/img/currentbody.png",
+    image: "/img/currentbody.webp",
   },
 ];
 
@@ -182,7 +182,7 @@ function BuudyVsCurrentBodyHero() {
         <div className="flex flex-col items-center text-center">
           <div className="w-full max-w-[136px] min-[420px]:max-w-[164px] sm:max-w-[240px] md:max-w-[270px] aspect-square rounded-2xl overflow-hidden bg-white shadow-md p-2 sm:p-3 flex items-center justify-center">
             <img
-              src="/img/currentbody.png"
+              src="/img/currentbody.webp"
               alt="CurrentBody LED Mask"
               loading="eager"
               fetchPriority="high"
@@ -303,7 +303,7 @@ export default function CurrentbodyLedMaskComparison() {
                         <img
                           src={product.image}
                           alt={product.name}
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                         />

@@ -357,7 +357,7 @@ export function FreeGiftsBox({
               <img
                 src="/img/93-w.webp"
                 alt="Premium Travel Box"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="w-full aspect-square object-cover"
               />
@@ -386,7 +386,7 @@ export function FreeGiftsBox({
               <img
                 src="/img/35-w.webp"
                 alt="Buudy LED Torch"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="w-full aspect-square object-cover"
               />
@@ -415,7 +415,7 @@ export function FreeGiftsBox({
               <img
                 src="/img/94-w.webp"
                 alt="Skincare E-Book"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="w-full aspect-square object-cover"
               />
@@ -473,7 +473,7 @@ export function DermatologistVerdictSection({
                 className="block w-full"
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
                 poster="/assets/buudy-dermatologist-verdict-poster.jpg"
                 aria-label="Dermatologist walkthrough of the Buudy 7 Colour LED Mask"
                 onPlay={() => setIsVerdictVideoPlaying(true)}
@@ -635,7 +635,7 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     rank: 2,
     name: "CurrentBody LED Mask",
     shortName: "CurrentBody",
-    image: "/img/Untitled design.png",
+    image: "/img/currentbody.webp",
     price: "£399.99",
     rating: 4.7,
     ledCount: "132 LEDs",
@@ -654,7 +654,7 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     rank: 3,
     name: "Omnilux LED Mask",
     shortName: "Omnilux",
-    image: "/img/omnilux.png",
+    image: "/img/omnilux.webp",
     price: "£348",
     rating: 4.6,
     ledCount: "132 LEDs",
@@ -673,7 +673,7 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     rank: 4,
     name: "Shark CryoGlow LED Mask",
     shortName: "Shark CryoGlow",
-    image: "/img/shark.png",
+    image: "/img/shark.webp",
     price: "£299.99",
     rating: 4.6,
     ledCount: "Unspecified",
@@ -692,7 +692,7 @@ export const CANONICAL_5_COMPARISON_PRODUCTS: ComparisonTableItem[] = [
     rank: 5,
     name: "Dr. Dennis Gross DRx SpectraLite",
     shortName: "Dr. Dennis Gross",
-    image: "/img/Dr Dennis Gross.png",
+    image: "/img/Dr Dennis Gross.webp",
     price: "£455",
     rating: 4.1,
     ledCount: "162 LEDs",
@@ -821,12 +821,12 @@ export function CompetitorComparisonTable({
                       <img
                         src={prod.image}
                         alt={prod.name}
-                        loading={isTwoProducts ? "eager" : "lazy"}
+                        loading="eager"
                         decoding="async"
                         className={
                           prod.rank === 1
                             ? "w-full h-full object-cover rounded-2xl"
-                            : "max-h-full max-w-full object-contain"
+                            : "w-full h-full object-contain"
                         }
                       />
                     </div>
@@ -1112,7 +1112,7 @@ export function BuudyWinnerProductCard({
                 <img
                   src="/img/57-w.webp"
                   alt="Buudy 7 Colour LED Mask"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                 />

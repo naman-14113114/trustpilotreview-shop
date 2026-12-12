@@ -194,7 +194,7 @@ const baseProducts: Product[] = [
     id: 2,
     rank: "#2",
     name: "CurrentBody LED Mask",
-    image: "/img/Untitled design.png",
+    image: "/img/currentbody.webp",
     price: "£399.99",
     rating: "4.7 / 5",
     link: "https://amzn.to/4beNXsm",
@@ -233,7 +233,7 @@ const baseProducts: Product[] = [
     id: 3,
     rank: "#3",
     name: "Omnilux LED Mask",
-    image: "/img/omnilux.png",
+    image: "/img/omnilux.webp",
     price: "£348",
     rating: "4.6 / 5",
     link: "https://amzn.to/4s0Zcf7",
@@ -272,7 +272,7 @@ const baseProducts: Product[] = [
     rank: "#4",
     name: "Shark CryoGlow LED Mask",
     image:
-      "/img/shark.png",
+      "/img/shark.webp",
     price: "£299.99",
     rating: "4.6 / 5",
     link: "https://link.amazon/B0cFRb4P4",
@@ -308,7 +308,7 @@ const baseProducts: Product[] = [
     id: 5,
     rank: "#5",
     name: "Dr. Dennis Gross DRx SpectraLite",
-    image: "/img/Dr Dennis Gross.png",
+    image: "/img/Dr Dennis Gross.webp",
     price: "£455",
     rating: "4.1 / 5",
     link: "https://amzn.to/4cvWiJR",
@@ -884,7 +884,7 @@ function getComparisonProducts(market: AdvertorialMarket): ComparisonTableProduc
         rank: 2,
         name: "CurrentBody LED Mask",
         shortName: "CurrentBody",
-        image: "/img/Untitled design.png",
+        image: "/img/currentbody.webp",
         price: prices.currentbody.price,
         rating: 4.7,
         ledCount: "132 LEDs",
@@ -984,7 +984,7 @@ function getComparisonProducts(market: AdvertorialMarket): ComparisonTableProduc
       rank: 2,
       name: "CurrentBody LED Mask",
       shortName: "CurrentBody",
-      image: "/img/Untitled design.png",
+      image: "/img/currentbody.webp",
       price: prices.currentbody.price,
       rating: 4.7,
       ledCount: "132 LEDs",
@@ -1003,7 +1003,7 @@ function getComparisonProducts(market: AdvertorialMarket): ComparisonTableProduc
       rank: 3,
       name: "Omnilux LED Mask",
       shortName: "Omnilux",
-      image: "/img/omnilux.png",
+      image: "/img/omnilux.webp",
       price: prices.omnilux.price,
       rating: 4.6,
       ledCount: "132 LEDs",
@@ -1022,7 +1022,7 @@ function getComparisonProducts(market: AdvertorialMarket): ComparisonTableProduc
       rank: 4,
       name: "Shark CryoGlow LED Mask",
       shortName: "Shark CryoGlow",
-      image: "/img/shark.png",
+      image: "/img/shark.webp",
       price: prices.shark.price,
       rating: 4.6,
       ledCount: "Unspecified",
@@ -1041,7 +1041,7 @@ function getComparisonProducts(market: AdvertorialMarket): ComparisonTableProduc
       rank: 5,
       name: "Dr. Dennis Gross DRx SpectraLite",
       shortName: "Dr. Dennis Gross",
-      image: "/img/Dr Dennis Gross.png",
+      image: "/img/Dr Dennis Gross.webp",
       price: prices.drdenis.price,
       rating: 4.1,
       ledCount: "162 LEDs",
@@ -1127,12 +1127,12 @@ function CompetitorComparisonTable({
                       <img
                         src={prod.image}
                         alt={prod.name}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className={
                           prod.rank === 1
                             ? "w-full h-full object-cover rounded-2xl"
-                            : "max-h-full max-w-full object-contain"
+                            : "w-full h-full object-contain"
                         }
                       />
                     </div>
@@ -1708,7 +1708,7 @@ export default function Home({
                         <img
                           src={product.image}
                           alt={product.name}
-                          loading="lazy"
+                          loading="eager"
                           decoding="async"
                           className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300"
                         />
@@ -1965,7 +1965,7 @@ export default function Home({
                               <img
                                 src="/img/93-w.webp"
                                 alt="Premium Travel Box"
-                                loading="lazy"
+                                loading="eager"
                                 decoding="async"
                                 className="w-full aspect-square object-cover"
                               />
@@ -1994,7 +1994,7 @@ export default function Home({
                               <img
                                 src="/img/35-w.webp"
                                 alt="Buudy LED Torch"
-                                loading="lazy"
+                                loading="eager"
                                 decoding="async"
                                 className="w-full aspect-square object-cover"
                               />
@@ -2023,7 +2023,7 @@ export default function Home({
                               <img
                                 src="/img/94-w.webp"
                                 alt="Skincare E-Book"
-                                loading="lazy"
+                                loading="eager"
                                 decoding="async"
                                 className="w-full aspect-square object-cover"
                               />
@@ -2086,7 +2086,7 @@ export default function Home({
                     className="block w-full"
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     poster="/assets/buudy-dermatologist-verdict-poster.jpg"
                     aria-label={
                       isFaceMaskKeyword
