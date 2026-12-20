@@ -11,9 +11,7 @@ import { motion } from "motion/react";
 import {
   Check,
   CheckCircle2,
-  ChevronDown,
   ChevronRight,
-  HelpCircle,
   Play,
   ShieldCheck,
   Sparkles,
@@ -106,29 +104,6 @@ const defaultGuideCriteria = [
   "Heat protection and intelligent control",
   "Warranty and guarantee strength",
   "Free gifts and offer clarity",
-];
-
-const defaultFaqs = [
-  {
-    question: "What are the best hair dryers in the UK in 2026?",
-    answer:
-      "Based on drying speed, intelligent heat protection, 7 included attachments, 110,000 RPM motor speed, and value, the Muuhu AirPro is ranked as the #1 best overall hair dryer for UK buyers in 2026.",
-  },
-  {
-    question: "What features make the best hair dryers worth buying?",
-    answer:
-      "The best hair dryers feature high-speed brushless motors (110,000 RPM), smart heat sensors that check air temperature constantly to prevent heat damage, negative ionic conditioning, and multiple styling attachments like diffusers and auto-wrap curlers.",
-  },
-  {
-    question: "How does a high-speed brushless hair dryer prevent heat damage?",
-    answer:
-      "A 110,000 RPM high-speed motor relies on high-velocity controlled airflow rather than extreme heat to dry hair quickly, preserving hair moisture and helping prevent thermal damage.",
-  },
-  {
-    question: "What attachments come with the best multi-styler hair dryers?",
-    answer:
-      "Top multi-styler dryers include auto-wrap curling barrels using the Coanda effect, smoothing brushes, round volumising brushes, concentrator nozzles, and diffusers for curly or wavy hair.",
-  },
 ];
 
 function stripInlineHtml(text: string) {
@@ -1706,44 +1681,6 @@ function BuyerBlocksSection({ guide }: { guide: HairGuide }) {
   );
 }
 
-function FaqSection({
-  faqs,
-}: {
-  faqs?: Array<{ question: string; answer: string }>;
-}) {
-  if (!faqs || faqs.length === 0) return null;
-
-  return (
-    <section className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-sm my-16">
-      <div className="text-center max-w-2xl mx-auto mb-8">
-        <div className="inline-flex items-center gap-2 text-emerald-600 font-bold text-sm uppercase tracking-wider mb-2">
-          <HelpCircle className="w-4 h-4" /> Frequently Asked Questions
-        </div>
-        <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
-          Expert Answers to Common Questions
-        </h2>
-      </div>
-
-      <div className="space-y-4 max-w-4xl mx-auto">
-        {faqs.map((faq, idx) => (
-          <details
-            key={idx}
-            className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-5 open:bg-white open:ring-2 open:ring-emerald-500/20 transition-all duration-200"
-          >
-            <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-base md:text-lg list-none">
-              <span>{normalizeMuuhuPriceCopy(faq.question)}</span>
-              <ChevronDown className="w-5 h-5 text-slate-500 group-open:rotate-180 transition-transform duration-200 shrink-0 ml-3" />
-            </summary>
-            <div className="mt-4 pt-3 border-t border-slate-200/60 text-slate-600 text-sm md:text-base leading-relaxed">
-              {normalizeMuuhuPriceCopy(faq.answer)}
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function CompetitorComparisonTable({ products }: { products: Product[] }) {
   const count = products.length;
   const isTwo = count === 2;
@@ -1804,13 +1741,17 @@ function CompetitorComparisonTable({ products }: { products: Product[] }) {
                     <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 font-sans">
                       {prod.rank} Ranked
                     </span>
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mb-2.5 flex items-center justify-center p-1 bg-slate-50 rounded-xl border border-slate-100">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mb-2.5 overflow-hidden rounded-xl border border-slate-200/80 bg-white">
                       <img
                         src={prod.image}
                         alt={prod.name}
                         loading="lazy"
                         decoding="async"
-                        className="max-h-full max-w-full object-contain"
+                        className={`w-full h-full ${
+                          prod.isWinner
+                            ? "object-cover"
+                            : "object-contain mix-blend-multiply brightness-[1.06] contrast-[1.04]"
+                        }`}
                       />
                     </div>
                     <span className="font-bold text-slate-900 text-sm sm:text-base md:text-lg line-clamp-1 mb-1 font-sans">
@@ -1952,8 +1893,6 @@ export default function HairDryerAdvertorial({
     ? normalizeGuideCriteria(guide)
     : defaultCriteria;
 
-  const activeFaqs = guide?.faqs && guide.faqs.length > 0 ? guide.faqs : defaultFaqs;
-
   const headlineTitle = guide
     ? guideHeadlineTitle(guide)
     : isThreeWay
@@ -2063,19 +2002,6 @@ export default function HairDryerAdvertorial({
               "@type": "ListItem",
               position: product.rankNumber,
               name: product.name,
-            })),
-          },
-          {
-            "@type": "FAQPage",
-            "@id":
-              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#faq",
-            mainEntity: activeFaqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
             })),
           },
         ],
@@ -2246,9 +2172,6 @@ export default function HairDryerAdvertorial({
 
         {/* Decision Blocks (guide/VS pages only) */}
         {guide ? <BuyerBlocksSection guide={guide} /> : null}
-
-        {/* FAQ Accordion */}
-        <FaqSection faqs={activeFaqs} />
 
         {/* Bottom Verdict Section (exact Miroooo cream/gold box with real Muuhu AirPro video) */}
         <div className="mt-20 md:mt-24 mb-10 md:mb-12 relative max-w-sm md:max-w-5xl mx-auto">

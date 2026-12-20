@@ -12590,3 +12590,44 @@ ext/image unconfigured host 500 error that was crashing the page.
 - **Open Notes for Owner**:
   - Outbound CTA domain remains `https://uk.muuhu.com/products/muuhu-hair-dryer` per `DESIGN.md`/`AGENTS.md`; if Sahil wants outbound links switched to `https://www.muuhu.com/products/...` (the newer Whop storefront), confirm explicitly.
   - Incoming `origin/main` commit `a028bfb` (mask-only WebP optimization) was left untouched and unpulled.
+
+
+## 2026-12-20 (Follow-up) — Hair Dryer Comparison Table Header Thumbnails Edge-to-Edge Rounded Fit (Local Only)
+
+- **Date / Time**: 2026-12-20T12:16:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: "fix images in comparison u know u have to make them end to end with proper border radius then why they look liek that fix them" (with screenshot of live `trustpilotreview-shop-six.vercel.app/best-hair-dryer-uk-2026` showing padded grey frame + sharp inner corners on `CompetitorComparisonTable` header thumbnails).
+  - Protected Scope: Strictly scoped to the thumbnail container & `<img>` classes inside `CompetitorComparisonTable` in `apps/site/src/legacy-pages/HairDryerAdvertorial.tsx` (applies cleanly to all 14 hair dryer pages).
+- **Starting & Ending Git State**:
+  - Branch: `main` at `eda730d` matching `origin/main` (`0/0` before edit).
+  - Ending: Modified locally in `apps/site/src/legacy-pages/HairDryerAdvertorial.tsx` and `CONTEXT.md`.
+- **Changes Implemented**:
+  - Removed `p-1 bg-slate-50 border-slate-100` padding frame and replaced with `overflow-hidden rounded-xl border border-slate-200/80 bg-white`.
+  - Changed `<img>` to `w-full h-full` with `object-cover` for `#1 Muuhu AirPro` (edge-to-edge fill with crisp rounded corners) and `object-contain mix-blend-multiply brightness-[1.06] contrast-[1.04]` for `#2`–`#5` competitors (seamless pure-white backgrounds, zero grey box edges).
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (`116/116` static pages).
+  - Browser QA (`0a985d25-cae1-4924-8918-3bdd93c33306`) on local `http://localhost:3041/best-hair-dryer-uk-2026` desktop (`1440x900`, `step_95_shot_1.png`) and mobile (`390x844`, `step_95_shot_2.png`): verified all 5 thumbnails sit edge-to-edge with crisp `rounded-xl` corners, zero grey padding frame, and pure-white competitor backgrounds.
+- **Commit, Push & Deployment Status**:
+  - Local working tree only. Zero commits, zero pushes, zero branches, zero PRs, and zero Vercel deployments performed (awaiting user confirmation to push).
+
+
+## 2026-12-20 (Follow-up 2) — Removed FAQ Section & FAQPage Schema Across All 14 Hair Dryer Pages (Local Only)
+
+- **Date / Time**: 2026-12-20T12:22:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: "remove this section of FAQ too from all hair dryer pages if u added in any other too and above chnages also on all hair dryer pages and I said to I want url of all other hair dryer pages too" (with screenshot of `"Expert Answers to Common Questions"` FAQ section on `trustpilotreview-shop-six.vercel.app/best-hair-dryer-uk-2026`).
+  - Protected Scope: Strictly scoped to `apps/site/src/legacy-pages/HairDryerAdvertorial.tsx` (shared across all 14 hair dryer pages). Verified zero other hair dryer files contain `FaqSection`, `FaqAccordion`, or `"Expert Answers to Common Questions"`.
+- **Changes Implemented**:
+  - Removed `<FaqSection />` component and render, `defaultFaqs`, `activeFaqs`, `FAQPage` JSON-LD node, and unused `ChevronDown` / `HelpCircle` imports from `apps/site/src/legacy-pages/HairDryerAdvertorial.tsx`.
+  - Edge-to-edge `rounded-xl` comparison table thumbnail fix from previous follow-up verified active on all 14 hair dryer pages (5/5, 3/3, 2/2).
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (`116/116` static pages).
+  - Built HTML audit across all 14 hair dryer pages: `faqHeading=False`, `faqSchema=False`, `roundedThumbs == cards` on every single route (14/14).
+  - Browser QA (`0a985d25-cae1-4924-8918-3bdd93c33306`) on local `http://localhost:3041`: confirmed zero FAQ sections and crisp edge-to-edge `rounded-xl` comparison thumbnails on `/best-hair-dryer-uk-2026`, `/best-hair-dryer-curly-hair-uk-2026` (`step_103_shot_2.png`), and `/muuhu-vs-dyson-supersonic-nural-uk` (`step_103_shot_3.png`).
+- **Commit, Push & Deployment Status**:
+  - Local working tree only (`eda730d` on `origin/main`). Awaiting user confirmation to push both the comparison thumbnail fix and FAQ removal.
