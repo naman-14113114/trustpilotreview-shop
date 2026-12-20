@@ -1,24 +1,30 @@
 "use client";
-import { ExpandableDescription } from "@/components/ExpandableDescription";
+
 import Script from "next/script";
-import React, { useState, useRef } from "react";
-import {
-  CheckCircle2,
-  XCircle,
-  ChevronRight,
-  ShieldCheck,
-  Check,
-  Play,
-} from "lucide-react";
+import React, {
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { motion } from "motion/react";
+import {
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  HelpCircle,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import { GreenStarIcon, GreenStarRating } from "@/components/GreenStarRating";
 import { MarketFlag } from "@/components/MarketFlag";
 import { OutboundLoader } from "@/components/OutboundLoader";
 import {
   getAdvertorialMarket,
-  type AdvertorialMarket,
   type AdvertorialMarketKey,
-  type ProductPriceKey,
 } from "@/lib/advertorialMarkets";
 import { useMarketUpdatedDate } from "@/lib/useMarketUpdatedDate";
 import type { MarketContextProps } from "@/lib/marketContext";
@@ -35,6 +41,96 @@ const MUUHU_PACKAGING_URL = "https://uk.muuhu.com/pages/premium-packaging";
 const MUUHU_COMB_URL = "https://uk.muuhu.com/products/muuhu-comb";
 const MUUHU_EBOOK_URL = "https://uk.muuhu.com/pages/haircare-ebook";
 
+const ATTRIBUTION_QUERY_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "msclkid",
+  "gclid",
+  "fbclid",
+] as const;
+
+type TrackingWindow = Window & {
+  dataLayer?: Array<Record<string, unknown>>;
+  uetq?: {
+    push: (...args: unknown[]) => unknown;
+  };
+};
+
+type Product = {
+  id: number;
+  rank: string;
+  rankNumber: number;
+  name: string;
+  shortName: string;
+  image: string;
+  heroImage?: string;
+  price: string;
+  originalPrice?: string;
+  rating: string;
+  ratingValue: number;
+  link: string;
+  isWinner: boolean;
+  description?: string[];
+  pros?: string[];
+  cons?: string[];
+  descriptionContent?: ReactNode;
+  prosContent?: ReactNode;
+  consContent?: ReactNode;
+  metrics: Array<{ label: string; value: number }>;
+};
+
+const defaultCriteria = [
+  "Real drying speed and airflow confidence",
+  "Heat protection and temperature control",
+  "Frizz reduction and smooth finish",
+  "Weight, balance and arm fatigue",
+  "Included dryer attachments and diffuser support",
+  "Fit for fine, thick, curly and damaged hair",
+  "Ease of daily blow-dry routine",
+  "Warranty, returns and buyer reassurance",
+  "Current UK price and offer clarity",
+  "Total value beyond basic drying",
+];
+
+const defaultGuideCriteria = [
+  "Current UK price and total value",
+  "Included attachment count",
+  "Drying speed and airflow confidence",
+  "Styling versatility across daily routines",
+  "Curling and wave creation",
+  "Smoothing and flyaway control",
+  "Diffuser and textured-hair support",
+  "Heat protection and intelligent control",
+  "Warranty and guarantee strength",
+  "Free gifts and offer clarity",
+];
+
+const defaultFaqs = [
+  {
+    question: "What are the best hair dryers in the UK in 2026?",
+    answer:
+      "Based on drying speed, intelligent heat protection, 7 included attachments, 110,000 RPM motor speed, and value, the Muuhu AirPro is ranked as the #1 best overall hair dryer for UK buyers in 2026.",
+  },
+  {
+    question: "What features make the best hair dryers worth buying?",
+    answer:
+      "The best hair dryers feature high-speed brushless motors (110,000 RPM), smart heat sensors that check air temperature constantly to prevent heat damage, negative ionic conditioning, and multiple styling attachments like diffusers and auto-wrap curlers.",
+  },
+  {
+    question: "How does a high-speed brushless hair dryer prevent heat damage?",
+    answer:
+      "A 110,000 RPM high-speed motor relies on high-velocity controlled airflow rather than extreme heat to dry hair quickly, preserving hair moisture and helping prevent thermal damage.",
+  },
+  {
+    question: "What attachments come with the best multi-styler hair dryers?",
+    answer:
+      "Top multi-styler dryers include auto-wrap curling barrels using the Coanda effect, smoothing brushes, round volumising brushes, concentrator nozzles, and diffusers for curly or wavy hair.",
+  },
+];
+
 function stripInlineHtml(text: string) {
   return text
     .replace(/<a\b[^>]*>(.*?)<\/a>/gi, "$1")
@@ -46,18 +142,15 @@ function stripInlineHtml(text: string) {
 function removeBulletHeading(text: string) {
   const clean = stripInlineHtml(text);
   const colonIndex = clean.indexOf(":");
-
   if (colonIndex > -1 && colonIndex < 70) {
     return clean.slice(colonIndex + 1).trim();
   }
-
   return clean;
 }
 
 function trimWords(text: string, wordLimit = 14) {
   const words = text.split(/\s+/).filter(Boolean);
   if (words.length <= wordLimit) return text;
-
   return `${words
     .slice(0, wordLimit)
     .join(" ")
@@ -69,8 +162,21 @@ function summarizeMobilePoint(point: string) {
   const firstSentence = body.match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim();
   const compact =
     firstSentence && firstSentence.length <= 130 ? firstSentence : body;
-
   return trimWords(compact);
+}
+
+/**
+ * Keep legacy hairGuides.ts copy aligned with the current £129 (was £259) Muuhu offer
+ * without touching competitor prices like Dyson's £299.99.
+ */
+function normalizeMuuhuPriceCopy(text: string): string {
+  return text
+    .replace(/£149\b/g, "£129")
+    .replace(/GBP 149\b/g, "GBP 129")
+    .replace(/was £299(?!\.\d)/gi, "was £259")
+    .replace(/£80 more/gi, "£100 more")
+    .replace(/Dyson Airwrap/g, "Dyson Supersonic Nural")
+    .replace(/Shark FlexStyle/g, "Shark SpeedStyle Pro");
 }
 
 export function MobileProsCons({
@@ -127,563 +233,22 @@ export function MobileProsCons({
   );
 }
 
-function shouldShowProductCta(product: Product) {
-  return product.isWinner || product.link !== "#";
-}
-
-function RankRibbon({
-  rank,
-  featured = false,
-}: {
-  rank: string;
-  featured?: boolean;
-}) {
-  const outerSize = featured ? "h-[118px] w-[138px]" : "h-[96px] w-[112px]";
-  const triangleSize = featured ? "h-[108px] w-[128px]" : "h-[88px] w-[108px]";
-  const textBox = featured ? "h-[78px] w-[82px]" : "h-[64px] w-[68px]";
-  const textSize = featured ? "text-[2rem]" : "text-[1.55rem]";
-
-  return (
-    <div
-      aria-label={`Rank ${rank}`}
-      className={`pointer-events-none absolute left-0 top-0 z-30 overflow-visible rounded-tl-3xl ${outerSize}`}
-    >
-      {featured && (
-        <div
-          className={`absolute left-[7px] top-[7px] rounded-tl-3xl bg-emerald-950/30 blur-[1px] [clip-path:polygon(0_0,100%_0,0_100%)] ${triangleSize}`}
-        />
-      )}
-      <div
-        className={`absolute left-0 top-0 rounded-tl-3xl bg-gradient-to-br from-emerald-300 via-emerald-500 to-emerald-800 [clip-path:polygon(0_0,100%_0,0_100%)] ${triangleSize} ${
-          featured
-            ? "shadow-[0_18px_28px_rgba(5,150,105,0.32),inset_0_2px_0_rgba(255,255,255,0.35),inset_-10px_-10px_16px_rgba(4,120,87,0.28)]"
-            : "shadow-[0_10px_18px_rgba(5,150,105,0.2),inset_0_1px_0_rgba(255,255,255,0.24)]"
-        }`}
-      />
-      {featured && (
-        <div
-          className={`absolute left-[2px] top-[2px] rounded-tl-3xl bg-[linear-gradient(135deg,rgba(255,255,255,0.5)_0%,rgba(255,255,255,0.16)_32%,rgba(255,255,255,0)_58%)] [clip-path:polygon(0_0,100%_0,0_100%)] ${triangleSize}`}
-        />
-      )}
-      <span
-        className={`absolute left-0 top-0 flex items-center justify-center font-serif font-black leading-none text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.32)] ${textBox} ${textSize}`}
-      >
-        {rank}
-      </span>
-    </div>
-  );
-}
-
-const criteria = [
-  "Real drying speed and airflow confidence",
-  "Heat protection and temperature control",
-  "Frizz reduction and smooth finish",
-  "Weight, balance and arm fatigue",
-  "Included dryer attachments and diffuser support",
-  "Fit for fine, thick, curly and damaged hair",
-  "Ease of daily blow-dry routine",
-  "Warranty, returns and buyer reassurance",
-  "Current UK price and offer clarity",
-  "Total value beyond basic drying",
-];
-
-const threeWayCriteria = [
-  "Current UK price and total value",
-  "Included attachment count",
-  "Drying speed and airflow confidence",
-  "Curling and wave creation",
-  "Smoothing and flyaway control",
-  "Diffuser and textured-hair support",
-  "Heat-control story",
-  "Ease of understanding the bundle",
-  "Warranty and guarantee strength",
-  "Free gifts and offer clarity",
-  "Brand trust versus price resistance",
-  "Best buyer fit for search-ad visitors",
-];
-
-type Product = {
-  id: number;
-  rank: string;
-  name: string;
-  image: string;
-  price: string;
-  originalPrice?: string;
-  rating: string;
-  link: string;
-  isWinner: boolean;
-  siliconWarning?: boolean;
-  description?: string[];
-  pros?: string[];
-  cons?: string[];
-  descriptionContent?: React.ReactNode;
-  prosContent?: React.ReactNode;
-  consContent?: React.ReactNode;
-  attachments?: ProductAttachments;
-  metrics: Array<{ label: string; value: number }>;
-};
-
-type ProductAttachments = {
-  includedCount: number;
-  items: AttachmentItem[];
-};
-
-type AttachmentItem = {
-  image: string;
-  label: string;
-};
-
-const ATTACHMENT_SLOT_COUNT = 7;
-
-function attachmentCountLabel(count: number) {
-  return `${count} ${count === 1 ? "Attachment" : "Attachments"}`;
-}
-
-function AttachmentTable({
-  items,
-  columns,
-}: {
-  items: AttachmentItem[];
-  columns: 2 | 7;
-}) {
-  const slots = Array.from({ length: columns }, (_, index) => items[index]);
-
-  return (
-    <div
-      className={`mx-auto grid max-w-full overflow-hidden border border-slate-300 ${
-        columns === 7 ? "w-full grid-cols-7" : "w-[28.571428%] grid-cols-2"
-      }`}
-    >
-      {slots.map((item, index) => (
-        <div
-          key={item?.image ?? `empty-attachment-${index}`}
-          className="min-w-0 border-r border-slate-300 last:border-r-0"
-        >
-          {item ? (
-            <>
-              <div className="flex aspect-square items-center justify-center bg-white p-1.5 md:p-2">
-                <img
-                  src={item.image}
-                  alt={item.label}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="px-0.5 pb-1.5 text-center text-[7px] font-medium leading-tight text-slate-900 sm:text-[9px] md:px-1 md:text-xs">
-                {item.label}
-              </div>
-            </>
-          ) : (
-            <div className="aspect-square bg-white" aria-hidden="true" />
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function IncludedAttachments({
-  attachments,
-}: {
-  attachments: ProductAttachments;
-}) {
-  return (
-    <div className="mb-8 bg-white">
-      <h4 className="mb-5 text-center text-2xl font-bold text-slate-900 md:text-3xl">
-        {attachmentCountLabel(attachments.includedCount)}
-      </h4>
-      <AttachmentTable items={attachments.items} columns={ATTACHMENT_SLOT_COUNT} />
-    </div>
-  );
-}
-
-const baseProducts: Product[] = [
-  {
-    id: 1,
-    rank: "#1",
-    name: "Muuhu AirPro",
-    image: "/img/hair/muuhu-airpro-hair-dryer.webp",
-    price: "£149",
-    originalPrice: "£299",
-    rating: "4.9 / 5",
-    link: "#",
-    isWinner: true,
-    description: [
-      "Our top pick is the Muuhu AirPro, a salon-grade device with a 1,600W, 110,000 RPM brushless motor, 3 temperature settings, 3 speed settings and seven professional attachments, including two Coanda auto-wrap curlers for effortless curls and waves.",
-      "A major advantage is the complete styling system: a dedicated L-shaped base, left and right auto-wrap Coanda curlers, a smoothing brush, a round volumising brush, a concentrator nozzle, and a diffuser. Intelligent heat control and negative-ion technology dry hair fast while helping protect against heat damage, all from a UK 3-pin 220-240V plug.",
-      "Trusted by over 16,000 customers with a 4.9-star rating, this styler delivers salon results at home. Currently priced at £149, it offers the best value on the market, combining a 110,000 RPM motor, seven attachments, ionic care, a 2-year warranty, and a 90-day money-back guarantee.",
-    ],
-    pros: [
-      "Controlled High-Speed Motor: 1,600W, 110,000 RPM brushless motor with 3 temperature settings and 3 speed settings for fast, adjustable drying.",
-      "Complete 7-in-1 System: Seven attachments including two Coanda auto-wrap curlers, smoothing brush, round volumising brush, concentrator and diffuser, so one tool replaces a whole styling kit.",
-      "Coanda Auto-Wrap: Left and right auto-wrap curlers draw hair in for salon-style curls and waves with no manual winding.",
-      "Ionic + Intelligent Heat Control: Negative ions help reduce frizz while smart heat regulation helps protect hair from extreme heat damage.",
-      "Outstanding Value: At £149 (was £299), it undercuts premium stylers by £200-£350 while including more attachments.",
-      "Strong Assurance: Backed by a 2-year warranty and a 90-day money-back guarantee for a lower-risk trial.",
-      "UK Ready: Supplied for UK 220-240V with a standard 3-pin plug, no travel adapter needed.",
-    ],
-    cons: [
-      "Online Only: Available to buy online, not in high-street shops.",
-      "Limited Stock: Popular demand means the £149 launch price may sell out.",
-      "Slight Learning Curve: The Coanda auto-wrap curlers take a use or two to master, though most users are confident after the first session.",
-    ],
-    metrics: [
-      { label: "Drying Speed", value: 97 },
-      { label: "Styling Versatility", value: 98 },
-      { label: "Ionic & Heat Control", value: 96 },
-      { label: "Build Quality", value: 94 },
-      { label: "Value for Money", value: 100 },
-    ],
-  },
-  {
-    id: 2,
-    rank: "#2",
-    name: "Dyson Airwrap",
-    image: "/img/hair/dyson.webp",
-    price: "£399.99",
-    rating: "4.7 / 5",
-    link: "#",
-    isWinner: false,
-    description: [
-      "The Dyson Airwrap is the category's best-known name, using Coanda airflow to wrap hair and a digital motor for fast drying. It is a genuine premium styler with strong brand prestige.",
-      "However, at £399.99 it costs more than 2.5x our top pick while shipping fewer styling attachments overall, and its bundles still leave gaps that the seven-piece Muuhu system covers out of the box.",
-      "For buyers who want the Dyson name, it remains a capable choice, but the value gap is hard to ignore once you compare motor, attachment count, and what is included in the box.",
-      "The weakness for paid-search shoppers is not performance; it is justification. Once a buyer sees a £149 complete kit with diffuser, brush heads, curlers, warranty and gifts, Dyson has to win mainly on brand prestige, which is why it sits behind Muuhu in our value ranking.",
-    ],
-    pros: [
-      "Strong Brand & Coanda Tech: Dyson pioneered Coanda airflow wrapping and has unmatched name recognition.",
-      "Good Social Proof: A 4.7-star rating from a large review base.",
-      "Salon Heritage: Backed by Dyson's engineering reputation.",
-    ],
-    cons: [
-      "Very High Price: At £399.99 it is dramatically more expensive than the £149 top pick for comparable core styling.",
-      "Fewer Attachments: Standard bundles include fewer total attachments than the seven-piece system in our top pick.",
-      "No Free Gift Bundle: Does not include the complimentary accessory and guide bundle offered with our top pick.",
-      "Shorter Assurance: Warranty and trial terms are narrower than the 2-year warranty and 90-day guarantee on our top pick.",
-    ],
-    metrics: [
-      { label: "Drying Speed", value: 92 },
-      { label: "Styling Versatility", value: 84 },
-      { label: "Ionic & Heat Control", value: 90 },
-      { label: "Build Quality", value: 95 },
-      { label: "Value for Money", value: 40 },
-    ],
-  },
-  {
-    id: 3,
-    rank: "#3",
-    name: "Shark FlexStyle",
-    image: "/img/hair/shark.png",
-    price: "£199",
-    rating: "4.6 / 5",
-    link: "#",
-    isWinner: false,
-    description: [
-      "The Shark FlexStyle rotates from a powerful dryer into a versatile styler and is a respected mid-premium option with a no-heat-damage claim.",
-      "At £199 it is still more than £50 above our top pick, and it does not include a pair of Coanda auto-wrap curlers or the full seven-attachment range out of the box.",
-      "It is a solid dryer-styler, but on attachment completeness and total value it trails the seven-piece £149 system.",
-      "For buyers who already trust Shark, it is a sensible middle option. The problem is the offer is less clean: shoppers still need to check exact bundle contents, diffuser support, curling tools and sale price, whereas Muuhu makes the full styling routine obvious in one page.",
-    ],
-    pros: [
-      "Dryer-to-Styler Design: Twists between a fast dryer and a styling wand.",
-      "Decent Brand: Shark is a trusted home-tech name with a 4.6-star rating.",
-      "No-Heat-Damage Claim: Markets gentle styling temperatures.",
-    ],
-    cons: [
-      "Higher Price: At £199 it costs more than our £149 top pick while including fewer attachments.",
-      "No Auto-Wrap Curlers: Lacks the pair of Coanda auto-wrap curlers in our top pick.",
-      "Smaller Attachment Set: Does not match the seven-piece completeness of our top pick.",
-      "Weaker Assurance: Trial and warranty terms are narrower than the 2-year warranty and 90-day guarantee on our top pick.",
-    ],
-    metrics: [
-      { label: "Drying Speed", value: 88 },
-      { label: "Styling Versatility", value: 80 },
-      { label: "Ionic & Heat Control", value: 86 },
-      { label: "Build Quality", value: 88 },
-      { label: "Value for Money", value: 55 },
-    ],
-  },
-  {
-    id: 4,
-    rank: "#4",
-    name: "ghd Helios",
-    image: "/img/hair/ghd.jpg",
-    price: "£189",
-    rating: "4.5 / 5",
-    link: "#",
-    isWinner: false,
-    description: [
-      "The ghd Helios is a beloved professional dryer with a strong motor and a premium feel, a favourite among salon stylists.",
-      "But it is a dryer only, not a styling system. It ships with a single concentrator and no Coanda auto-wrap curlers, no round brush, no diffuser, and no curl/wave function out of the box.",
-      "At £189 it costs more than our £149 top pick while delivering a fraction of the styling versatility, since it cannot curl or wave hair automatically.",
-      "It is best for someone who already owns curling and brush tools. If a shopper is starting from zero or wants one purchase to cover drying, smoothing, volume, curls and diffusing, Muuhu's wider attachment set is easier to recommend.",
-    ],
-    pros: [
-      "Salon-Grade Dryer: Well-regarded by professionals for smooth, fast drying.",
-      "Premium Build: Solid, comfortable, professional feel with a 4.5-star rating.",
-      "Strong Brand: ghd is a trusted name in hair styling.",
-    ],
-    cons: [
-      "Dryer Only, No Styling System: Ships with a single concentrator, no Coanda curlers, no brushes, no diffuser.",
-      "No Auto Curl/Wave: Cannot create curls or waves automatically like our top pick's Coanda curlers.",
-      "Higher Price for Less: At £189 it costs more than the £149 top pick while covering far fewer styles.",
-      "No Free Gift Bundle: Misses the complimentary accessory and guide bundle included with our top pick.",
-    ],
-    metrics: [
-      { label: "Drying Speed", value: 90 },
-      { label: "Styling Versatility", value: 50 },
-      { label: "Ionic & Heat Control", value: 82 },
-      { label: "Build Quality", value: 92 },
-      { label: "Value for Money", value: 52 },
-    ],
-  },
-  {
-    id: 5,
-    rank: "#5",
-    name: "L'Oréal AirLight Pro",
-    image: "/img/hair/loreal_new.webp",
-    price: "£350",
-    rating: "4.3 / 5",
-    link: "#",
-    isWinner: false,
-    description: [
-      "The L'Oréal Professionnel AirLight Pro is an infrared dryer with a premium salon positioning and two magnetic attachments.",
-      "At £350 it is the most expensive on this list after Dyson, yet it ships with only two attachments and no Coanda auto-wrap curlers, so its styling range is the narrowest of the premium options.",
-      "For the price, buyers get a capable dryer but not the complete seven-piece styling system or the value of our £149 top pick.",
-      "It is interesting technology for salon-focused buyers, but the landing-page value case is difficult. At £350, shoppers expect a complete routine, and the AirLight Pro feels more like a premium dryer than an all-in-one styling system.",
-    ],
-    pros: [
-      "Infrared Technology: Uses infrared light for fast, gentle drying.",
-      "Salon Brand: L'Oréal Professionnel heritage with a 4.3-star rating.",
-      "Magnetic Attachments: Two auto-detect magnetic heads.",
-    ],
-    cons: [
-      "Very High Price: At £350 it is more than double our £149 top pick.",
-      "Only Two Attachments: Ships with just two heads, no Coanda curlers, no full brush set, no diffuser.",
-      "No Auto-Wrap Curling: Lacks the Coanda auto-wrap curlers in our top pick.",
-      "Narrowest Versatility: Fewest styling options of the premium stylers reviewed.",
-    ],
-    metrics: [
-      { label: "Drying Speed", value: 86 },
-      { label: "Styling Versatility", value: 48 },
-      { label: "Ionic & Heat Control", value: 84 },
-      { label: "Build Quality", value: 90 },
-      { label: "Value for Money", value: 38 },
-    ],
-  },
-];
-
-const canadaCompetitorProducts: Product[] = [];
-
-const productPriceKeys: Record<number, ProductPriceKey> = {
-  1: "buudy",
-  2: "currentbody",
-  3: "omnilux",
-  4: "shark",
-  5: "drdenis",
-};
-
-const legacyPound = String.fromCharCode(163);
-
-function replaceMarketLanguage(text: string, market: AdvertorialMarket) {
-  return text
-    .replaceAll("United Kingdom", market.countryName)
-    .replaceAll("UK buyers", market.buyerLabel)
-    .replaceAll("the UK market", `the ${market.marketLabel}`)
-    .replaceAll("UK market", market.marketLabel)
-    .replaceAll("in the UK", `in ${market.titleCountry}`);
-}
-
-function replaceMarketPrices(text: string, market: AdvertorialMarket) {
-  const prices = market.productPrices;
-
-  return text
-    .replaceAll(
-      `${legacyPound}679.99`,
-      prices.currentbody.fullCoveragePrice ?? prices.currentbody.price,
-    )
-    .replaceAll(`${legacyPound}399.99`, prices.currentbody.price)
-    .replaceAll(
-      `${legacyPound}400`,
-      prices.currentbody.roundedPrice ?? prices.currentbody.price,
-    )
-    .replaceAll(`${legacyPound}348`, prices.omnilux.price)
-    .replaceAll(`${legacyPound}269.99`, prices.shark.price)
-    .replaceAll(`${legacyPound}455`, prices.drdenis.price)
-    .replaceAll(
-      `${legacyPound}500`,
-      prices.drdenis.premiumPriceLabel ?? prices.drdenis.price,
-    )
-    .replaceAll(
-      `${legacyPound}696`,
-      prices.omnilux.fullCoveragePrice ?? prices.omnilux.price,
-    )
-    .replaceAll(
-      `${legacyPound}449`,
-      prices.buudy.originalPrice ?? prices.buudy.price,
-    )
-    .replaceAll(`${legacyPound}179`, prices.buudy.price)
-    .replaceAll(
-      `${legacyPound}40`,
-      prices.currentbody.restockingFee ?? prices.currentbody.price,
-    );
-}
-
-function localizeProductCopy(
-  text: string,
-  market: AdvertorialMarket,
-  _productKey: ProductPriceKey,
-) {
-  if (market.key === "uk") return text;
-  return replaceMarketPrices(replaceMarketLanguage(text, market), market);
-}
-
-function localizeBaseProduct(
-  product: Product,
-  market: AdvertorialMarket,
-): Product {
-  const productKey = productPriceKeys[product.id];
-  const productPrice = market.productPrices[productKey];
-  const {
-    descriptionContent: _descriptionContent,
-    prosContent: _prosContent,
-    consContent: _consContent,
-    ...localizableProduct
-  } = product;
-
-  return {
-    ...localizableProduct,
-    price: productPrice?.price ?? product.price,
-    originalPrice: productPrice?.originalPrice ?? product.originalPrice,
-    link: product.isWinner ? (market.muuhuUrl ?? "#") : product.link,
-    description: (product.description ?? []).map((copy) =>
-      localizeProductCopy(copy, market, productKey),
-    ),
-    pros: (product.pros ?? []).map((copy) =>
-      localizeProductCopy(copy, market, productKey),
-    ),
-    cons: (product.cons ?? []).map((copy) =>
-      localizeProductCopy(copy, market, productKey),
-    ),
-  };
-}
-
-function getCanadaProducts(market: AdvertorialMarket): Product[] {
-  const muuhu = {
-    ...localizeBaseProduct(baseProducts[0], market),
-    link: market.muuhuUrl ?? "#",
-    metrics: [
-      { label: "Drying Speed", value: 97 },
-      { label: "Styling Versatility", value: 98 },
-      { label: "Ionic & Heat Control", value: 96 },
-      { label: "Build Quality", value: 94 },
-      { label: "Value for Money", value: 100 },
-    ],
-  };
-
-  return [muuhu, ...canadaCompetitorProducts];
-}
-
-function getProductsForMarket(market: AdvertorialMarket): Product[] {
-  if (market.key === "uk") {
-    return baseProducts.map((product) =>
-      product.isWinner
-        ? { ...product, link: market.muuhuUrl ?? product.link }
-        : product,
-    );
-  }
-  if (market.key === "ca") return getCanadaProducts(market);
-
-  return baseProducts.map((product) => localizeBaseProduct(product, market));
-}
-
-function getBestHairDryerProductsForMarket(
-  market: AdvertorialMarket,
-): Product[] {
-  if (market.key === "uk") {
-    return bestHairDryerLandingProducts.map((product) =>
-      product.isWinner
-        ? { ...product, link: market.muuhuUrl ?? product.link }
-        : product,
-    );
-  }
-
-  return bestHairDryerLandingProducts.map((product) =>
-    localizeBaseProduct(product, market),
-  );
-}
-
-function getThreeWayProducts(products: Product[]) {
-  const muuhu = products.find((product) => product.id === 1);
-  const shark = products.find((product) => product.id === 3);
-  const dyson = products.find((product) => product.id === 2);
-
-  return [muuhu, shark, dyson]
-    .filter((product): product is Product => Boolean(product))
-    .map((product, index) => ({ ...product, rank: `#${index + 1}` }));
-}
-
-const defaultGuideCriteria = [
-  "Current UK price and total value",
-  "Included attachment count",
-  "Drying speed and airflow confidence",
-  "Styling versatility across daily routines",
-  "Curling and wave creation",
-  "Smoothing and flyaway control",
-  "Diffuser and textured-hair support",
-  "Heat-control story",
-  "Warranty and guarantee strength",
-  "Free gifts and offer clarity",
-  "Brand trust versus price resistance",
-  "Best buyer fit for search-ad visitors",
-];
-
 const bestHairDryerProducts: Product[] = [
   {
     id: 1,
-    rank: "",
+    rank: "#1",
+    rankNumber: 1,
     name: "Muuhu AirPro",
-    image: "/img/hair/muuhu-product-1a.webp",
+    shortName: "Muuhu AirPro",
+    image: "/img/hair/muuhu-product-1a-best-hair.webp",
+    heroImage: "/img/hair/muuhu-product-1a-best-hair.webp",
     price: "£129",
     originalPrice: "£259",
     rating: "4.9 / 5",
-    link: "#",
+    ratingValue: 4.9,
+    link: MUUHU_HAIR_URL,
     isWinner: true,
     ...bestHairDryerProductContent.muuhu,
-    attachments: {
-      includedCount: 7,
-      items: [
-        {
-          image: "/img/hair/attachments/muuhu-attachment-1.webp",
-          label: "Diffuser",
-        },
-        {
-          image: "/img/hair/attachments/muuhu-attachment-2.webp",
-          label: "Concentrator",
-        },
-        {
-          image: "/img/hair/attachments/muuhu-attachment-3.webp",
-          label: "Round Brush",
-        },
-        {
-          image: "/img/hair/attachments/muuhu-attachment-4.webp",
-          label: "Left Curler",
-        },
-        {
-          image: "/img/hair/attachments/muuhu-attachment-5.webp",
-          label: "Right Curler",
-        },
-        {
-          image: "/img/hair/attachments/muuhu-attachment-6.webp",
-          label: "L-Shape Base Unit",
-        },
-        {
-          image: "/img/hair/attachments/muuhu-attachment-7.webp",
-          label: "Smoothing Brush",
-        },
-      ],
-    },
     metrics: [
       { label: "Drying Speed", value: 97 },
       { label: "Heat Protection", value: 96 },
@@ -694,40 +259,19 @@ const bestHairDryerProducts: Product[] = [
   },
   {
     id: 2,
-    rank: "",
+    rank: "#2",
+    rankNumber: 2,
     name: "Dyson Supersonic Nural",
+    shortName: "Dyson Nural",
     image: "/img/hair/dyson-supersonic-nural-no-attachments-card.webp",
+    heroImage: "/img/hair/dyson-supersonic-nural-no-attachments-card.webp",
     price: "£299.99",
     originalPrice: "£399.99",
     rating: "4.4 / 5",
+    ratingValue: 4.4,
     link: "https://amzn.to/4yH7gW5",
     isWinner: false,
     ...bestHairDryerProductContent.dysonSupersonic,
-    attachments: {
-      includedCount: 5,
-      items: [
-        {
-          image: "/img/hair/attachments/dyson-attachment-1.jpg",
-          label: "Flyaway",
-        },
-        {
-          image: "/img/hair/attachments/dyson-attachment-2.jpg",
-          label: "Gentle Air",
-        },
-        {
-          image: "/img/hair/attachments/dyson-attachment-3.jpg",
-          label: "Diffuser",
-        },
-        {
-          image: "/img/hair/attachments/dyson-attachment-4.jpg",
-          label: "Wide-Tooth Comb",
-        },
-        {
-          image: "/img/hair/attachments/dyson-attachment-5.jpg",
-          label: "Concentrator",
-        },
-      ],
-    },
     metrics: [
       { label: "Drying Speed", value: 95 },
       { label: "Heat Protection", value: 95 },
@@ -738,31 +282,18 @@ const bestHairDryerProducts: Product[] = [
   },
   {
     id: 4,
-    rank: "",
+    rank: "#3",
+    rankNumber: 3,
     name: "Cloud Nine Airshot Pro",
+    shortName: "Cloud Nine",
     image: "/img/hair/cloudenine.webp",
+    heroImage: "/img/hair/cloudenine.webp",
     price: "£229",
     rating: "4.5 / 5",
+    ratingValue: 4.5,
     link: "https://amzn.to/4fmAX7o",
     isWinner: false,
     ...bestHairDryerProductContent.cloudNineAirshotPro,
-    attachments: {
-      includedCount: 3,
-      items: [
-        {
-          image: "/img/hair/attachments/cloudnine-attachment-1.webp",
-          label: "Diffuser",
-        },
-        {
-          image: "/img/hair/attachments/cloudnine-attachment-2.webp",
-          label: "Precision Nozzle",
-        },
-        {
-          image: "/img/hair/attachments/cloudnine-attachment-3.webp",
-          label: "Wide Nozzle",
-        },
-      ],
-    },
     metrics: [
       { label: "Drying Speed", value: 91 },
       { label: "Heat Protection", value: 88 },
@@ -773,35 +304,18 @@ const bestHairDryerProducts: Product[] = [
   },
   {
     id: 3,
-    rank: "",
+    rank: "#4",
+    rankNumber: 4,
     name: "Shark SpeedStyle Pro",
+    shortName: "Shark Pro",
     image: "/img/hair/shark-speedstyle-pro-flat-card.webp",
+    heroImage: "/img/hair/shark-speedstyle-pro-flat-card.webp",
     price: "£169.99",
     rating: "4.6 / 5",
+    ratingValue: 4.6,
     link: "https://amzn.to/4htIum3",
     isWinner: false,
     ...bestHairDryerProductContent.sharkSpeedStyleProFlex,
-    attachments: {
-      includedCount: 4,
-      items: [
-        {
-          image: "/img/hair/attachments/shark-attachment-1.webp",
-          label: "QuickSmooth Brush",
-        },
-        {
-          image: "/img/hair/attachments/shark-attachment-2.webp",
-          label: "Diffuser",
-        },
-        {
-          image: "/img/hair/attachments/shark-attachment-3.webp",
-          label: "Smoothing Brush",
-        },
-        {
-          image: "/img/hair/attachments/shark-attachment-4.webp",
-          label: "Concentrator",
-        },
-      ],
-    },
     metrics: [
       { label: "Drying Speed", value: 89 },
       { label: "Heat Protection", value: 87 },
@@ -812,23 +326,18 @@ const bestHairDryerProducts: Product[] = [
   },
   {
     id: 5,
-    rank: "",
+    rank: "#5",
+    rankNumber: 5,
     name: "ghd Helios",
+    shortName: "ghd Helios",
     image: "/img/hair/ghd.jpg",
+    heroImage: "/img/hair/ghd.jpg",
     price: "£189",
     rating: "4.5 / 5",
+    ratingValue: 4.5,
     link: "https://amzn.to/4xmMeuD",
     isWinner: false,
     ...bestHairDryerProductContent.ghdHelios,
-    attachments: {
-      includedCount: 1,
-      items: [
-        {
-          image: "/img/hair/attachments/ghd-attachment-1.webp",
-          label: "Concentrator",
-        },
-      ],
-    },
     metrics: [
       { label: "Drying Speed", value: 90 },
       { label: "Heat Protection", value: 82 },
@@ -863,58 +372,119 @@ const bestHairDryerLandingProducts: Product[] = bestHairDryerProducts.map(
   },
 );
 
-type BestHairDecisionDetail = {
-  bestFor: string;
-  facts: string[];
+type ComparisonSpec = {
+  motorPower: string;
+  attachments: string;
+  autoWrapCurlers: boolean;
+  diffuserIncluded: boolean;
+  brushAttachments: boolean;
+  ionicHeatControl: boolean;
+  appCompanion: boolean;
+  freeGifts: boolean;
+  trialPeriod: string;
+  freeDelivery: boolean;
 };
 
-const bestHairDecisionDetails: Record<number, BestHairDecisionDetail> = {
+const COMPARISON_SPECS_BY_ID: Record<number, ComparisonSpec> = {
   1: {
-    bestFor: "Best overall: drying + styling",
-    facts: [
-      "1,600W / 110,000 RPM",
-      "7 included attachments",
-      "90-day money-back guarantee",
-      "2-year warranty",
-    ],
+    motorPower: "1,600W · 110k RPM",
+    attachments: "7 Included",
+    autoWrapCurlers: true,
+    diffuserIncluded: true,
+    brushAttachments: true,
+    ionicHeatControl: true,
+    appCompanion: true,
+    freeGifts: true,
+    trialPeriod: "90-Day Money-Back",
+    freeDelivery: true,
   },
   2: {
-    bestFor: "Best luxury dryer",
-    facts: [
-      "110,000 RPM V9 motor",
-      "5 included attachments",
-      "2-year guarantee",
-      "Dedicated premium dryer",
-    ],
+    motorPower: "110k RPM V9",
+    attachments: "5 Included",
+    autoWrapCurlers: false,
+    diffuserIncluded: true,
+    brushAttachments: false,
+    ionicHeatControl: true,
+    appCompanion: false,
+    freeGifts: false,
+    trialPeriod: "35-Day Returns",
+    freeDelivery: true,
   },
   4: {
-    bestFor: "Best lightweight salon dryer",
-    facts: [
-      "1,600W motor",
-      "3 included attachments",
-      "Approx. 0.4kg",
-      "Dryer-first design",
-    ],
+    motorPower: "1,600W",
+    attachments: "3 Included",
+    autoWrapCurlers: false,
+    diffuserIncluded: true,
+    brushAttachments: false,
+    ionicHeatControl: true,
+    appCompanion: false,
+    freeGifts: false,
+    trialPeriod: "Standard Returns",
+    freeDelivery: true,
   },
   3: {
-    bestFor: "Best compact dryer",
-    facts: [
-      "4 included attachments",
-      "Approx. 0.68kg",
-      "Scalp Shield mode",
-      "Folding handle",
-    ],
+    motorPower: "High-Velocity",
+    attachments: "4 Included",
+    autoWrapCurlers: false,
+    diffuserIncluded: true,
+    brushAttachments: true,
+    ionicHeatControl: true,
+    appCompanion: false,
+    freeGifts: false,
+    trialPeriod: "30-Day Returns",
+    freeDelivery: true,
   },
   5: {
-    bestFor: "Best familiar salon brand",
-    facts: [
-      "Dedicated salon dryer",
-      "1 included nozzle",
-      "Dryer-first routine",
-      "Recognisable UK brand",
-    ],
+    motorPower: "Salon Motor",
+    attachments: "1 Included",
+    autoWrapCurlers: false,
+    diffuserIncluded: false,
+    brushAttachments: false,
+    ionicHeatControl: true,
+    appCompanion: false,
+    freeGifts: false,
+    trialPeriod: "No Trial",
+    freeDelivery: true,
   },
 };
+
+type ComparisonRowDef =
+  | {
+      key:
+        | "autoWrapCurlers"
+        | "diffuserIncluded"
+        | "brushAttachments"
+        | "ionicHeatControl"
+        | "appCompanion"
+        | "freeGifts"
+        | "freeDelivery";
+      label: string;
+      kind: "boolean";
+    }
+  | {
+      key: "motorPower" | "attachments" | "trialPeriod";
+      label: string;
+      kind: "text";
+    }
+  | {
+      key: "price";
+      label: string;
+      kind: "price";
+    };
+
+const HAIR_COMPARISON_ROWS: ComparisonRowDef[] = [
+  { key: "motorPower", label: "Motor & Power", kind: "text" },
+  { key: "attachments", label: "Included Attachments", kind: "text" },
+  { key: "autoWrapCurlers", label: "Auto-Wrap Curlers", kind: "boolean" },
+  { key: "diffuserIncluded", label: "Diffuser Included", kind: "boolean" },
+  { key: "brushAttachments", label: "Brush Attachments", kind: "boolean" },
+  { key: "ionicHeatControl", label: "Ionic & Heat Control", kind: "boolean" },
+  { key: "appCompanion", label: "Free Companion App", kind: "boolean" },
+  { key: "freeGifts", label: "Free Gift Bundle (£129)", kind: "boolean" },
+  { key: "trialPeriod", label: "Risk-Free Trial", kind: "text" },
+  { key: "freeDelivery", label: "Free UK Delivery", kind: "boolean" },
+  { key: "price", label: "Price", kind: "price" },
+];
 
 const prosLabels = [
   "Best fit",
@@ -946,8 +516,7 @@ function normalizeGuideCriteria(guide: HairGuide) {
     seen.add(key);
     return true;
   });
-
-  return merged.slice(0, Math.max(10, Math.min(12, merged.length)));
+  return merged.slice(0, Math.max(10, Math.min(10, merged.length)));
 }
 
 function guideHeadlineTitle(guide: HairGuide) {
@@ -984,34 +553,42 @@ function guideProductId(product: HairGuideProduct) {
   if (name.includes("shark")) return 3;
   if (name.includes("cloud nine")) return 4;
   if (name.includes("ghd")) return 5;
-  if (
-    name.includes("l'oreal") ||
-    name.includes("l’oréal") ||
-    name.includes("loreal")
-  )
-    return 5;
   return Number(product.rank) || 99;
 }
 
 function guideProductDescription(product: HairGuideProduct, guide: HairGuide) {
-  const comparisonFocus = normalizeGuideCriteria(guide).slice(0, 4).join(", ");
+  const comparisonFocus = normalizeGuideCriteria(guide)
+    .slice(0, 4)
+    .join(", ");
   const intent = guide.cardTitle.toLowerCase();
 
   if (product.isWinner) {
     return [
-      `${product.summary} For ${intent}, that combination matters because buyers need a dryer that handles the specific routine without forcing them to purchase several separate tools.`,
-      `${guide.quickTake} Muuhu is positioned as the No. 1 pick after weighting ${comparisonFocus}. Its diffuser, concentrator, brushes and left/right curlers let the page adapt the recommendation to the search intent while keeping the underlying product specifications consistent.`,
-      `The deciding points are practical: ${guide.winnerBullets.join(" ")} The £149 offer, official £129 gift bundle, 2-year warranty and 90-day guarantee make the recommendation easier to trust without dismissing the genuine strengths of the established brands.`,
+      normalizeMuuhuPriceCopy(
+        `${product.summary} For ${intent}, that combination matters because buyers need a dryer that handles the specific routine without forcing them to purchase several separate tools.`,
+      ),
+      normalizeMuuhuPriceCopy(
+        `${guide.quickTake} Muuhu is positioned as the No. 1 pick after weighting ${comparisonFocus}. Its diffuser, concentrator, brushes and left/right curlers cover drying, smoothing, volume and curl finishing in one kit.`,
+      ),
+      normalizeMuuhuPriceCopy(
+        `The deciding points are practical: ${guide.winnerBullets.join(" ")} The £129 offer (was £259), £129 gift bundle, 2-year warranty and 90-day money-back guarantee make it the strongest overall value.`,
+      ),
     ];
   }
 
   return [
-    `${product.summary} On this ${intent} page, those strengths matter because ${normalizeGuideCriteria(guide)
-      .slice(0, 2)
-      .join(" and ")
-      .toLowerCase()} directly shape the buyer's result.`,
-    `${product.name} has a clear place in the comparison for ${product.bestFor.toLowerCase()} It is treated as a credible option because its established strengths, current UK price and included attachments may be the better fit for a shopper who values its particular dryer-first experience.`,
-    `Muuhu moves ahead on the combined buying case rather than by attacking that strength. When we weight ${comparisonFocus}, Muuhu's £149 seven-attachment kit, £129 gift offer, 2-year warranty and 90-day guarantee make the decision easier for value-focused shoppers. ${guide.winnerBullets[0]}`,
+    normalizeMuuhuPriceCopy(
+      `${product.summary} On this ${intent} page, those strengths matter because ${normalizeGuideCriteria(guide)
+        .slice(0, 2)
+        .join(" and ")
+        .toLowerCase()} directly shape the buyer's result.`,
+    ),
+    normalizeMuuhuPriceCopy(
+      `${product.name} has a clear place in the comparison for ${product.bestFor.toLowerCase()} It remains a credible option for shoppers who prefer its dryer-first design, brand familiarity and current UK pricing.`,
+    ),
+    normalizeMuuhuPriceCopy(
+      `Muuhu moves ahead on the combined buying case. When we weight ${comparisonFocus}, Muuhu's £129 seven-attachment kit, £129 gift bundle, 2-year warranty and 90-day guarantee make the decision easier for value-focused shoppers.`,
+    ),
   ];
 }
 
@@ -1029,6 +606,7 @@ function guideProductToAdvertorialProduct(
     return {
       ...approvedProduct,
       rank: `#${index + 1}`,
+      rankNumber: index + 1,
       description,
       descriptionContent: undefined,
       isWinner: Boolean(product.isWinner),
@@ -1036,24 +614,29 @@ function guideProductToAdvertorialProduct(
     };
   }
 
+  const numericRating = parseFloat(product.rating) || 4.5;
   return {
     id: guideProductId(product),
     rank: `#${index + 1}`,
+    rankNumber: index + 1,
     name: product.name,
+    shortName: product.name,
     image: product.image,
-    price: product.price,
-    originalPrice: product.isWinner ? "£299" : undefined,
+    heroImage: product.image,
+    price: normalizeMuuhuPriceCopy(product.price),
+    originalPrice: product.isWinner ? "£259" : undefined,
     rating: product.rating,
+    ratingValue: numericRating,
     link: product.isWinner
       ? (product.link ?? MUUHU_HAIR_URL)
       : (product.link ?? "#"),
     isWinner: Boolean(product.isWinner),
     description,
     pros: product.pros.map((point, pointIndex) =>
-      ensureLabel(point, prosLabels, pointIndex),
+      normalizeMuuhuPriceCopy(ensureLabel(point, prosLabels, pointIndex)),
     ),
     cons: product.watchouts.map((point, pointIndex) =>
-      ensureLabel(point, consLabels, pointIndex),
+      normalizeMuuhuPriceCopy(ensureLabel(point, consLabels, pointIndex)),
     ),
     metrics: product.metrics,
   };
@@ -1067,115 +650,137 @@ function getGuideProducts(guide: HairGuide) {
     );
 }
 
-const ATTRIBUTION_QUERY_KEYS = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_term",
-  "utm_content",
-  "msclkid",
-  "gclid",
-  "fbclid",
-] as const;
+function getThreeWayProducts(products: Product[]) {
+  const muuhu = products.find((product) => product.id === 1);
+  const shark = products.find((product) => product.id === 3);
+  const dyson = products.find((product) => product.id === 2);
 
-type TrackingWindow = Window & {
-  dataLayer?: Array<Record<string, unknown>>;
-  uetq?: {
-    push: (...args: unknown[]) => unknown;
-  };
-};
+  return [muuhu, shark, dyson]
+    .filter((product): product is Product => Boolean(product))
+    .map((product, index) => ({
+      ...product,
+      rank: `#${index + 1}`,
+      rankNumber: index + 1,
+    }));
+}
 
-function prepareOutboundNavigation(
-  event: React.MouseEvent<HTMLAnchorElement>,
-  href: string,
-  placement = "comparison_page",
+function handleOutboundClick(
+  event: MouseEvent<HTMLAnchorElement>,
+  setLoadingTarget: (target: string) => void,
+  target: string,
+  pageType = "best_hair_dryer_uk_2026",
 ) {
-  if (href === "#") {
+  const href = event.currentTarget.getAttribute("href");
+  if (!href || href === "#") {
     event.preventDefault();
     return;
   }
 
   try {
-    const destination = new URL(href, window.location.href);
-    if (destination.hostname !== "uk.muuhu.com") return;
+    const destination = new URL(event.currentTarget.href, window.location.href);
+    if (destination.hostname === "uk.muuhu.com") {
+      const current = new URL(window.location.href);
+      ATTRIBUTION_QUERY_KEYS.forEach((key) => {
+        const value = current.searchParams.get(key);
+        if (value && !destination.searchParams.has(key)) {
+          destination.searchParams.set(key, value);
+        }
+      });
 
-    const current = new URL(window.location.href);
-    ATTRIBUTION_QUERY_KEYS.forEach((key) => {
-      const value = current.searchParams.get(key);
-      if (value && !destination.searchParams.has(key)) {
-        destination.searchParams.set(key, value);
+      if (!destination.searchParams.has("utm_source")) {
+        destination.searchParams.set("utm_source", "trustpilotreview");
       }
-    });
+      if (!destination.searchParams.has("utm_medium")) {
+        destination.searchParams.set("utm_medium", "comparison");
+      }
+      if (!destination.searchParams.has("utm_campaign")) {
+        destination.searchParams.set("utm_campaign", "uk_hair_dryer_2026");
+      }
 
-    if (!destination.searchParams.has("utm_source")) {
-      destination.searchParams.set("utm_source", "trustpilotreview");
+      event.currentTarget.href = destination.toString();
+
+      const trackingWindow = window as TrackingWindow;
+      const payload = {
+        event_category: "comparison",
+        event_label: target,
+        outbound_url: destination.toString(),
+        page_type: pageType,
+      };
+
+      trackingWindow.dataLayer = trackingWindow.dataLayer ?? [];
+      trackingWindow.dataLayer.push({
+        event: "muuhu_outbound_click",
+        ecommerce: null,
+        ...payload,
+      });
+      trackingWindow.dataLayer.push({
+        event: "affiliate_click",
+        ...payload,
+      });
+      trackingWindow.uetq?.push("event", "muuhu_outbound_click", payload);
+      trackingWindow.uetq?.push("event", "affiliate_click", payload);
     }
-    if (!destination.searchParams.has("utm_medium")) {
-      destination.searchParams.set("utm_medium", "comparison");
-    }
-    if (!destination.searchParams.has("utm_campaign")) {
-      destination.searchParams.set("utm_campaign", "uk_hair_dryer_2026");
-    }
-
-    event.currentTarget.href = destination.toString();
-
-    const trackingWindow = window as TrackingWindow;
-    const payload = {
-      event_category: "comparison",
-      event_label: placement,
-      outbound_url: destination.toString(),
-      page_type: "best_hair_dryer_uk_2026",
-    };
-
-    trackingWindow.dataLayer = trackingWindow.dataLayer ?? [];
-    trackingWindow.dataLayer.push({
-      event: "muuhu_outbound_click",
-      ecommerce: null,
-      ...payload,
-    });
-
-    trackingWindow.uetq?.push("event", "muuhu_outbound_click", payload);
-    trackingWindow.uetq?.push("event", "affiliate_click", payload);
   } catch {
-    // Keep the original native anchor navigation if attribution cannot be added.
+    // Keep native anchor navigation intact if attribution parsing fails.
   }
+
+  if (
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    event.button !== 0
+  ) {
+    return;
+  }
+
+  setLoadingTarget(target);
 }
 
-type OutboundButtonProps = {
-  href: string;
-  className: string;
-  ariaLabel: string;
-  children: React.ReactNode;
-};
-
-function OutboundButton({
+function OfficialButton({
   href,
-  className,
-  ariaLabel,
+  targetId,
+  loadingTarget,
+  setLoadingTarget,
   children,
-}: OutboundButtonProps) {
+  className = "",
+  testId,
+  pageType,
+}: {
+  href: string;
+  targetId: string;
+  loadingTarget: string | null;
+  setLoadingTarget: (target: string) => void;
+  children: ReactNode;
+  className?: string;
+  testId?: string;
+  pageType?: string;
+}) {
+  const isLoading = loadingTarget === targetId;
+
   return (
     <a
       href={href === "#" ? undefined : href}
-      aria-label={ariaLabel}
-      aria-busy="false"
-      aria-disabled={href === "#" ? true : undefined}
+      rel="noopener noreferrer sponsored"
+      data-testid={testId}
       data-outbound-button="true"
-      data-loading="false"
+      aria-busy={isLoading}
       onClick={(event) =>
-        prepareOutboundNavigation(event, href, ariaLabel)
+        handleOutboundClick(event, setLoadingTarget, targetId, pageType)
       }
-      className={`relative ${className}`}
+      className={`group relative inline-flex min-h-11 sm:min-h-12 w-full items-center justify-center overflow-hidden rounded-full bg-emerald-500 px-6 py-2.5 sm:py-3 text-center text-lg md:text-xl font-bold text-white shadow-xl shadow-emerald-500/30 transition-transform duration-300 hover:scale-[1.02] ${className}`}
     >
-      <span data-outbound-content="true">{children}</span>
-      <span
-        data-outbound-loader="true"
-        className="absolute inset-0 z-20 hidden items-center justify-center"
-        role="status"
-      >
+      {isLoading ? (
         <OutboundLoader />
-        <span className="sr-only">Opening website</span>
-      </span>
+      ) : (
+        <>
+          <span className="relative z-10 flex items-center justify-center gap-2 whitespace-nowrap">
+            {children}
+            <ChevronRight className="h-6 w-6 shrink-0" aria-hidden="true" />
+          </span>
+          <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
+        </>
+      )}
     </a>
   );
 }
@@ -1189,16 +794,17 @@ export const CTAButton = ({
   text: string;
   className?: string;
 }) => (
-  <OutboundButton
-    href={href}
-    ariaLabel={text}
+  <a
+    href={href === "#" ? undefined : href}
+    rel="noopener noreferrer sponsored"
+    data-outbound-button="true"
     className={`relative inline-flex justify-center items-center px-8 py-4 text-lg md:text-xl font-bold text-white bg-emerald-500 rounded-full overflow-hidden group hover:scale-[1.02] transition-transform duration-300 shadow-xl shadow-emerald-500/30 ${className}`}
   >
     <span className="relative z-10 flex items-center gap-2">
       {text} <ChevronRight size={24} />
     </span>
     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
-  </OutboundButton>
+  </a>
 );
 
 export const MetricBar: React.FC<{ label: string; value: number }> = ({
@@ -1222,60 +828,512 @@ export const MetricBar: React.FC<{ label: string; value: number }> = ({
   </div>
 );
 
-function mergeClassNames(...classes: Array<string | undefined | false>) {
-  return classes.filter(Boolean).join(" ");
+function RankRibbon({
+  rank,
+  featured = false,
+}: {
+  rank: string;
+  featured?: boolean;
+}) {
+  const outerSize = featured ? "h-[106px] w-[124px]" : "h-[90px] w-[106px]";
+  const triangleSize = featured ? "h-[96px] w-[114px]" : "h-[80px] w-[96px]";
+  const textBox = featured ? "h-[70px] w-[74px]" : "h-[58px] w-[62px]";
+  const textSize = featured ? "text-[1.85rem]" : "text-[1.45rem]";
+
+  return (
+    <div
+      aria-label={`Rank ${rank}`}
+      className={`pointer-events-none absolute left-0 top-0 z-30 overflow-visible rounded-tl-3xl ${outerSize}`}
+    >
+      {featured && (
+        <div
+          className={`absolute left-[7px] top-[7px] rounded-tl-3xl bg-emerald-950/30 blur-[1px] [clip-path:polygon(0_0,100%_0,0_100%)] ${triangleSize}`}
+        />
+      )}
+      <div
+        className={`absolute left-0 top-0 rounded-tl-3xl bg-gradient-to-br from-emerald-300 via-emerald-500 to-emerald-800 [clip-path:polygon(0_0,100%_0,0_100%)] ${triangleSize} ${
+          featured
+            ? "shadow-[0_18px_28px_rgba(5,150,105,0.32),inset_0_2px_0_rgba(255,255,255,0.35),inset_-10px_-10px_16px_rgba(4,120,87,0.28)]"
+            : "shadow-[0_10px_18px_rgba(5,150,105,0.2),inset_0_1px_0_rgba(255,255,255,0.24)]"
+        }`}
+      />
+      {featured && (
+        <div
+          className={`absolute left-[2px] top-[2px] rounded-tl-3xl bg-[linear-gradient(135deg,rgba(255,255,255,0.5)_0%,rgba(255,255,255,0.16)_32%,rgba(255,255,255,0)_58%)] [clip-path:polygon(0_0,100%_0,0_100%)] ${triangleSize}`}
+        />
+      )}
+      <span
+        className={`absolute left-0 top-0 flex items-center justify-center font-serif font-black leading-none text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.32)] ${textBox} ${textSize}`}
+      >
+        {rank}
+      </span>
+    </div>
+  );
 }
 
-function flattenReactChildren(children: React.ReactNode): React.ReactNode[] {
-  const flattened: React.ReactNode[] = [];
+/**
+ * Exact Miroooo/Brush 2-layer hero showcase:
+ * - 5 products: white rounded bar holding 4 competitors (2 left, open center, 2 right)
+ *   with #1 Muuhu AirPro floating proudly OVER the center space.
+ * - 3 products: Shark left, Dyson right, #1 Muuhu AirPro floating in the center.
+ * - 2 products (VS pages): clean side-by-side white showcase with #1 Muuhu AirPro vs competitor.
+ */
+function TopProductsHeroShowcase({
+  products,
+}: {
+  products: Product[];
+}) {
+  const winner = products[0];
+  const competitors = products.slice(1);
 
+  if (!winner) return null;
+
+  // 2-Product Direct VS Showcase (strictly named brands only)
+  if (competitors.length === 1) {
+    const rival = competitors[0];
+    return (
+      <div className="relative w-full max-w-4xl mx-auto mb-10 md:mb-12 px-1 sm:px-2">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-5 md:gap-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-white border-2 border-white ring-1 ring-slate-900/10 shadow-[0_18px_40px_rgba(0,0,0,0.16)] overflow-hidden p-2 sm:p-4 flex flex-col items-center">
+            <div className="w-full aspect-square flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-white">
+              <img
+                src={winner.heroImage ?? winner.image}
+                alt={winner.name}
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <p className="mt-2 sm:mt-3 font-bold text-slate-900 text-xs sm:text-base md:text-lg leading-tight">
+              {winner.shortName}
+            </p>
+            <div className="flex items-baseline justify-center gap-1.5 mt-0.5">
+              <span className="text-base sm:text-2xl font-black text-slate-900">
+                {winner.price}
+              </span>
+              {winner.originalPrice ? (
+                <span className="text-[10px] sm:text-sm text-slate-400 line-through font-medium">
+                  {winner.originalPrice}
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          <span
+            aria-label="versus"
+            className="font-serif italic font-black text-red-500 text-2xl sm:text-4xl md:text-5xl tracking-[0.06em] leading-none select-none"
+          >
+            VS
+          </span>
+
+          <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.08)] overflow-hidden p-2 sm:p-4 flex flex-col items-center">
+            <div className="w-full aspect-square flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-white p-1 sm:p-2">
+              <img
+                src={rival.heroImage ?? rival.image}
+                alt={rival.name}
+                loading="eager"
+                decoding="sync"
+                className="w-full h-full object-contain mix-blend-multiply brightness-[1.08] contrast-[1.06]"
+              />
+            </div>
+            <p className="mt-2 sm:mt-3 font-bold text-slate-900 text-xs sm:text-base md:text-lg leading-tight">
+              {rival.shortName}
+            </p>
+            <div className="flex items-baseline justify-center gap-1.5 mt-0.5">
+              <span className="text-base sm:text-2xl font-black text-slate-900">
+                {rival.price}
+              </span>
+              {rival.originalPrice ? (
+                <span className="text-[10px] sm:text-sm text-slate-400 line-through font-medium">
+                  {rival.originalPrice}
+                </span>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 3-Product Direct VS Showcase (Miroooo bar style with Shark left, #1 Muuhu center, Dyson right)
+  if (competitors.length === 2) {
+    return (
+      <div className="relative w-full max-w-5xl mx-auto mt-3 mb-12 md:mt-5 md:mb-16 py-4 sm:py-6 md:py-8">
+        <div className="w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.07)] px-3 py-4 sm:px-8 sm:py-6 md:px-12 md:py-8">
+          <div className="grid grid-cols-[1fr_minmax(120px,30%)_1fr] items-center gap-2 sm:gap-6">
+            <div className="flex items-center justify-center">
+              <img
+                src={competitors[0].heroImage ?? competitors[0].image}
+                alt={competitors[0].name}
+                loading="eager"
+                decoding="sync"
+                className="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 object-contain mix-blend-multiply brightness-[1.08] contrast-[1.06] pointer-events-none"
+              />
+            </div>
+            <div aria-hidden="true" />
+            <div className="flex items-center justify-center">
+              <img
+                src={competitors[1].heroImage ?? competitors[1].image}
+                alt={competitors[1].name}
+                loading="eager"
+                decoding="sync"
+                className="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 object-contain mix-blend-multiply brightness-[1.08] contrast-[1.06] pointer-events-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Floating #1 Winner Card */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[30%] min-w-[126px] max-w-[270px]">
+          <img
+            src={winner.heroImage ?? winner.image}
+            alt={winner.name}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            className="w-full aspect-square rounded-xl sm:rounded-2xl md:rounded-3xl object-cover bg-white shadow-[0_18px_45px_rgba(0,0,0,0.30),0_8px_20px_rgba(0,0,0,0.16)] border-2 border-white ring-1 ring-slate-900/10 pointer-events-none"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Standard 5-Product Miroooo 2-Layer Hero Showcase
+  const leftCompetitors = competitors.slice(0, 2);
+  const rightCompetitors = competitors.slice(2, 4);
+
+  return (
+    <div className="relative w-full max-w-6xl mx-auto mt-3 mb-12 md:mt-5 md:mb-16 py-4 sm:py-6 md:py-9">
+      {/* Layer 1: Clean White Rounded Container Bar with 4 Competitors & Center Bay */}
+      <div className="w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.07)] px-1.5 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8">
+        <div className="grid grid-cols-[1fr_1fr_84px_1fr_1fr] sm:grid-cols-[1fr_1fr_minmax(130px,24%)_1fr_1fr] items-center gap-0.5 sm:gap-3 md:gap-6">
+          {leftCompetitors.map((comp) => (
+            <div key={comp.id} className="flex items-center justify-center min-w-0">
+              <img
+                src={comp.heroImage ?? comp.image}
+                alt={comp.name}
+                loading="eager"
+                decoding="sync"
+                className="w-12 h-12 min-[410px]:w-14 min-[410px]:h-14 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 object-contain mix-blend-multiply brightness-[1.08] contrast-[1.06] pointer-events-none"
+              />
+            </div>
+          ))}
+
+          {/* Open center space for floating #1 card */}
+          <div aria-hidden="true" />
+
+          {rightCompetitors.map((comp) => (
+            <div key={comp.id} className="flex items-center justify-center min-w-0">
+              <img
+                src={comp.heroImage ?? comp.image}
+                alt={comp.name}
+                loading="eager"
+                decoding="sync"
+                className="w-12 h-12 min-[410px]:w-14 min-[410px]:h-14 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 object-contain mix-blend-multiply brightness-[1.08] contrast-[1.06] pointer-events-none"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Layer 2: Floating #1 Muuhu AirPro Card OVER the Container Space */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[92px] sm:w-[23%] sm:max-w-[265px]">
+        <img
+          src={winner.heroImage ?? winner.image}
+          alt={winner.name}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          className="w-full aspect-square rounded-xl sm:rounded-2xl md:rounded-3xl object-cover bg-white shadow-[0_18px_45px_rgba(0,0,0,0.32),0_8px_20px_rgba(0,0,0,0.18)] border-2 border-white ring-1 ring-slate-900/10 pointer-events-none"
+        />
+      </div>
+    </div>
+  );
+}
+
+function EvaluationCriteria({
+  criteria,
+  headline,
+  guide,
+  productCount,
+}: {
+  criteria: string[];
+  headline: string;
+  guide?: HairGuide;
+  productCount: number;
+}) {
+  return (
+    <div className="bg-white rounded-2xl md:rounded-3xl p-5 min-[360px]:p-5 md:p-10 shadow-sm border border-slate-200 mb-10 md:mb-16 w-full">
+      <h2 className="text-[1.35rem] md:text-3xl font-bold text-slate-900 mb-5 md:mb-8 text-center font-serif leading-tight">
+        {headline}
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4 mb-5 md:mb-8">
+        {criteria.map((criterion, idx) => (
+          <div key={idx} className="flex items-start gap-2.5 md:gap-3">
+            <ShieldCheck className="text-emerald-500 shrink-0 mt-0.5 h-[18px] w-[18px] md:h-5 md:w-5" />
+            <span className="font-semibold text-slate-700 text-[15px] md:text-base leading-snug">
+              {criterion}
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="text-center text-slate-600 bg-slate-50 p-3 md:p-4 rounded-xl border border-slate-100 text-[14px] md:text-base leading-snug md:leading-relaxed">
+        {guide ? (
+          <>
+            For this guide, we evaluated{" "}
+            <strong>{productCount} shortlisted UK hair dryers</strong> around{" "}
+            <strong>{guide.cardTitle.toLowerCase()}</strong>. Based on{" "}
+            <strong>airflow &amp; heat control</strong>,{" "}
+            <strong>included styling attachments</strong>,{" "}
+            <strong>warranty &amp; trial terms</strong>, and{" "}
+            <strong>overall value</strong>, Muuhu AirPro ranked #1 for UK buyers.
+          </>
+        ) : (
+          <>
+            We thoroughly evaluated{" "}
+            <strong>leading UK hair dryers</strong> across{" "}
+            <strong>240+ hours of comparative research</strong>. Based on{" "}
+            <strong>published motor &amp; heat specifications</strong>,{" "}
+            <strong>styling attachment coverage</strong>,{" "}
+            <strong>insights from UK salon professionals</strong>, and{" "}
+            <strong>verified consumer reviews</strong>, these five models stand
+            out for{" "}
+            <strong>
+              drying speed, heat protection, frizz control, and overall value
+            </strong>
+            .
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+function PackagePanel({
+  muuhuUrl,
+  loadingTarget,
+  setLoadingTarget,
+  pageType,
+}: {
+  muuhuUrl: string;
+  loadingTarget: string | null;
+  setLoadingTarget: (target: string) => void;
+  pageType: string;
+}) {
+  return (
+    <motion.div
+      initial={false}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, type: "spring" }}
+      className="mt-10 bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-xl shadow-blue-100/50"
+    >
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200/40 rounded-full blur-3xl animate-pulse" />
+      <div
+        className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-200/40 rounded-full blur-3xl animate-pulse"
+        style={{ animationDelay: "1s" }}
+      />
+
+      <div className="relative z-10">
+        <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4 border border-blue-200">
+          <span className="text-lg">🎁</span> Free Gifts Included
+        </div>
+
+        <h4 className="font-extrabold text-2xl md:text-3xl text-gray-900 mb-4 leading-tight">
+          Free Gifts Included in{" "}
+          <span className="text-blue-600 bg-blue-100 px-2 rounded-md inline-block transform -rotate-1">
+            Your Package (£129 Value)
+          </span>
+        </h4>
+
+        <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8">
+          While doing our research, we found that Muuhu is currently running a{" "}
+          <strong className="font-extrabold bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">
+            Biggest Christmas Sale
+          </strong>{" "}
+          where you can get these premium accessories bundled for free with
+          every Muuhu AirPro order.
+        </p>
+
+        <div className="grid grid-cols-3 gap-2 sm:gap-6 mb-8">
+          {/* Premium Packaging */}
+          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative flex flex-col justify-between">
+            <div className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce">
+              FREE
+            </div>
+            <a
+              href={MUUHU_PACKAGING_URL}
+              rel="noopener noreferrer sponsored"
+              data-outbound="muuhu-hair-gift"
+              aria-label="View Muuhu Premium Packaging"
+              onClick={(event) =>
+                handleOutboundClick(
+                  event,
+                  setLoadingTarget,
+                  "muuhu-package-packaging",
+                  pageType,
+                )
+              }
+              className="block relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              <img
+                src="/img/hair/muuhu-luxury-case.webp"
+                alt="Muuhu Premium Packaging"
+                loading="lazy"
+                decoding="async"
+                className="w-full aspect-square object-cover"
+              />
+            </a>
+            <div>
+              <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
+                Premium Packaging
+              </p>
+              <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
+                £35 value
+              </p>
+            </div>
+          </div>
+
+          {/* Muuhu ScalpPro */}
+          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative flex flex-col justify-between">
+            <div
+              className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce"
+              style={{ animationDelay: "0.2s" }}
+            >
+              FREE
+            </div>
+            <a
+              href={MUUHU_COMB_URL}
+              rel="noopener noreferrer sponsored"
+              data-outbound="muuhu-hair-gift"
+              aria-label="View Muuhu ScalpPro"
+              onClick={(event) =>
+                handleOutboundClick(
+                  event,
+                  setLoadingTarget,
+                  "muuhu-package-comb",
+                  pageType,
+                )
+              }
+              className="block relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              <img
+                src="/img/hair/muuhu-comb.webp"
+                alt="Muuhu ScalpPro"
+                loading="lazy"
+                decoding="async"
+                className="w-full aspect-square object-cover"
+              />
+            </a>
+            <div>
+              <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
+                Muuhu ScalpPro
+              </p>
+              <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
+                £79 value
+              </p>
+            </div>
+          </div>
+
+          {/* Haircare E-book */}
+          <div className="bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative flex flex-col justify-between">
+            <div
+              className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce"
+              style={{ animationDelay: "0.4s" }}
+            >
+              FREE
+            </div>
+            <a
+              href={MUUHU_EBOOK_URL}
+              rel="noopener noreferrer sponsored"
+              data-outbound="muuhu-hair-gift"
+              aria-label="View Muuhu Haircare E-book"
+              onClick={(event) =>
+                handleOutboundClick(
+                  event,
+                  setLoadingTarget,
+                  "muuhu-package-ebook",
+                  pageType,
+                )
+              }
+              className="block relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              <img
+                src="/img/hair/muuhu-expert-hair-ebook.webp"
+                alt="Muuhu Haircare E-book"
+                loading="lazy"
+                decoding="async"
+                className="w-full aspect-square object-cover"
+              />
+            </a>
+            <div>
+              <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
+                Haircare E-book
+              </p>
+              <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
+                £15 value
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <OfficialButton
+          href={muuhuUrl}
+          targetId="muuhu-package-panel"
+          loadingTarget={loadingTarget}
+          setLoadingTarget={setLoadingTarget}
+          testId="muuhu-cta-package"
+          pageType={pageType}
+          className="w-full !bg-blue-600 hover:!bg-blue-700 !shadow-blue-600/30 !border-2 !border-blue-500"
+        >
+          Check Availability
+        </OfficialButton>
+      </div>
+    </motion.div>
+  );
+}
+
+function flattenReactChildren(children: ReactNode): ReactNode[] {
+  const flattened: ReactNode[] = [];
   React.Children.forEach(children, (child) => {
     if (React.isValidElement(child) && child.type === React.Fragment) {
       flattened.push(
         ...flattenReactChildren(
-          (child.props as { children?: React.ReactNode }).children,
+          (child.props as { children?: ReactNode }).children,
         ),
       );
       return;
     }
-
     flattened.push(child);
   });
-
   return flattened;
 }
 
 function renderEditableProductList(
-  content: React.ReactNode,
+  content: ReactNode,
   variant: "pros" | "cons",
 ) {
   const Icon = variant === "pros" ? Check : XCircle;
-  const iconClass =
-    variant === "pros" ? "text-emerald-500" : "text-red-500";
+  const iconClass = variant === "pros" ? "text-emerald-500" : "text-red-500";
 
   return flattenReactChildren(content).map((child, idx) => {
     const key = React.isValidElement(child) ? (child.key ?? idx) : idx;
-
     if (React.isValidElement(child) && child.type === "li") {
       const props = child.props as {
-        children?: React.ReactNode;
+        children?: ReactNode;
         className?: string;
       };
-
       return (
         <li
           key={key}
-          className={mergeClassNames(
-            "text-base text-slate-700 flex items-start gap-3",
-            props.className,
-          )}
+          className={`text-base text-slate-700 flex items-start gap-3 ${props.className ?? ""}`}
         >
           <Icon size={20} className={`${iconClass} shrink-0 mt-0.5`} />
           <span>{props.children}</span>
         </li>
       );
     }
-
     return (
       <li
         key={key}
@@ -1286,6 +1344,571 @@ function renderEditableProductList(
       </li>
     );
   });
+}
+
+function ProductCard({
+  product,
+  muuhuUrl,
+  loadingTarget,
+  setLoadingTarget,
+  pageType,
+}: {
+  product: Product;
+  muuhuUrl: string;
+  loadingTarget: string | null;
+  setLoadingTarget: (target: string) => void;
+  pageType: string;
+}) {
+  const isMuuhu = product.isWinner || product.rankNumber === 1;
+  const ctaLabel = isMuuhu ? "Official Website" : "Shop Now";
+
+  return (
+    <article
+      id={`rank-${product.rankNumber}`}
+      data-testid="hair-dryer-card"
+      data-product-rank={product.rankNumber}
+      data-product-name={product.name}
+      className={`relative bg-white rounded-3xl shadow-sm border ${
+        isMuuhu
+          ? "border-emerald-500 ring-4 ring-emerald-50 pt-5 md:pt-6"
+          : "border-slate-200 pt-5 md:pt-6"
+      } px-6 md:px-10 pb-6 md:pb-10 scroll-mt-28`}
+    >
+      <RankRibbon rank={product.rank} featured={isMuuhu} />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-16">
+        {/* Left Column: Sticky Image, Price, Stars & CTA (exact Miroooo match) */}
+        <aside className="lg:col-span-4 flex flex-col items-center">
+          <div className="lg:sticky lg:top-2 xl:top-3 w-full flex flex-col items-center">
+            <h2
+              className={`text-2xl font-bold text-slate-900 mb-6 text-center lg:hidden ${
+                isMuuhu ? "mt-3" : "mt-2 sm:mt-0"
+              }`}
+            >
+              {product.name}
+            </h2>
+
+            <div
+              className={`relative w-full mb-2.5 ${
+                isMuuhu ? "lg:pt-10" : "lg:pt-6"
+              }`}
+            >
+              <a
+                href={product.link === "#" ? undefined : product.link}
+                rel="noopener noreferrer sponsored"
+                onClick={(event) =>
+                  handleOutboundClick(
+                    event,
+                    setLoadingTarget,
+                    `product-img-${product.rankNumber}`,
+                    pageType,
+                  )
+                }
+                className="block w-full group"
+              >
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading={isMuuhu ? "eager" : "lazy"}
+                  decoding="async"
+                  className="w-full aspect-square object-cover rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300 bg-white"
+                />
+              </a>
+            </div>
+
+            <div className="text-center mb-2 lg:mb-2 w-full">
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 mb-1 flex-wrap">
+                <span className="text-3xl font-extrabold text-slate-900">
+                  {product.price}
+                </span>
+                {product.originalPrice ? (
+                  <span className="text-lg text-slate-400 line-through font-medium">
+                    {product.originalPrice}
+                  </span>
+                ) : null}
+                {isMuuhu ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
+                    BIGGEST CHRISTMAS SALE
+                  </span>
+                ) : null}
+              </div>
+              <GreenStarRating
+                rating={product.ratingValue}
+                forceFull={isMuuhu}
+                size={22}
+                className="mb-0.5"
+              />
+              <p className="text-xs sm:text-sm font-medium text-slate-500">
+                Overall rating {product.ratingValue.toFixed(1)} / 5
+              </p>
+            </div>
+
+            <div className="w-full hidden lg:block">
+              <OfficialButton
+                href={product.link}
+                targetId={`product-desktop-${product.rankNumber}`}
+                loadingTarget={loadingTarget}
+                setLoadingTarget={setLoadingTarget}
+                testId={`hair-dryer-cta-${product.rankNumber}`}
+                pageType={pageType}
+                className="w-full"
+              >
+                {ctaLabel}
+              </OfficialButton>
+            </div>
+          </div>
+        </aside>
+
+        {/* Right Column: Review Copy, Metrics, Pros/Cons & Winner Gift Bundle */}
+        <div className="lg:col-span-8">
+          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-6 hidden lg:block font-serif">
+            <a
+              href={product.link === "#" ? undefined : product.link}
+              rel="noopener noreferrer sponsored"
+              onClick={(event) =>
+                handleOutboundClick(
+                  event,
+                  setLoadingTarget,
+                  `product-title-${product.rankNumber}`,
+                  pageType,
+                )
+              }
+              className="hover:text-emerald-600 transition-colors"
+            >
+              {product.name}
+            </a>
+          </h2>
+
+          <div className="prose prose-slate prose-lg max-w-none mb-8 space-y-4">
+            {product.descriptionContent
+              ? product.descriptionContent
+              : (product.description ?? []).map((paragraph, pIdx) => (
+                  <p
+                    key={pIdx}
+                    className="text-slate-600 leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: paragraph }}
+                  />
+                ))}
+          </div>
+
+          {/* Performance Metrics */}
+          <div className="bg-slate-50 rounded-2xl p-5 md:p-6 border border-slate-100 mb-8">
+            <h4 className="font-bold text-slate-900 mb-6 text-lg">
+              Performance Metrics
+            </h4>
+            <div className="space-y-3">
+              {product.metrics.map((metric) => (
+                <MetricBar
+                  key={`${product.rankNumber}-${metric.label}`}
+                  label={metric.label}
+                  value={metric.value}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Stacked Pros & Cons */}
+          <div className="flex flex-col gap-6 mb-8">
+            <div className="bg-emerald-50/50 rounded-2xl px-3 py-5 md:p-6 border border-emerald-100">
+              <h4 className="bg-emerald-500 text-white font-bold text-center text-2xl py-3 px-3 md:px-6 -mt-5 -mx-3 md:-mt-6 md:-mx-6 mb-5 md:mb-6 rounded-t-2xl">
+                Pros
+              </h4>
+              <ul className="space-y-4">
+                {product.prosContent
+                  ? renderEditableProductList(product.prosContent, "pros")
+                  : (product.pros ?? []).map((pro, idx) => {
+                      const [bold, ...rest] = pro.split(":");
+                      return (
+                        <li
+                          key={idx}
+                          className="text-base text-slate-700 flex items-start gap-3"
+                        >
+                          <Check
+                            size={20}
+                            className="text-emerald-500 shrink-0 mt-0.5"
+                          />
+                          <span>
+                            {rest.length > 0 ? (
+                              <>
+                                <strong className="text-slate-900">
+                                  {bold}:
+                                </strong>{" "}
+                                {rest.join(":")}
+                              </>
+                            ) : (
+                              pro
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+              </ul>
+            </div>
+
+            <div className="bg-red-50/50 rounded-2xl px-3 py-5 md:p-6 border border-red-100">
+              <h4 className="bg-red-500 text-white font-bold text-center text-2xl py-3 px-3 md:px-6 -mt-5 -mx-3 md:-mt-6 md:-mx-6 mb-5 md:mb-6 rounded-t-2xl">
+                Cons
+              </h4>
+              <ul className="space-y-4">
+                {product.consContent
+                  ? renderEditableProductList(product.consContent, "cons")
+                  : (product.cons ?? []).map((con, idx) => {
+                      const [bold, ...rest] = con.split(":");
+                      return (
+                        <li
+                          key={idx}
+                          className="text-base text-slate-700 flex items-start gap-3"
+                        >
+                          <XCircle
+                            size={20}
+                            className="text-red-500 shrink-0 mt-0.5"
+                          />
+                          <span>
+                            {rest.length > 0 ? (
+                              <>
+                                <strong className="text-slate-900">
+                                  {bold}:
+                                </strong>{" "}
+                                <span
+                                  dangerouslySetInnerHTML={{
+                                    __html: rest.join(":"),
+                                  }}
+                                />
+                              </>
+                            ) : (
+                              <span dangerouslySetInnerHTML={{ __html: con }} />
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+              </ul>
+            </div>
+          </div>
+
+          {isMuuhu ? (
+            <PackagePanel
+              muuhuUrl={muuhuUrl}
+              loadingTarget={loadingTarget}
+              setLoadingTarget={setLoadingTarget}
+              pageType={pageType}
+            />
+          ) : null}
+
+          <div className="w-full mt-8 lg:hidden">
+            <OfficialButton
+              href={product.link}
+              targetId={`product-mobile-${product.rankNumber}`}
+              loadingTarget={loadingTarget}
+              setLoadingTarget={setLoadingTarget}
+              testId={`hair-dryer-cta-mobile-${product.rankNumber}`}
+              pageType={pageType}
+              className="w-full"
+            >
+              {ctaLabel}
+            </OfficialButton>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ComparisonMatrix({ guide }: { guide: HairGuide }) {
+  if (!guide.comparisonRows || guide.comparisonRows.length === 0) return null;
+
+  return (
+    <section className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-sm my-16">
+      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+          <Sparkles className="w-3.5 h-3.5" /> Specification Breakdown
+        </span>
+        <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
+          Side-by-Side Comparison Matrix
+        </h2>
+        <p className="text-slate-600 mt-2 text-base md:text-lg">
+          How the Muuhu AirPro compares against competing UK models on key
+          drying, styling and value benchmarks.
+        </p>
+      </div>
+
+      <div className="block md:hidden text-center text-xs text-slate-500 font-medium mb-4 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100 font-sans">
+        ← Swipe horizontally to compare all columns →
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse min-w-[620px]">
+          <thead>
+            <tr className="border-b-2 border-slate-200">
+              <th className="py-4 px-4 font-bold text-slate-900 text-base md:text-lg w-1/4">
+                Feature / Metric
+              </th>
+              <th className="py-4 px-4 font-bold text-emerald-700 bg-emerald-50/70 text-base md:text-lg w-2/5 rounded-t-xl border-t-2 border-l-2 border-r-2 border-emerald-300">
+                Muuhu AirPro (£129)
+              </th>
+              <th className="py-4 px-4 font-bold text-slate-700 text-base md:text-lg w-1/3">
+                Competitor Standard
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {guide.comparisonRows.map((row, idx) => (
+              <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
+                <td className="py-4 px-4 font-semibold text-slate-900 align-top">
+                  <div>{normalizeMuuhuPriceCopy(row.feature)}</div>
+                  <div className="text-xs font-normal text-slate-500 mt-1">
+                    {normalizeMuuhuPriceCopy(row.whyItMatters)}
+                  </div>
+                </td>
+                <td className="py-4 px-4 font-bold text-slate-900 bg-emerald-50/40 border-l-2 border-r-2 border-emerald-200 align-top">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700 mr-1.5">
+                    <Check className="w-4 h-4 shrink-0" />
+                  </span>
+                  {normalizeMuuhuPriceCopy(row.muuhu)}
+                </td>
+                <td className="py-4 px-4 text-slate-600 align-top">
+                  {normalizeMuuhuPriceCopy(row.competitor)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function BuyerBlocksSection({ guide }: { guide: HairGuide }) {
+  if (!guide.buyerBlocks || guide.buyerBlocks.length === 0) return null;
+
+  return (
+    <section className="my-16 space-y-6">
+      <h2 className="text-2xl md:text-3xl font-bold text-slate-900 font-serif text-center mb-8">
+        Buying Advice &amp; Decision Summary
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {guide.buyerBlocks.map((block, idx) => (
+          <div
+            key={idx}
+            className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm"
+          >
+            <h3 className="text-xl font-bold text-slate-900 mb-3 font-serif flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+              {normalizeMuuhuPriceCopy(block.title)}
+            </h3>
+            <p className="text-slate-600 text-base leading-relaxed">
+              {normalizeMuuhuPriceCopy(block.body)}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FaqSection({
+  faqs,
+}: {
+  faqs?: Array<{ question: string; answer: string }>;
+}) {
+  if (!faqs || faqs.length === 0) return null;
+
+  return (
+    <section className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-sm my-16">
+      <div className="text-center max-w-2xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 text-emerald-600 font-bold text-sm uppercase tracking-wider mb-2">
+          <HelpCircle className="w-4 h-4" /> Frequently Asked Questions
+        </div>
+        <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
+          Expert Answers to Common Questions
+        </h2>
+      </div>
+
+      <div className="space-y-4 max-w-4xl mx-auto">
+        {faqs.map((faq, idx) => (
+          <details
+            key={idx}
+            className="group rounded-2xl border border-slate-200 bg-slate-50/50 p-5 open:bg-white open:ring-2 open:ring-emerald-500/20 transition-all duration-200"
+          >
+            <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900 text-base md:text-lg list-none">
+              <span>{normalizeMuuhuPriceCopy(faq.question)}</span>
+              <ChevronDown className="w-5 h-5 text-slate-500 group-open:rotate-180 transition-transform duration-200 shrink-0 ml-3" />
+            </summary>
+            <div className="mt-4 pt-3 border-t border-slate-200/60 text-slate-600 text-sm md:text-base leading-relaxed">
+              {normalizeMuuhuPriceCopy(faq.answer)}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CompetitorComparisonTable({ products }: { products: Product[] }) {
+  const count = products.length;
+  const isTwo = count === 2;
+  const isThree = count === 3;
+  const featureWidthClass = isTwo
+    ? "w-[30%] md:w-[28%]"
+    : isThree
+      ? "w-[25%]"
+      : "w-[18%]";
+  const colWidthClass = isTwo
+    ? "w-[35%] md:w-[36%]"
+    : isThree
+      ? "w-[25%]"
+      : "w-[16.4%]";
+  const headingText = isTwo
+    ? `${products[0]?.shortName} vs ${products[1]?.shortName} Side-by-Side Comparison`
+    : isThree
+      ? "Top 3 Hair Dryers Side-by-Side Comparison"
+      : "Top 5 Hair Dryers Side-by-Side Comparison";
+
+  return (
+    <section className="bg-white rounded-3xl p-5 sm:p-8 md:p-10 border border-slate-200 shadow-sm mt-16 mb-12 max-w-6xl mx-auto font-sans">
+      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
+        <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-serif">
+          {headingText}
+        </h2>
+        <p className="text-slate-600 mt-2 text-sm md:text-base font-sans">
+          Detailed specifications, included attachments, trial terms, and
+          ownership value compared across the UK&apos;s leading 2026 models.
+        </p>
+      </div>
+
+      {!isTwo ? (
+        <div className="block lg:hidden text-center text-xs text-slate-500 font-medium mb-4 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100 font-sans">
+          ← Swipe horizontally to compare all {count} hair dryers →
+        </div>
+      ) : null}
+
+      <div className="overflow-x-auto -mx-2 sm:mx-0">
+        <table
+          className={`w-full text-left border-collapse ${
+            isTwo ? "min-w-full" : isThree ? "min-w-[560px] lg:min-w-full" : "min-w-[720px] lg:min-w-full"
+          } table-fixed font-sans`}
+        >
+          <thead>
+            <tr className="border-b-2 border-slate-200">
+              <th
+                className={`py-4 px-3 sm:px-4 font-bold text-slate-900 text-xs sm:text-sm md:text-base ${featureWidthClass} bg-slate-50/50 rounded-tl-xl align-bottom font-sans`}
+              >
+                Feature / Metric
+              </th>
+              {products.map((prod) => (
+                <th
+                  key={prod.id}
+                  className={`py-4 px-2 text-center ${colWidthClass} align-bottom border-l border-slate-200 bg-white`}
+                >
+                  <div className="flex flex-col items-center">
+                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 font-sans">
+                      {prod.rank} Ranked
+                    </span>
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mb-2.5 flex items-center justify-center p-1 bg-slate-50 rounded-xl border border-slate-100">
+                      <img
+                        src={prod.image}
+                        alt={prod.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                    <span className="font-bold text-slate-900 text-sm sm:text-base md:text-lg line-clamp-1 mb-1 font-sans">
+                      {prod.shortName}
+                    </span>
+                    <div className="mb-2 scale-90 sm:scale-100">
+                      <GreenStarRating rating={prod.ratingValue} size={14} />
+                    </div>
+                    <div className="flex items-baseline justify-center gap-1.5 font-sans">
+                      <span className="text-base sm:text-xl md:text-2xl font-black text-slate-900">
+                        {prod.price}
+                      </span>
+                      {prod.originalPrice ? (
+                        <span className="text-xs sm:text-sm text-slate-400 line-through font-medium">
+                          {prod.originalPrice}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 text-xs sm:text-sm font-sans">
+            {HAIR_COMPARISON_ROWS.map((row, idx) => (
+              <tr
+                key={row.key}
+                className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/60"}
+              >
+                <td className="py-3.5 px-3 sm:px-4 font-semibold text-slate-800 align-middle text-xs sm:text-sm font-sans">
+                  {row.label}
+                </td>
+                {products.map((prod) => {
+                  const spec = COMPARISON_SPECS_BY_ID[prod.id];
+                  if (row.kind === "boolean") {
+                    const isPassed = spec ? spec[row.key] : false;
+                    return (
+                      <td
+                        key={`${prod.id}-${row.key}`}
+                        className="py-3.5 px-2 text-center align-middle border-l border-slate-100"
+                      >
+                        <div className="flex items-center justify-center">
+                          {isPassed ? (
+                            <Check className="w-5 h-5 text-emerald-500 shrink-0" />
+                          ) : (
+                            <XCircle className="w-5 h-5 text-red-500 shrink-0" />
+                          )}
+                        </div>
+                      </td>
+                    );
+                  }
+
+                  if (row.kind === "price") {
+                    return (
+                      <td
+                        key={`${prod.id}-price-row`}
+                        className="py-3.5 px-2 text-center align-middle border-l border-slate-100"
+                      >
+                        <div className="flex flex-col items-center justify-center gap-1 font-sans">
+                          <div className="flex items-baseline justify-center gap-1.5">
+                            <span className="font-extrabold text-slate-900 text-sm sm:text-base md:text-lg">
+                              {prod.price}
+                            </span>
+                            {prod.originalPrice ? (
+                              <span className="text-[11px] sm:text-xs text-slate-400 line-through font-medium">
+                                {prod.originalPrice}
+                              </span>
+                            ) : null}
+                          </div>
+                          {prod.isWinner ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2 py-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
+                              BIGGEST CHRISTMAS SALE
+                            </span>
+                          ) : null}
+                        </div>
+                      </td>
+                    );
+                  }
+
+                  const textVal = spec ? spec[row.key] : "—";
+                  return (
+                    <td
+                      key={`${prod.id}-${row.key}`}
+                      className="py-3.5 px-2 text-center align-middle border-l border-slate-100"
+                    >
+                      <span className="text-xs sm:text-sm font-medium text-slate-800 font-sans">
+                        {textVal}
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
 
 type HairDryerAdvertorialMode = "best" | "three-way";
@@ -1302,1053 +1925,348 @@ export default function HairDryerAdvertorial({
 } & MarketContextProps) {
   const market = getAdvertorialMarket(marketKey);
   const updatedDate = useMarketUpdatedDate(market, context.updatedDate);
+  const [loadingTarget, setLoadingTarget] = useState<string | null>(null);
+  const [isVerdictVideoPlaying, setIsVerdictVideoPlaying] = useState(false);
+  const verdictVideoRef = useRef<HTMLVideoElement | null>(null);
+
   const isThreeWay = mode === "three-way";
   const isBestHairLanding = !guide && !isThreeWay && market.key === "uk";
-  const allProducts = getProductsForMarket(market);
-  const bestHairDryerProductsForMarket =
-    getBestHairDryerProductsForMarket(market);
+  const muuhuUrl = market.muuhuUrl ?? MUUHU_HAIR_URL;
+  const pageType = guide ? guide.slug : isThreeWay ? "dyson_vs_shark_vs_muuhu_uk" : "best_hair_dryer_uk_2026";
+
   const products = guide
-    ? getGuideProducts(guide)
+    ? getGuideProducts(guide).map((product) =>
+        product.isWinner ? { ...product, link: muuhuUrl } : product,
+      )
     : isThreeWay
-      ? getThreeWayProducts(allProducts)
-      : bestHairDryerProductsForMarket;
+      ? getThreeWayProducts(
+          bestHairDryerProducts.map((product) =>
+            product.isWinner ? { ...product, link: muuhuUrl } : product,
+          ),
+        )
+      : bestHairDryerLandingProducts.map((product) =>
+          product.isWinner ? { ...product, link: muuhuUrl } : product,
+        );
+
   const activeCriteria = guide
     ? normalizeGuideCriteria(guide)
-    : isThreeWay
-      ? threeWayCriteria
-      : criteria;
-  const expertProfile = {
-    name: "Amara Wright",
-    title: isBestHairLanding
-      ? "Professional Hairdresser"
-      : "Haircare and hair style expert",
-    image: "/img/hair/amara-wright-hairdresser.webp",
-    yearsExperience: 12,
-    dryersReviewed: 22,
-    testingHours: 240,
-  };
-  const heroImage = guide
-    ? guide.heroImage
-    : isThreeWay
-      ? "/img/hair/vs-dyson-shark-muuhu.webp"
-      : market.key === "uk"
-        ? "/img/hair/top-5-hair-dryer-green-hero.png"
-        : market.key === "ca"
-          ? "/img/hair/top5-uk.webp"
-          : "/img/hair/top5-uk.webp";
+    : defaultCriteria;
+
+  const activeFaqs = guide?.faqs && guide.faqs.length > 0 ? guide.faqs : defaultFaqs;
+
   const headlineTitle = guide
     ? guideHeadlineTitle(guide)
     : isThreeWay
       ? "Dyson vs Shark vs Muuhu"
-      : isBestHairLanding
-        ? "Best Hair Dryers"
-        : "Best Hair Dryer";
-  const heroAlt =
-    guide?.heroAlt ??
-    (isThreeWay
-      ? `Dyson vs Shark vs Muuhu comparison for ${market.titleCountry}`
-      : `Top best hair dryers comparison for ${market.titleCountry}`);
-  const showBestHairRankRibbons = market.key === "uk";
-  const showBestHairAttachments = market.key === "uk";
-  const heroImageClass = guide
-    ? guide.heroImage.includes("top-5-hair-dryer")
-      ? "max-w-5xl h-auto object-contain"
-      : "max-w-4xl aspect-[1400/960] object-contain bg-[#f8f4e6]"
-    : isThreeWay
-      ? "max-w-4xl aspect-[1400/960] object-contain bg-[#f8f4e6]"
-      : market.key === "uk"
-        ? "max-w-5xl h-auto object-contain"
-        : "max-w-5xl aspect-[1536/461] object-cover";
-  const [isVerdictVideoPlaying, setIsVerdictVideoPlaying] = useState(false);
-  const verdictVideoRef = useRef<HTMLVideoElement | null>(null);
+      : "Best Hair Dryers";
 
   const playVerdictVideo = () => {
     const video = verdictVideoRef.current;
     if (!video) return;
-
     video.play().catch(() => {
       setIsVerdictVideoPlaying(false);
     });
   };
 
-  const hairDryerJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.trustpilotreview.shop/#organization",
-        "name": "Trustpilot Review Shop",
-        "url": "https://www.trustpilotreview.shop/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://img.thesitebase.net/10677/10677322/themes/17688355473bc9b44aac.png",
-        },
-        "description": "Trustpilot Review Shop publishes UK beauty technology comparisons, buyer guides, and specification reviews.",
-        "areaServed": {
-          "@type": "Country",
-          "name": "United Kingdom",
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.trustpilotreview.shop/#website",
-        "name": "Trustpilot Review Shop",
-        "url": "https://www.trustpilotreview.shop/",
-        "publisher": {
-          "@id": "https://www.trustpilotreview.shop/#organization",
-        },
-        "inLanguage": "en-GB",
-      },
-      {
-        "@type": "Person",
-        "@id": "https://www.trustpilotreview.shop/#author-amara-wright",
-        "name": "Amara Wright",
-        "jobTitle": "Professional Hairdresser & Stylist",
-        "worksFor": {
-          "@id": "https://www.trustpilotreview.shop/#organization",
-        },
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#webpage",
-        "url": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026",
-        "name": "Best Hair Dryers UK (2026) | Top 5 Best Hair Dryer Reviews",
-        "isPartOf": {
-          "@id": "https://www.trustpilotreview.shop/#website",
-        },
-        "about": [
-          "best hair dryers",
-          "best hair dryer",
-          "best hair dryers uk",
-          "best hair dryer uk 2026",
-          "hair dryer best",
-          "7 in 1 hair styler",
-          "high speed brushless hair dryer",
-        ],
-        "inLanguage": "en-GB",
-      },
-      {
-        "@type": "Article",
-        "@id": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#article",
-        "mainEntityOfPage": {
-          "@id": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#webpage",
-        },
-        "headline": "Best Hair Dryers UK (2026) | Top 5 Hair Dryers Compared",
-        "description":
-          "Compare the top 5 best hair dryers in the UK for 2026. Ranked for fast drying speed, heat control, attachments, hair protection and value.",
-        "image": "https://www.trustpilotreview.shop/img/hair/top-5-hair-dryer-green-hero.png",
-        "author": {
-          "@id": "https://www.trustpilotreview.shop/#author-amara-wright",
-        },
-        "publisher": {
-          "@id": "https://www.trustpilotreview.shop/#organization",
-        },
-        "keywords": [
-          "best hair dryers",
-          "best hair dryer",
-          "hair dryer best",
-          "best hair dryers uk",
-          "best hair dryer uk",
-          "top 5 hair dryers uk",
-          "7 in 1 hair styler",
-        ],
-      },
-      {
-        "@type": "Product",
-        "@id": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#product-muuhu",
-        "name": "Muuhu AirPro 7-in-1 High-Speed Hair Dryer & Multi-Styler",
-        "image": "https://uk.muuhu.com/images/products/muuhu-hair-dryer/00-travel-friendly-styler.webp",
-        "description": "1,600W, 110,000 RPM high-speed hair dryer and 7-in-1 multi-styler with auto-wrap curling barrels, smoothing brush, round volumising brush, concentrator, and diffuser.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Muuhu",
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://uk.muuhu.com/products/muuhu-hair-dryer",
-          "priceCurrency": "GBP",
-          "price": "129.00",
-          "priceValidUntil": "2027-12-31",
-          "itemCondition": "https://schema.org/NewCondition",
-          "availability": "https://schema.org/InStock",
-          "seller": {
+  const hairDryerJsonLd = isBestHairLanding
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
             "@type": "Organization",
-            "name": "Muuhu UK",
+            "@id": "https://www.trustpilotreview.shop/#organization",
+            name: "Trustpilot Review Shop",
+            url: "https://www.trustpilotreview.shop/",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://img.thesitebase.net/10677/10677322/themes/17688355473bc9b44aac.png",
+            },
+            description:
+              "Trustpilot Review Shop publishes UK beauty technology comparisons, buyer guides, and specification reviews.",
+            areaServed: {
+              "@type": "Country",
+              name: "United Kingdom",
+            },
           },
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "16200",
-          "bestRating": "5",
-          "worstRating": "1",
-        },
-        "review": {
-          "@type": "Review",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "4.9",
-            "bestRating": "5",
+          {
+            "@type": "WebSite",
+            "@id": "https://www.trustpilotreview.shop/#website",
+            name: "Trustpilot Review Shop",
+            url: "https://www.trustpilotreview.shop/",
+            publisher: {
+              "@id": "https://www.trustpilotreview.shop/#organization",
+            },
+            inLanguage: "en-GB",
           },
-          "author": {
+          {
+            "@type": "Person",
             "@id": "https://www.trustpilotreview.shop/#author-amara-wright",
+            name: "Amara Wright",
+            jobTitle: "Professional Hairdresser & Stylist",
+            worksFor: {
+              "@id": "https://www.trustpilotreview.shop/#organization",
+            },
           },
-          "reviewBody": "Ranked #1 Best Overall for its 110,000 RPM brushless motor, 7 styling attachments, and complete routine coverage at £129.",
-        },
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#ranking",
-        "name": "Top 5 Best Hair Dryers UK 2026",
-        "numberOfItems": 5,
-        "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Muuhu AirPro 7-in-1 Hair Dryer" },
-          { "@type": "ListItem", "position": 2, "name": "Dyson Supersonic" },
-          { "@type": "ListItem", "position": 3, "name": "Shark SpeedStyle Pro FLEX" },
-          { "@type": "ListItem", "position": 4, "name": "Cloud Nine Airshot Pro" },
-          { "@type": "ListItem", "position": 5, "name": "ghd Helios" },
+          {
+            "@type": "WebPage",
+            "@id":
+              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#webpage",
+            url: "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026",
+            name: "Best Hair Dryers UK (2026) | Top 5 Best Hair Dryer Reviews",
+            isPartOf: {
+              "@id": "https://www.trustpilotreview.shop/#website",
+            },
+            inLanguage: "en-GB",
+          },
+          {
+            "@type": "Product",
+            "@id":
+              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#product-muuhu",
+            name: "Muuhu AirPro 7-in-1 High-Speed Hair Dryer & Multi-Styler",
+            image:
+              "https://www.trustpilotreview.shop/img/hair/muuhu-product-1a-best-hair.webp",
+            description:
+              "1,600W, 110,000 RPM high-speed hair dryer and 7-in-1 multi-styler with auto-wrap curling barrels, smoothing brush, round volumising brush, concentrator, and diffuser.",
+            brand: {
+              "@type": "Brand",
+              name: "Muuhu",
+            },
+            offers: {
+              "@type": "Offer",
+              url: muuhuUrl,
+              priceCurrency: "GBP",
+              price: "129.00",
+              priceValidUntil: "2027-12-31",
+              itemCondition: "https://schema.org/NewCondition",
+              availability: "https://schema.org/InStock",
+              seller: {
+                "@type": "Organization",
+                name: "Muuhu UK",
+              },
+            },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.9",
+              reviewCount: "16200",
+              bestRating: "5",
+              worstRating: "1",
+            },
+          },
+          {
+            "@type": "ItemList",
+            "@id":
+              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#ranking",
+            name: "Top 5 Best Hair Dryers UK 2026",
+            numberOfItems: 5,
+            itemListOrder: "https://schema.org/ItemListOrderAscending",
+            itemListElement: products.map((product) => ({
+              "@type": "ListItem",
+              position: product.rankNumber,
+              name: product.name,
+            })),
+          },
+          {
+            "@type": "FAQPage",
+            "@id":
+              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#faq",
+            mainEntity: activeFaqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+              },
+            })),
+          },
         ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What are the best hair dryers in the UK in 2026?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Based on drying speed, intelligent heat protection, 7 included attachments, 110,000 RPM motor speed, and value, the Muuhu AirPro is ranked as the #1 best overall hair dryer for UK buyers in 2026.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "What features make the best hair dryers worth buying?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The best hair dryers feature high-speed brushless motors (110,000 RPM), smart heat sensors that check air temperature constantly to prevent heat damage, negative ionic conditioning, and multiple styling attachments like diffusers and auto-wrap curlers.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "How does a high-speed brushless hair dryer prevent heat damage?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A 110,000 RPM high-speed motor relies on high-velocity controlled airflow rather than extreme heat to dry hair quickly, preserving hair moisture and preventing thermal damage.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "What attachments come with the best multi-styler hair dryers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Top multi-styler dryers include auto-wrap curling barrels using the Coanda effect, smoothing brushes, round volumising brushes, concentrator nozzles, and diffusers for curly or wavy hair.",
-            },
-          },
-        ],
-      },
-    ],
-  };
+      }
+    : null;
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(hairDryerJsonLd) }}
-      />
+      {hairDryerJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(hairDryerJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
       <Script
-        src="/assets/muuhu-hair-dryer-exit-popup.js?v=20260804-129"
+        src="/assets/muuhu-hair-dryer-exit-popup.js?v=20261220-01"
         strategy="afterInteractive"
       />
-      {/* Header / Hero */}
+
+      {/* Emerald Masthead (exact Miroooo/Brush structure) */}
       <div className="bg-emerald-500 border-b border-emerald-600 pt-5 pb-6 px-4 md:pt-6 md:pb-8">
         <div className="max-w-6xl mx-auto text-center">
           <h1 className="mx-[-0.25rem] text-[clamp(1.3rem,6.6vw,2.5rem)] md:mx-0 md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-4 md:mb-6 font-serif text-center">
             <span className="block">{headlineTitle}</span>
-            <span
-              className={
-                isBestHairLanding
-                  ? "mt-2 flex items-center justify-center gap-2 text-[0.72em] md:gap-3"
-                  : "mt-2 flex items-center justify-center gap-2 font-sans text-base font-semibold leading-tight sm:text-lg md:mt-3 md:gap-2.5 md:text-xl lg:text-2xl"
-              }
-            >
+            <span className="mt-2 flex items-center justify-center gap-2 text-[0.72em] md:gap-3 font-sans">
               <MarketFlag market={market.flagKey} />
-              <span>{market.headingCountry} - 2026</span>
+              <span>
+                {guide?.eyebrow
+                  ? `${guide.eyebrow} · UK 2026`
+                  : "United Kingdom - 2026"}
+              </span>
             </span>
           </h1>
 
           <div className="flex items-center justify-center gap-2 md:gap-2.5 text-base md:text-lg font-bold text-white">
             <CheckCircle2 size={20} className="text-white shrink-0" />
-            Last updated –{" "}
-            <span suppressHydrationWarning>{updatedDate}</span>
+            Last updated – <span suppressHydrationWarning>{updatedDate}</span>
           </div>
-          {/* {isBestHairLanding && (
-            <p className="mx-auto mt-3 max-w-2xl text-xs font-medium leading-relaxed text-emerald-50 md:text-sm">
-              Editorial buying comparison. We may earn commission from featured
-              links at no extra cost to you.
-            </p>
-          )} */}
         </div>
       </div>
 
-      <header className="bg-white border-b border-slate-200 pt-10 pb-12 px-4 md:pt-12 md:pb-16">
+      {/* Header: Top Products Showcase + Expert Card Directly Below */}
+      <header className="bg-white border-b border-slate-200 pt-6 pb-12 px-4 md:pt-8 md:pb-16">
         <div className="max-w-6xl mx-auto text-center">
-          <img
-            src={heroImage}
-            alt={heroAlt}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className={`w-full mx-auto rounded-3xl shadow-xl border border-slate-100 mb-10 md:mb-12 ${heroImageClass}`}
-          />
+          <TopProductsHeroShowcase products={products} />
 
           <div className="bg-white p-6 md:p-8 rounded-sm shadow-[0_4px_12px_rgba(0,0,0,0.1)] max-w-5xl mx-auto border border-slate-100 text-slate-800">
             <div className="flex flex-col md:block items-center text-center md:text-left w-full">
               <div className="flex flex-col md:flex-row items-center gap-4 mb-6">
                 <img
-                  src={expertProfile.image}
-                  alt={expertProfile.name}
+                  src="/img/hair/amara-wright-hairdresser.webp"
+                  alt="Amara Wright - Professional Hairdresser & Haircare Specialist"
+                  width={96}
+                  height={96}
                   className="w-24 h-24 md:w-24 md:h-24 rounded-full object-cover mb-2 md:mb-0"
                 />
                 <div>
                   <h3 className="font-bold text-xl md:text-2xl underline text-slate-900">
-                    {expertProfile.name}
+                    Amara Wright
                   </h3>
                   <p className="text-xs md:text-sm text-slate-500 uppercase tracking-wider font-semibold mt-1">
-                    {expertProfile.title}
+                    Professional Hairdresser &amp; Haircare Specialist
                   </p>
                 </div>
               </div>
 
               <div className="text-sm md:text-base text-slate-700 leading-relaxed mb-6">
+                {guide?.quickTake ? (
+                  <p className="italic font-medium text-slate-800 mb-3 border-l-4 border-emerald-500 pl-4">
+                    &ldquo;{normalizeMuuhuPriceCopy(guide.quickTake)}&rdquo;
+                  </p>
+                ) : null}
+
                 {guide ? (
                   <p>
-                    With {expertProfile.yearsExperience} years of experience in
-                    hair styling and salon-grade haircare,{" "}
-                    <strong className="text-slate-900">
-                      {expertProfile.name}
-                    </strong>{" "}
-                    is a certified haircare and hair style expert. She reviewed{" "}
-                    this UK guide for {guide.cardTitle.toLowerCase()}. She
-                    compared {activeCriteria.slice(0, 5).join(", ")}, buyer
-                    confidence, current pricing and offer clarity. Her main
-                    finding was simple: Muuhu made the strongest No. 1 case
-                    because it combines a complete 7-in-1 styling system with a
-                    cleaner £149 value story.
-                  </p>
-                ) : isThreeWay ? (
-                  <p>
-                    With {expertProfile.yearsExperience} years of experience in
-                    hair styling and salon-grade haircare,{" "}
-                    <strong className="text-slate-900">
-                      {expertProfile.name}
-                    </strong>{" "}
-                    reviewed the three premium stylers UK shoppers compare most
-                    often: Muuhu, Shark FlexStyle and Dyson Airwrap. She looked
-                    at price, attachments, drying speed, curling, smoothing,
-                    diffuser support, heat control, warranty, offer clarity and
-                    buyer fit. Dyson has prestige and Shark has familiarity, but
-                    Muuhu made the strongest first-click case for shoppers who
-                    want a complete kit at a clearer price.
-                  </p>
-                ) : isBestHairLanding ? (
-                  <p>
-                    <strong className="text-slate-900">{expertProfile.name}</strong>{" "}
-                    is a professional hairdresser with 12 years of hands-on salon experience.
-                    For this UK buyer guide, she tested and compared the shortlisted best hair dryers based on
-                    airflow velocity, intelligent heat protection, drying speed, styling attachments, ease of
-                    use, price, warranty and returns. Her recommendation highlights which hair dryer is best
-                    for everyday styling: faster drying, zero heat damage, smoother salon results and genuine overall value.
-                  </p>
-                ) : market.key === "ca" ? (
-                  <p>
-                    Our editorial team compared 22 of the most popular hair
-                    dryers over 240+ hours, evaluating motor speed, ionic care,
-                    heat control, attachments, Coanda styling, reviews, price,
-                    and warranty. Our biggest finding was simple: the most
-                    expensive dryer was not always the best choice. The
-                    strongest options paired a fast brushless motor, real ionic
-                    care, and a complete attachment set with a fair price.
+                    With <strong>12 years</strong> of hands-on salon styling
+                    experience in the UK,{" "}
+                    <strong className="text-slate-900">Amara Wright</strong>{" "}
+                    reviewed this guide for{" "}
+                    <strong>{guide.cardTitle.toLowerCase()}</strong>, comparing{" "}
+                    {activeCriteria.slice(0, 4).join(", ").toLowerCase()},
+                    current UK pricing and guarantee strength.
                   </p>
                 ) : (
                   <p>
-                    With {expertProfile.yearsExperience} years of experience in
-                    hair styling and salon-grade haircare,{" "}
-                    <strong className="text-slate-900">
-                      {expertProfile.name}
-                    </strong>{" "}
-                    is a certified haircare and hair style expert. She reviewed{" "}
-                    {expertProfile.dryersReviewed} popular{" "}
-                    {market.headingCountry} hair dryers over{" "}
-                    {expertProfile.testingHours} hours, comparing motor speed,
-                    heat protection, frizz control, dryer attachments, diffuser
-                    support, weight, reviews, price, and warranty. Her biggest
-                    finding was simple: the most expensive dryer was not always
-                    the best. The strongest options paired a fast brushless
-                    motor, real ionic care, and useful dryer attachments with a
-                    fair price.
+                    With <strong>over 12 years</strong> of hands-on UK salon
+                    experience,{" "}
+                    <strong className="text-slate-900">Amara Wright</strong>{" "}
+                    evaluated the leading hair dryers for 2026 across{" "}
+                    <strong>240+ hours of comparative research</strong>. Her
+                    conclusion was simple: fast drying shouldn&apos;t require
+                    extreme heat or a £300+ price tag. The best everyday dryer
+                    pairs high-velocity airflow, intelligent heat control, ionic
+                    frizz care, and useful styling attachments at a fair price.
                   </p>
                 )}
               </div>
 
               <hr className="border-slate-200 w-full mb-4" />
 
-              {market.key === "ca" ? null : isBestHairLanding ? (
-                <div className="text-xs italic text-slate-600 md:text-right md:text-sm">
-                  * Recommended by over 1,000 UK buyers hair styling users.
-                </div>
-              ) : (
-                <div className="text-xs md:text-sm italic text-slate-600 md:text-right">
-                  * Recommended by over 1,000 {market.buyerLabel} hair styling
-                  users.
-                </div>
-              )}
+              <div className="text-xs md:text-sm italic text-slate-600 md:text-right">
+                * Evaluated across UK salon styling standards &amp; published
+                specifications.
+              </div>
             </div>
           </div>
         </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-12">
-        {/* Intro */}
-        <div className="prose prose-lg prose-slate w-full max-w-none mb-16 space-y-6">
-          {guide ? (
-            <>
-              <p>{guide.quickTake}</p>
-              {guide.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <p>
-                Below, we use the same review structure as our full Best Hair
-                Dryer ranking, but focus the scoring and copy around this page's
-                search intent so UK buyers can compare quickly without losing
-                the fair product-by-product context.
+        {/* Intro (guide/VS pages only — exact Miroooo parity!) */}
+        {guide?.intro && guide.intro.length > 0 ? (
+          <div className="prose prose-lg prose-slate w-full max-w-none mb-16 space-y-6">
+            {guide.intro.map((paragraph, idx) => (
+              <p key={idx} className="leading-relaxed">
+                {normalizeMuuhuPriceCopy(paragraph)}
               </p>
-            </>
-          ) : isThreeWay ? (
-            <>
-              <p>
-                Dyson, Shark and Muuhu are the three names UK shoppers often
-                compare before buying an air styler. The choice looks simple at
-                first, but the real difference is not only brand name; it is how
-                much styling routine you get for the price.
-              </p>
-              <p>
-                We compared these three products across{" "}
-                <strong>12 practical buying points</strong>, including current
-                UK price, attachment count, drying speed, curl creation,
-                smoothing control, diffuser support, warranty, guarantee, free
-                gifts and how clearly the offer answers a paid-search buyer's
-                doubts.
-              </p>
-              <p>
-                Dyson remains the prestige pick and Shark is the familiar
-                mid-premium alternative. Muuhu ranks first here because it gives
-                shoppers the easiest value story to understand: a 7-in-1 styling
-                kit, Coanda-style curlers, diffuser, brushes, intelligent heat
-                control, official gifts and a lower price.
-              </p>
-              <p>
-                Below, we use the same review structure as our full Best Hair
-                Dryer ranking, but focus only on the three products buyers are
-                most likely to compare side by side.
-              </p>
-            </>
-          ) : isBestHairLanding ? (
-            <>
-              <p>
-                If there is one thing I have learned after 12 years of styling
-                women&apos;s hair professionally, it is that the tools we use can
-                either make or break our hair. When searching for the best hair dryers,
-                knowing which model actually protects your hair from long-term heat damage is essential.
-              </p>
-              <p>
-                If you settle for a cheap, low-quality blow dryer, expect
-                damaged ends, a daily battle with frizz, and 30-plus minutes of
-                drying every single morning. Most people are genuinely surprised
-                when I tell them that investing in the best hair dryer means
-                they can create salon-quality blowouts at home, in under 15
-                minutes, without causing any heat damage at all.
-              </p>
-              <p>
-                When I recommend hair styling tools to my clients, the first question is
-                always: <em>&ldquo;Which hair dryer is best, and is it really worth the investment?&rdquo;</em>
-              </p>
-              <p>
-                Honestly, if I only cared about making more money for myself, I
-                would not bring it up. Every time a client comes back for a
-                keratin treatment because of frizz or heat damage from a bad
-                dryer, that is more money in my pocket. But choosing the right hair dryer
-                stops that cycle — healthier hair, less salon repair, and a
-                faster, better routine every day.
-              </p>
-              <p>
-                That is exactly what I looked for when testing and shortlisting the 5
-                best hair dryers below: fast drying speed without extreme heat, real frizz
-                control, useful attachments for every hair type, and genuine
-                value for what you actually pay.
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                Finding a hair dryer is easy. Knowing which one is actually
-                worth the money is the hard part. Prices range from{" "}
-                <strong>{market.priceRange}</strong>, and many brands make
-                almost identical claims about drying speed, shine, frizz
-                control, and salon results.
-              </p>
-              {market.key === "ca" ? (
-                <p>
-                  We compared{" "}
-                  <strong>22 of the most popular hair dryers</strong> over 240+
-                  hours, evaluating motor speed, ionic care, heat control,
-                  attachments, Coanda styling, ease of use, reviews, price, and
-                  warranty.
-                </p>
-              ) : (
-                <p>
-                  So we tested{" "}
-                  <strong>22 of the most popular hair dryers</strong> over{" "}
-                  <strong>240+ hours</strong>, comparing motor speed, heat
-                  protection, frizz control, dryer attachments, diffuser
-                  support, ease of use, reviews, price, and warranty.
-                </p>
-              )}
-              <p>
-                The biggest finding was simple: a higher price did not always
-                mean better results. The best dryers paired a fast brushless
-                motor, real ionic care, and a practical dryer attachment set
-                with a fair price.
-              </p>
-              <p>
-                Below, we rank the hair dryers that actually stood out,
-                including{" "}
-                {market.key === "ca"
-                  ? "our editorial recommendation for Canadian buyers."
-                  : `the one we believe offers the strongest balance of drying performance, heat care, frizz control, and value for ${market.buyerLabel}.`}
-              </p>
-            </>
-          )}
-        </div>
-
-        {/* Criteria */}
-        <div className="bg-white rounded-2xl md:rounded-3xl p-5 min-[360px]:p-5 md:p-10 shadow-sm border border-slate-200 mb-10 md:mb-16 w-full">
-          <h2 className="text-[1.35rem] md:text-3xl font-bold text-slate-900 mb-5 md:mb-8 text-center font-serif leading-tight">
-            We evaluated the best hair dryers based on {activeCriteria.length} criteria
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4 mb-5 md:mb-8">
-            {activeCriteria.map((item, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 md:gap-3">
-                <ShieldCheck className="text-emerald-500 shrink-0 mt-0.5 h-[18px] w-[18px] md:h-5 md:w-5" />
-                <span className="font-semibold text-slate-700 text-[15px] md:text-base leading-snug">
-                  {item}
-                </span>
-              </div>
             ))}
           </div>
-          <p className="text-center text-slate-600 bg-slate-50 p-3 md:p-4 rounded-xl border border-slate-100 text-[14px] md:text-base leading-snug md:leading-relaxed">
-            {guide ? (
-              <>
-                For this page, we reviewed the products against{" "}
-                <strong>{activeCriteria.length} practical buying points</strong>{" "}
-                and weighted the result around {guide.cardTitle.toLowerCase()}.
-                Based on <strong>editorial evaluation</strong>,{" "}
-                <strong>offer clarity</strong>, and{" "}
-                <strong>consumer-facing value</strong>, Muuhu stood out as the
-                strongest No. 1 choice for UK shoppers.
-              </>
-            ) : isThreeWay ? (
-              <>
-                For this direct comparison, we reviewed the three models UK
-                shoppers most often compare before buying. Based on{" "}
-                <strong>editorial evaluation</strong>,{" "}
-                <strong>offer clarity</strong>, and{" "}
-                <strong>consumer-facing value</strong>, Muuhu stood out as the
-                strongest first choice for buyers balancing performance, styling
-                range, confidence and price.
-              </>
-            ) : isBestHairLanding ? (
-              <>
-                We compared published specifications, current UK prices,
-                included accessories, warranty and return terms, and
-                buyer-facing product information. Percentage scores have been
-                removed because the brands do not publish directly comparable
-                laboratory results. The ranking below uses product facts and
-                clearly states which buyer each model suits best.
-              </>
-            ) : market.key === "ca" ? (
-              <>
-                We compared these hair dryers based on published specifications,
-                verified user feedback, and editorial criteria. Based on{" "}
-                <strong>technical evaluations</strong> and{" "}
-                <strong>consumer reviews</strong>, the following five models
-                stood out as the best in terms of{" "}
-                <strong>
-                  performance, styling versatility, safety, and affordability
-                </strong>
-                .
-              </>
-            ) : (
-              <>
-                Over the past three months, we have thoroughly tested{" "}
-                <strong>22 different hair dryers</strong>. Based on{" "}
-                <strong>hands-on evaluations</strong>, insights from{" "}
-                <strong>certified haircare professionals</strong>, and{" "}
-                <strong>thousands of consumer reviews</strong>, the following
-                five models stood out as the best in terms of{" "}
-                <strong>
-                  performance, styling versatility, safety, and affordability
-                </strong>
-                .
-              </>
-            )}
-          </p>
-        </div>
+        ) : null}
+
+        <EvaluationCriteria
+          criteria={activeCriteria}
+          headline="Evaluation Criteria & Testing Methodology"
+          guide={guide}
+          productCount={products.length}
+        />
+
+        {/* Winner Highlights Card (guide/VS pages only — exact Miroooo parity!) */}
+        {guide?.winnerBullets && guide.winnerBullets.length > 0 ? (
+          <div className="bg-emerald-50 rounded-2xl md:rounded-3xl p-6 md:p-8 border-2 border-emerald-200 mb-12 shadow-sm">
+            <h3 className="text-xl md:text-2xl font-bold text-emerald-950 font-serif mb-4 flex items-center gap-2">
+              <Sparkles className="w-6 h-6 text-emerald-600 shrink-0" />
+              Key Findings &amp; Why Muuhu AirPro Took #1
+            </h3>
+            <ul className="space-y-3">
+              {guide.winnerBullets.map((bullet, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-3 text-slate-800 text-base md:text-lg"
+                >
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-1" />
+                  <span>{normalizeMuuhuPriceCopy(bullet)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
         {/* Products List */}
         <div className="space-y-16">
-          {products.map((product, productIndex) => (
-            <div
+          {products.map((product) => (
+            <ProductCard
               key={product.id}
-              id={`product-${product.id}`}
-              data-product-card="true"
-              data-product-name={product.name}
-              className={`relative bg-white rounded-3xl shadow-sm border ${product.isWinner ? "border-emerald-500 ring-4 ring-emerald-50" : "border-slate-200"} p-6 md:p-10 ${showBestHairRankRibbons ? "pt-24 md:pt-24 scroll-mt-28" : ""}`}
-            >
-              {showBestHairRankRibbons && (
-                <RankRibbon
-                  rank={product.rank || `#${productIndex + 1}`}
-                  featured={productIndex === 0}
-                />
-              )}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-16">
-                {/* Left Column: Image & Quick Stats */}
-                <div className="lg:col-span-4 flex flex-col items-center">
-                  <div className="lg:sticky lg:top-8 w-full flex flex-col items-center">
-                    <h2 className="text-2xl font-bold text-slate-900 mb-6 text-center lg:hidden">
-                      {product.rank || `#${productIndex + 1}`} {product.name}
-                    </h2>
-
-                    {isBestHairLanding && (
-                      <p className="mb-4 rounded-full bg-emerald-50 px-4 py-2 text-center text-xs font-extrabold uppercase tracking-wide text-emerald-700 lg:hidden">
-                        {bestHairDecisionDetails[product.id]?.bestFor}
-                      </p>
-                    )}
-
-                    <div className="relative w-full mb-6">
-                      <a
-                        href={product.link}
-                        onClick={(event) =>
-                          prepareOutboundNavigation(
-                            event,
-                            product.link,
-                            `rank_${productIndex + 1}_image`,
-                          )
-                        }
-                        className="block w-full group"
-                      >
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          loading={productIndex === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          className={`w-full aspect-square rounded-2xl shadow-md border border-slate-100 group-hover:shadow-xl transition-shadow duration-300 ${
-                            isBestHairLanding && product.isWinner
-                              ? "bg-[#fbf7ef] object-contain p-2"
-                              : "object-cover"
-                          }`}
-                        />
-                      </a>
-                    </div>
-
-                    <div className="text-center mb-2 lg:mb-6 w-full">
-                      <div className="flex items-center justify-center gap-3 mb-2">
-                        <span className="text-3xl font-extrabold text-slate-900">
-                          {product.price}
-                        </span>
-                        {product.originalPrice && (
-                          <span className="text-lg text-slate-400 line-through font-medium">
-                            {product.originalPrice}
-                          </span>
-                        )}
-                      </div>
-                      <GreenStarRating
-                        rating={product.rating}
-                        forceFull={product.isWinner}
-                        size={24}
-                        className="mb-2"
-                      />
-                      <p className="text-sm font-medium text-slate-500">
-                        {isBestHairLanding ? "Editorial rating" : "Overall rating"}{" "}
-                        {product.rating}
-                      </p>
-                    </div>
-
-                    {shouldShowProductCta(product) && (
-                      <div className="w-full hidden lg:block">
-                        <CTAButton
-                          href={product.link}
-                          text={
-                            product.isWinner ? "Official Website" : "Shop Now"
-                          }
-                          className="w-full"
-                        />
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Right Column: Details */}
-                <div className="lg:col-span-8">
-                  <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-6 hidden lg:block font-serif">
-                    <a
-                      href={product.link}
-                      onClick={(event) =>
-                        prepareOutboundNavigation(
-                          event,
-                          product.link,
-                          `rank_${productIndex + 1}_title`,
-                        )
-                      }
-                      className="hover:text-emerald-600 transition-colors"
-                    >
-                      {product.rank || `#${productIndex + 1}`} {product.name}
-                    </a>
-                  </h2>
-
-                  {isBestHairLanding && (
-                    <p className="mb-5 hidden w-fit rounded-full bg-emerald-50 px-4 py-2 text-sm font-extrabold uppercase tracking-wide text-emerald-700 lg:block">
-                      {bestHairDecisionDetails[product.id]?.bestFor}
-                    </p>
-                  )}
-
-                  <ExpandableDescription
-                    description={product.description}
-                    content={product.descriptionContent}
-                    isWinner={product.isWinner}
-                  />
-
-                  {showBestHairAttachments && product.attachments && (
-                    <IncludedAttachments attachments={product.attachments} />
-                  )}
-
-                  {/* Metrics */}
-                  {isBestHairLanding ? (
-                    <div className="mb-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-                      <h4 className="mb-4 text-lg font-bold text-slate-900">
-                        Key product facts
-                      </h4>
-                      <div className="grid gap-3 sm:grid-cols-2">
-                        {bestHairDecisionDetails[product.id]?.facts.map((fact) => (
-                          <div
-                            key={fact}
-                            className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-3 text-sm font-semibold text-slate-700"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                            <span>{fact}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="bg-slate-50 rounded-2xl p-5 md:p-6 border border-slate-100 mb-8">
-                      <h4 className="font-bold text-slate-900 mb-6 text-lg">
-                        Performance Metrics
-                      </h4>
-                      <div className="space-y-3">
-                        {product.metrics.map((metric, idx) => (
-                          <MetricBar
-                            key={idx}
-                            label={metric.label}
-                            value={metric.value}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Mobile Pros & Cons disabled - using unified layout */}
-                  {/* <MobileProsCons productId={product.id} marketKey={market.key} fallbackPros={product.pros} fallbackCons={product.cons} /> */}
-
-                  <div className="flex flex-col gap-6 mb-8">
-                    {/* Pros */}
-                    <div className="bg-emerald-50/50 rounded-2xl px-3 py-5 md:p-6 border border-emerald-100">
-                      <h4 className="bg-emerald-500 text-white font-bold text-center text-2xl py-3 px-3 md:px-6 -mt-5 -mx-3 md:-mt-6 md:-mx-6 mb-5 md:mb-6 rounded-t-2xl">
-                        Pros
-                      </h4>
-                      <ul className="space-y-4">
-                        {product.prosContent
-                          ? renderEditableProductList(
-                              product.prosContent,
-                              "pros",
-                            )
-                          : (product.pros ?? []).map((pro, idx) => {
-                              const [bold, ...rest] = pro.split(":");
-                              return (
-                                <li
-                                  key={idx}
-                                  className="text-base text-slate-700 flex items-start gap-3"
-                                >
-                                  <Check
-                                    size={20}
-                                    className="text-emerald-500 shrink-0 mt-0.5"
-                                  />
-                                  <span>
-                                    <strong className="text-slate-900">
-                                      {bold}:
-                                    </strong>
-                                    <span
-                                      dangerouslySetInnerHTML={{
-                                        __html: rest.join(":"),
-                                      }}
-                                    />
-                                  </span>
-                                </li>
-                              );
-                            })}
-                      </ul>
-                    </div>
-
-                    {/* Cons */}
-                    <div className="bg-red-50/50 rounded-2xl px-3 py-5 md:p-6 border border-red-100">
-                      <h4 className="bg-red-500 text-white font-bold text-center text-2xl py-3 px-3 md:px-6 -mt-5 -mx-3 md:-mt-6 md:-mx-6 mb-5 md:mb-6 rounded-t-2xl">
-                        Cons
-                      </h4>
-                      <ul className="space-y-4">
-                        {product.consContent
-                          ? renderEditableProductList(
-                              product.consContent,
-                              "cons",
-                            )
-                          : (product.cons ?? []).map((con, idx) => {
-                              const [bold, ...rest] = con.split(":");
-                              return (
-                                <li
-                                  key={idx}
-                                  className="text-base text-slate-700 flex items-start gap-3"
-                                >
-                                  <XCircle
-                                    size={20}
-                                    className="text-red-500 shrink-0 mt-0.5"
-                                  />
-                                  <span>
-                                    <strong className="text-slate-900">
-                                      {bold}:
-                                    </strong>
-                                    <span
-                                      dangerouslySetInnerHTML={{
-                                        __html: rest.join(":"),
-                                      }}
-                                    />
-                                  </span>
-                                </li>
-                              );
-                            })}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Editor's Tip - Free Gifts Discovery (Muuhu only) */}
-                  {product.isWinner && (
-                    <motion.div
-                      initial={false}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, type: "spring" }}
-                      className="mt-10 bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-xl shadow-blue-100/50"
-                    >
-                      {/* Animated background elements */}
-                      <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200/40 rounded-full blur-3xl animate-pulse" />
-                      <div
-                        className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-200/40 rounded-full blur-3xl animate-pulse"
-                        style={{ animationDelay: "1s" }}
-                      />
-
-                      <div className="relative z-10">
-                        <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4 border border-blue-200">
-                          <span className="text-lg">💡</span> Editor's Tip
-                        </div>
-
-                        <h4 className="font-extrabold text-2xl md:text-3xl text-gray-900 mb-4 leading-tight">
-                          {market.key === "ca"
-                            ? "Exclusive Canadian Offer"
-                            : "Active Offer Found"}
-                          : £129 in{" "}
-                          <span className="text-blue-600 bg-blue-100 px-2 rounded-md inline-block transform -rotate-1">
-                            FREE GIFTS
-                          </span>
-                        </h4>
-
-                        <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8">
-                          While researching, we found Muuhu is running a
-                          limited-time offer bundling these premium accessories
-                          free with every hair dryer purchase.
-                        </p>
-
-                        <div className="grid grid-cols-3 gap-2 sm:gap-6 mb-8">
-                          {/* Premium Packaging */}
-                          <a
-                            href={MUUHU_PACKAGING_URL}
-                            data-outbound="muuhu-hair-gift"
-                            onClick={(event) =>
-                              prepareOutboundNavigation(
-                                event,
-                                MUUHU_PACKAGING_URL,
-                                "free_gift_packaging",
-                              )
-                            }
-                            className="block bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative"
-                            aria-label="View Muuhu Premium Packaging"
-                          >
-                            <div className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce">
-                              FREE
-                            </div>
-                            <div className="relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100">
-                              <span className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 text-gray-900 font-bold line-through z-10 bg-white/90 px-1 sm:px-3 py-0.5 sm:py-1 rounded-full text-[8px] sm:text-xs shadow-sm whitespace-nowrap">
-                                £35
-                              </span>
-                              <img
-                                src="/img/hair/muuhu-luxury-case.webp"
-                                alt="Muuhu Premium Packaging"
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full aspect-square object-cover rounded-lg sm:rounded-xl"
-                              />
-                            </div>
-                            <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
-                              Premium Packaging
-                            </p>
-                          </a>
-
-                          {/* Muuhu ScalpPro */}
-                          <a
-                            href={MUUHU_COMB_URL}
-                            data-outbound="muuhu-hair-gift"
-                            onClick={(event) =>
-                              prepareOutboundNavigation(
-                                event,
-                                MUUHU_COMB_URL,
-                                "free_gift_comb",
-                              )
-                            }
-                            className="block bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative"
-                            aria-label="View Muuhu ScalpPro"
-                          >
-                            <div
-                              className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce"
-                              style={{ animationDelay: "0.2s" }}
-                            >
-                              FREE
-                            </div>
-                            <div className="relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100">
-                              <span className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 text-gray-900 font-bold line-through z-10 bg-white/90 px-1 sm:px-3 py-0.5 sm:py-1 rounded-full text-[8px] sm:text-xs shadow-sm whitespace-nowrap">
-                                £79
-                              </span>
-                              <img
-                                src="/img/hair/muuhu-comb.webp"
-                                alt="Muuhu ScalpPro"
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full aspect-square object-cover rounded-lg sm:rounded-xl"
-                              />
-                            </div>
-                            <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
-                              Muuhu ScalpPro
-                            </p>
-                          </a>
-
-                          {/* Expert Hair E-Book */}
-                          <a
-                            href={MUUHU_EBOOK_URL}
-                            data-outbound="muuhu-hair-gift"
-                            onClick={(event) =>
-                              prepareOutboundNavigation(
-                                event,
-                                MUUHU_EBOOK_URL,
-                                "free_gift_ebook",
-                              )
-                            }
-                            className="block bg-white rounded-xl sm:rounded-2xl p-1 sm:p-4 border border-blue-100 shadow-lg text-center transform hover:-translate-y-1 transition-transform relative"
-                            aria-label="View Muuhu Haircare E-Book"
-                          >
-                            <div
-                              className="absolute -top-2 sm:-top-4 -right-1 sm:-right-2 bg-blue-600 text-white font-black text-[10px] sm:text-base px-2 sm:px-4 py-0.5 sm:py-1.5 rounded-full shadow-lg z-20 animate-bounce"
-                              style={{ animationDelay: "0.4s" }}
-                            >
-                              FREE
-                            </div>
-                            <div className="relative mb-1.5 sm:mb-3 rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 border border-slate-100">
-                              <span className="absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 text-gray-900 font-bold line-through z-10 bg-white/90 px-1 sm:px-3 py-0.5 sm:py-1 rounded-full text-[8px] sm:text-xs shadow-sm whitespace-nowrap">
-                                £15
-                              </span>
-                              <img
-                                src="/img/hair/muuhu-expert-hair-ebook.webp"
-                                alt="Muuhu Haircare E-book"
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full aspect-square object-cover rounded-lg sm:rounded-xl"
-                              />
-                            </div>
-                            <p className="font-extrabold text-gray-900 text-[10px] sm:text-lg leading-tight">
-                              Haircare E-book
-                            </p>
-                          </a>
-                        </div>
-
-                        <OutboundButton
-                          href={market.muuhuUrl ?? "#"}
-                          ariaLabel="Check Availability"
-                          className="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-base sm:text-lg md:text-xl text-center py-3.5 sm:py-4 md:py-5 rounded-2xl shadow-xl shadow-blue-600/30 transition-all hover:scale-[1.02] relative overflow-hidden group border-2 border-blue-500"
-                        >
-                          <span className="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2">
-                            Check Availability{" "}
-                            <ChevronRight size={20} className="sm:hidden" />
-                            <ChevronRight
-                              size={24}
-                              className="hidden sm:block"
-                            />
-                          </span>
-                          <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
-                        </OutboundButton>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {shouldShowProductCta(product) && (
-                    <div className="w-full mt-8 lg:hidden">
-                      <CTAButton
-                        href={product.link}
-                        text={
-                          product.isWinner ? "Official Website" : "Shop Now"
-                        }
-                        className="w-full"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+              product={product}
+              muuhuUrl={muuhuUrl}
+              loadingTarget={loadingTarget}
+              setLoadingTarget={setLoadingTarget}
+              pageType={pageType}
+            />
           ))}
         </div>
 
-        {/* Bottom Verdict Section - Elegant Design */}
-        <div className="mt-20 md:mt-24 mb-4 md:mb-6 relative max-w-sm md:max-w-5xl mx-auto">
-          <div className="bg-[#f8f4e6] rounded-[1.5rem] md:rounded-[2rem] p-5 pb-6 md:p-12 md:pb-8 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] border border-[#e8dccb] relative z-10">
+        {/* Comparison Matrix Table (guide/VS pages only) */}
+        {guide ? <ComparisonMatrix guide={guide} /> : null}
+
+        {/* Decision Blocks (guide/VS pages only) */}
+        {guide ? <BuyerBlocksSection guide={guide} /> : null}
+
+        {/* FAQ Accordion */}
+        <FaqSection faqs={activeFaqs} />
+
+        {/* Bottom Verdict Section (exact Miroooo cream/gold box with real Muuhu AirPro video) */}
+        <div className="mt-20 md:mt-24 mb-10 md:mb-12 relative max-w-sm md:max-w-5xl mx-auto">
+          <div className="bg-[#f8f4e6] rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-12 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] border border-[#e8dccb] relative z-10">
             <h2 className="text-2xl md:text-4xl font-bold text-center text-[#8b1528] mb-6 md:mb-10 font-serif tracking-wide">
-              {market.key === "ca" ? "Editor's Pick" : "Editor's Verdict"}
+              Editor&apos;s Verdict
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
               {/* Left Video Area */}
-              <div className="relative">
-                <div className="relative mx-auto max-w-[190px] min-[380px]:max-w-[210px] sm:max-w-[240px] md:max-w-[300px] overflow-hidden rounded-[1.35rem] md:rounded-[1.75rem] border border-[#dfd1bd] bg-black shadow-xl">
+              <div className="relative flex justify-center items-center">
+                <div className="relative mx-auto w-full max-w-[240px] sm:max-w-[270px] md:max-w-[300px] overflow-hidden rounded-[1.35rem] md:rounded-[1.75rem] border border-[#dfd1bd] bg-black shadow-xl">
                   <video
                     ref={verdictVideoRef}
                     className="block w-full"
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     poster="/assets/hair-dryer-video-poster.webp"
                     aria-label="Muuhu AirPro product video"
                     onPlay={() => setIsVerdictVideoPlaying(true)}
@@ -2379,16 +2297,15 @@ export default function HairDryerAdvertorial({
               {/* Right Content Area */}
               <div className="flex flex-col justify-center text-center">
                 <h3 className="text-xl md:text-3xl lg:text-4xl font-bold text-black mb-3 md:mb-4 font-serif tracking-tight">
-                  <b>Muuhu AirPro</b>
+                  Muuhu AirPro
                 </h3>
 
-                <div className="w-28 md:w-32 h-[1px] bg-[#d4af37] mx-auto mb-5 md:mb-6"></div>
+                <div className="w-28 md:w-32 h-[1px] bg-[#d4af37] mx-auto mb-5 md:mb-6" />
 
                 <div className="text-2xl md:text-4xl font-bold text-[#8b1528] mb-5 md:mb-8 font-sans">
-                  {market.key === "ca" ? "Current Price" : "Now at 50% off"}
+                  Now at 50% off
                 </div>
 
-                {/* Editorial rating badge */}
                 <div className="border border-gray-200 bg-white/70 rounded-xl p-3 md:p-4 mx-auto mb-6 md:mb-8 inline-block shadow-sm">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <span className="font-bold text-base md:text-lg text-black font-sans">
@@ -2397,77 +2314,86 @@ export default function HairDryerAdvertorial({
                     <GreenStarRating rating={5} size={22} />
                   </div>
                   <div className="text-xs md:text-sm text-gray-600 flex items-center justify-center gap-1 font-sans">
-                    Editorial rating 4.9 / 5 <GreenStarIcon size={18} />
+                    Rated 4.9 / 5 <GreenStarIcon size={18} />
                   </div>
                 </div>
 
-                <OutboundButton
-                  href={market.muuhuUrl ?? "#"}
-                  ariaLabel="Check Availability"
-                  className="mx-auto w-full max-w-[240px] md:w-auto md:max-w-none bg-gradient-to-b from-[#1a7444] to-[#0d4a29] hover:from-[#145c35] hover:to-[#0a381f] text-white text-sm md:text-xl font-bold font-sans tracking-wide py-3.5 md:py-4 px-6 md:px-12 rounded-full shadow-[0_8px_20px_rgba(13,74,41,0.4)] transition-all hover:-translate-y-1 flex items-center justify-center gap-2"
+                <OfficialButton
+                  href={muuhuUrl}
+                  targetId="verdict-cta"
+                  loadingTarget={loadingTarget}
+                  setLoadingTarget={setLoadingTarget}
+                  testId="hair-dryer-verdict-cta"
+                  pageType={pageType}
+                  className="mx-auto w-full max-w-[260px] md:w-auto md:max-w-none !bg-gradient-to-b !from-[#1a7444] !to-[#0d4a29] hover:!from-[#145c35] hover:!to-[#0a381f] text-white text-sm md:text-xl font-bold tracking-wide py-3.5 md:py-4 px-6 md:px-12 rounded-full shadow-[0_8px_20px_rgba(13,74,41,0.4)]"
                 >
                   CHECK AVAILABILITY
-                </OutboundButton>
+                </OfficialButton>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Side-by-Side Comparison Table (strictly matching page products) */}
+        <CompetitorComparisonTable products={products} />
+
+        {/* Minimal policy + disclosure line (keeps Bing Ads policy links intact without bulky box) */}
+        <footer className="border-t border-slate-200/80 pt-5 pb-4 text-center text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mb-2">
+            <a href="/privacy" className="hover:text-slate-600 transition-colors">
+              Privacy Policy
+            </a>
+            <span>·</span>
+            <a href="/terms" className="hover:text-slate-600 transition-colors">
+              Terms of Service
+            </a>
+            <span>·</span>
+            <a
+              href="/disclosure"
+              className="hover:text-slate-600 transition-colors"
+            >
+              Advertising Disclosure
+            </a>
+            <span>·</span>
+            <a href="/contact" className="hover:text-slate-600 transition-colors">
+              Contact Us
+            </a>
+          </div>
+          <p>
+            Affiliate disclosure: We may earn commission from links on this page
+            at no extra cost to you. Individual results vary.
+          </p>
+        </footer>
       </main>
 
-      <footer className="mt-0 border-t border-slate-200 bg-white px-4 py-10 shadow-inner">
-        <div className="mx-auto max-w-6xl text-center text-sm text-slate-500">
-          <div className="mb-4 flex flex-wrap items-center justify-center gap-4 border-b border-slate-100 pb-4 text-xs">
-            <a href="/privacy" className="text-slate-500 hover:text-slate-800 transition-colors">Privacy Policy</a>
-            <span className="text-slate-300">•</span>
-            <a href="/terms" className="text-slate-500 hover:text-slate-800 transition-colors">Terms of Service</a>
-            <span className="text-slate-300">•</span>
-            <a href="/disclosure" className="text-slate-500 hover:text-slate-800 transition-colors">Advertising Disclosure</a>
-            <span className="text-slate-300">•</span>
-            <a href="/contact" className="text-slate-500 hover:text-slate-800 transition-colors">Contact Us</a>
-          </div>
-          <p className="mb-2 text-lg font-bold text-slate-800">
-            Best Hair Dryer
-          </p>
-          <p className="mb-6">© 2026 Best Hair Dryer. All rights reserved.</p>
-          <div className="mx-auto mb-6 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-7 text-left text-sm leading-relaxed text-slate-700">
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-amber-700">
-              Important disclosure
-            </p>
-            <p className="mb-4">
-              <strong>Affiliate disclosure:</strong> We may receive compensation
-              for clicks on or purchases of products featured on this site. This
-              comes at no additional cost to you.
-            </p>
-            <p>
-              <strong>Individual results:</strong> Experiences with hair styling
-              devices vary. Product information and examples do not guarantee a
-              particular result.
-            </p>
-            {market.key === "ca" && (
-              <p className="mt-4">
-                <strong>Regulatory Note:</strong> Reference to certifications
-                does not imply an endorsement of product efficacy for specific
-                individual conditions.
-              </p>
-            )}
-          </div>
-        </div>
-      </footer>
-
-      {/* Sticky Mobile CTA */}
+      {/* Sticky Mobile CTA (exact Miroooo/Brush structure) */}
       <div className="fixed bottom-0 left-0 right-0 p-3 bg-white border-t border-slate-200 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] z-50 md:hidden flex items-center justify-center">
-        <OutboundButton
-          href={market.muuhuUrl ?? "#"}
-          ariaLabel="Take me to the winning hair dryer"
+        <a
+          href={muuhuUrl}
+          rel="noopener noreferrer sponsored"
+          data-testid="mobile-sticky-cta"
+          onClick={(event) =>
+            handleOutboundClick(
+              event,
+              setLoadingTarget,
+              "mobile-sticky-cta",
+              pageType,
+            )
+          }
           className="w-full text-center bg-emerald-500 text-white px-2 py-3.5 rounded-full font-bold text-[13px] sm:text-base shadow-lg shadow-emerald-500/30 whitespace-nowrap relative overflow-hidden group"
+          aria-busy={loadingTarget === "mobile-sticky-cta"}
         >
-          <span className="relative z-10">
-            {market.key === "ca"
-              ? "View Our Top Pick"
-              : "Take me to the winning hair dryer"}
-          </span>
-          <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-[shimmer_2s_infinite]" />
-        </OutboundButton>
+          {loadingTarget === "mobile-sticky-cta" ? (
+            <OutboundLoader />
+          ) : (
+            <>
+              <span className="relative z-10">
+                Take me to the winning hair dryer
+              </span>
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-[shimmer_2s_infinite]" />
+            </>
+          )}
+        </a>
       </div>
     </div>
   );

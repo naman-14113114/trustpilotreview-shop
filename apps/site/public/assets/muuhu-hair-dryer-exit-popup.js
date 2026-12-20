@@ -1,16 +1,17 @@
 (function () {
   var ELIGIBLE_PATHS = [
     "/best-hair-dryer-uk-2026",
+    "/best-hair-dryer-in-uk-2026",
     "/best-hair-dryer-curly-hair-uk-2026",
     "/best-hair-dryer-fine-hair-uk-2026",
     "/best-hair-dryer-thick-hair-uk-2026",
     "/best-hair-dryer-frizzy-hair-uk-2026",
     "/best-hair-dryer-straight-hair-uk-2026",
     "/best-hair-dryer-damaged-hair-uk-2026",
-    "/best-dyson-airwrap-alternative-uk-2026",
-    "/best-shark-flexstyle-alternative-uk-2026",
-    "/muuhu-vs-dyson-airwrap-uk",
-    "/muuhu-vs-shark-flexstyle-uk",
+    "/best-dyson-supersonic-nural-alternative-uk-2026",
+    "/best-shark-speedstyle-pro-alternative-uk-2026",
+    "/muuhu-vs-dyson-supersonic-nural-uk",
+    "/muuhu-vs-shark-speedstyle-pro-uk",
     "/muuhu-vs-ghd-helios-uk",
     "/dyson-vs-shark-vs-muuhu-uk"
   ];
@@ -46,9 +47,7 @@
     return;
   }
 
-  var offerPriceText = window.location.pathname.indexOf("/best-hair-dryer-uk-2026") === 0
-    ? "£129 instead of £259"
-    : "£149 instead of £299";
+  var offerPriceText = "£129 instead of £259";
 
   var armed = false;
   var shown = false;
@@ -101,7 +100,7 @@
       "<div class='muuhu-exit-content'>",
       "<div class='muuhu-exit-kicker'>Before you go</div>",
       "<h2 class='muuhu-exit-title' id='muuhu-exit-title'>The #1 hair dryer pick is still 50% off.</h2>",
-      "<p class='muuhu-exit-copy'>If you were comparing hair dryers, do not leave without checking the Muuhu AirPro. Its 1,400W motor, 3 temperature settings and 3 speed settings cover fast drying, smoothing, diffuser drying, volume and curl finishing in one kit.</p>",
+      "<p class='muuhu-exit-copy'>If you were comparing hair dryers, do not leave without checking the Muuhu AirPro. Its 1,600W motor, 3 temperature settings and 3 speed settings cover fast drying, smoothing, diffuser drying, volume and curl finishing in one kit.</p>",
       "<div class='muuhu-exit-offer'><div><span>Today on Muuhu</span><strong>" + offerPriceText + "</strong></div><span>Last check</span></div>",
       "<div class='muuhu-exit-actions'>",
       "<a class='muuhu-exit-cta' href='" + CTA_URL + "' data-outbound-button='true'>Claim 50% Off</a>",

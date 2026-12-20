@@ -12517,3 +12517,76 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Stopped local server (`task-98`) cleanly after verification.
 - **Commit & Push Status**:
   - Verified clean diff (`5` source files + context files), committed and pushed cleanly to `origin/main` per user request.
+
+
+## 2026-12-15T14:23:29+05:30 | Local disk cleanup of verified build caches
+
+- Project E:\1st YEAR DTU\New folder\trustpilotreview-shop (www.trustpilotreview.shop). main 486cf52e32, origin/main a028bfba41, 0 ahead, 1 behind (a028bfb mask image and video loading). Owner confirmed the incoming work and permitted only cache cleanup and logging. No pull. Started clean.
+- The owner reported 13.7 GB free on E and asked to recover space only under New folder while protecting all websites, especially Miroooo and Buudy. They requested a CONTEXT.md entry in each cleaned project.
+- Inspected workspace and project instructions, available context and handoff records, ignore rules, file metadata and cache contents by type. Eligible paths here were .next/cache, .next/dev/cache, .turbo/cache, apps/site/.next/cache, apps/site/.next/dev/cache, apps/site/tsconfig.tsbuildinfo, packages/shared/tsconfig.tsbuildinfo, packages/ui/tsconfig.tsbuildinfo, tsconfig.tsbuildinfo.
+- Removed 577 regenerable files (2,145,757,779 bytes). Breakdown by cache type was TS 6 files (769803 bytes), Webpack 69 files (532447575 bytes), Turbopack 263 files (56870719 bytes), Turbo 228 files (1555478158 bytes), Next images 11 files (191524 bytes). Removed only empty generated subdirectories beneath the cache roots. All of the historical apps/site/.next-stale-grounding copy was retained because it includes tracked files.
+- The first workspace size scan included some tracked generated files. Git index and ignore checks excluded these before deletion. The first dry run also missed version-named Turbopack directories. Verified their layouts and refreshed the dry run. No deletion failures or observed regressions.
+- Checked Git status, remotes, fetch, upstream comparisons, log, diffs and untracked files where applicable. Checked for active build tools, skipped links and hard links, matched the dry run, and rechecked containment and file metadata at removal. A second scan found zero eligible files. Before recording this entry, the names, sizes and modification times of 30,221 remaining regular files outside .git matched the baseline. SHA-256 of the metadata inventory was cac00381c5b7c132ef08340f06e0ba1f2cfb2c964bc05d89ad64782b376483b2.
+- Protected all source, original media, installed packages, secrets, browser sessions, local edits, backups and deployment outputs. No page or route inspected or changed. No visual, checkout, live or build tests because only disposable local files were targeted and rebuilding would recreate caches. Future builds may take longer once.
+- Cache removal did not change Git status, HEAD, upstream or existing diffs. Only CONTEXT.md newly modified relative to the starting status. No pull, branch creation, commit, push, pull request, deployment, production or account change. No further cleanup of ambiguous data assumed.
+
+
+## 2026-12-20 — Unified All 14 Hair Dryer Pages to Match Miroooo Electric Toothbrush Layout & Structure (Local Only)
+
+- **Date / Time**: 2026-12-20T11:39:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: "Fix all hair dryer pages u created earlier, there, structure, layout theme and all must be according to brush, like top 5 iamges, dr. belpw structure, that sticky #1, see everthing remove all unecessary thing and make them look like same as Miroooo without fucking anything else do this only on hair dryer pages, and tell me all pages of it too."
+  - Protected Scope: Strictly scoped to hair dryer pages (`HairDryerAdvertorial.tsx`, `/best-hair-dryer-in-uk-2026/page.tsx`, `muuhu-hair-dryer-exit-popup.js`). Zero edits to electric toothbrush/brush pages, LED mask pages, grounding sheets, pillows, water flossers, hearing aids, `layout.tsx`, `globals.css`, `next.config.ts`, `sitemap.xml`, `hairGuides.ts`, `trustpilot-led-mask-replica`, or any outside repo. Preserved pre-existing dirty `CONTEXT.md` entry (`2026-12-15` disk cleanup) verbatim.
+- **Starting & Ending Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - HEAD: `486cf52` (0 ahead, 1 behind `origin/main` at `a028bfb` — mask-only WebP/eager-loading commit, zero overlap with hair dryer pages; deliberately not pulled per Rule 2).
+  - Modified files: `CONTEXT.md` (pre-existing + appended entry), `apps/site/src/legacy-pages/HairDryerAdvertorial.tsx`, `apps/site/src/app/best-hair-dryer-in-uk-2026/page.tsx`, `apps/site/public/assets/muuhu-hair-dryer-exit-popup.js`.
+- **All 14 Hair Dryer Pages Covered**:
+  1. `/best-hair-dryer-uk-2026` (Main Top 5)
+  2. `/best-hair-dryer-in-uk-2026` (Switched from legacy `QualityReviewerAdvertorial` clone to unified `HairDryerAdvertorial` + added route-specific metadata)
+  3. `/best-hair-dryer-curly-hair-uk-2026` (Hair Type Guide, 5 products)
+  4. `/best-hair-dryer-fine-hair-uk-2026` (Hair Type Guide, 5 products)
+  5. `/best-hair-dryer-thick-hair-uk-2026` (Hair Type Guide, 5 products)
+  6. `/best-hair-dryer-frizzy-hair-uk-2026` (Hair Type Guide, 5 products)
+  7. `/best-hair-dryer-straight-hair-uk-2026` (Hair Type Guide, 5 products)
+  8. `/best-hair-dryer-damaged-hair-uk-2026` (Hair Type Guide, 5 products)
+  9. `/best-dyson-supersonic-nural-alternative-uk-2026` (Brand Alternative, 5 products)
+  10. `/best-shark-speedstyle-pro-alternative-uk-2026` (Brand Alternative, 5 products)
+  11. `/muuhu-vs-dyson-supersonic-nural-uk` (Direct 2-way VS: Muuhu vs Dyson Nural only)
+  12. `/muuhu-vs-shark-speedstyle-pro-uk` (Direct 2-way VS: Muuhu vs Shark SpeedStyle Pro only)
+  13. `/muuhu-vs-ghd-helios-uk` (Direct 2-way VS: Muuhu vs ghd Helios only)
+  14. `/dyson-vs-shark-vs-muuhu-uk` (Direct 3-way VS: Muuhu, Shark, Dyson only)
+- **Changes Implemented**:
+  1. `apps/site/src/legacy-pages/HairDryerAdvertorial.tsx`:
+     - Matched Miroooo/Brush (`ElectricToothbrushesAdvertorial.tsx`) emerald masthead (`<h1>` typography, flag line scale, `Last updated –`).
+     - Added dynamic `TopProductsHeroShowcase` mirroring Miroooo's 2-layer hero bar: pure-white rounded bar holding 4 competitors (2 left, center bay, 2 right) with elevated floating `#1 Muuhu AirPro` card (`/img/hair/muuhu-product-1a-best-hair.webp`) in the center on 5-product pages; Shark/Muuhu/Dyson on 3-product page; pure Muuhu VS Competitor cards on 2-product VS pages. Used `/img/hair/cloudenine.webp` for Cloud Nine hero slot + `mix-blend-multiply brightness-[1.08] contrast-[1.06]` + `decoding="sync"` so all competitor studio backdrops blend cleanly white with zero paint race.
+     - Matched Expert card directly below hero (`Amara Wright`, `Professional Hairdresser & Haircare Specialist` — non-medical per `DESIGN.md`), circular avatar, emerald left-bordered quickTake quote on guides, `<hr />`, and right-aligned footnote.
+     - Removed unnecessary clutter: `ExpandableDescription` mobile fold wall, `bestHairDecisionDetails` pill badges, cramped 7-column `IncludedAttachments` table, `Key product facts` box on main page, 5-paragraph intro wall on main page, and bulky amber footer card (replaced with minimal 1-row policy links + disclosure line to preserve `/privacy`, `/terms`, `/disclosure`, `/contact`).
+     - Matched Miroooo/Brush `ProductCard`: compact `pt-5 md:pt-6` card padding with brush-sized `RankRibbon`, sticky left column (`lg:sticky lg:top-2 xl:top-3`), `#1` price row (`£129` `£259` + `BIGGEST CHRISTMAS SALE` pill badge), `GreenStarRating`, emerald `OfficialButton` with shimmer/loader + `muuhu_outbound_click` / `affiliate_click` tracking, unified `Performance Metrics` bars, stacked `Pros`/`Cons`, and `PackagePanel` (`Free Gifts Included in Your Package (£129 Value)`, `Biggest Christmas Sale` amber pill, 3 `FREE` cards with cut prices `£35`/`£79`/`£15` below titles, blue `Check Availability` CTA).
+     - Rendered guide-only sections from `hairGuides.ts` (`Key Findings` card, `ComparisonMatrix` with mobile swipe hint, `BuyerBlocksSection`, `FaqSection` accordion — plus default 4 FAQs on main pages).
+     - Aligned cream/gold `Editor's Verdict` card (preserving real `/assets/hair-dryer-trustpilot-video.mp4` + `/assets/hair-dryer-video-poster.webp` with `preload="none"`).
+     - Added dynamic `CompetitorComparisonTable` matching each page's exact products (5, 3, or 2 columns), truthful specs from existing repo content, green checks / red crosses, and `BIGGEST CHRISTMAS SALE` pill on `#1`.
+     - Normalized stale `£149` -> `£129`, `was £299` -> `was £259` (preserving Dyson `£299.99`), `£80 more` -> `£100 more`, `Dyson Airwrap` -> `Dyson Supersonic Nural`, and `Shark FlexStyle` -> `Shark SpeedStyle Pro` via `normalizeMuuhuPriceCopy`.
+     - Preserved outbound URL `https://uk.muuhu.com/products/muuhu-hair-dryer` and gift URLs (`premium-packaging`, `muuhu-comb`, `haircare-ebook`) per `DESIGN.md` and `AGENTS.md`.
+     - Preserved named exports (`MobileProsCons`, `CTAButton`, `MetricBar`).
+  2. `apps/site/src/app/best-hair-dryer-in-uk-2026/page.tsx`: Switched to `<HairDryerAdvertorial market="uk" context={getUkPageContext()} />` with route-specific metadata (`title`, `description`, `alternates.canonical`).
+  3. `apps/site/public/assets/muuhu-hair-dryer-exit-popup.js`: Updated stale Airwrap/FlexStyle paths to current Supersonic Nural / SpeedStyle Pro paths, added `/best-hair-dryer-in-uk-2026`, unified offer copy to `£129 instead of £259`, and fixed motor spec `1,400W` -> `1,600W`.
+- **Mistakes Caught & Fixed During Verification**:
+  1. Initial hero bar showed subtle light-grey backdrops behind Dyson (`dyson-supersonic-nural-no-attachments-card.webp`) and Cloud Nine (`cloudnine-airshot-pro.webp`); fixed by switching Cloud Nine hero slot to `/img/hair/cloudenine.webp` and adding `brightness-[1.08] contrast-[1.06]` with `mix-blend-multiply`.
+  2. Mobile `ComparisonMatrix` (`390x844`) had no horizontal swipe hint; added pill swipe hint matching `CompetitorComparisonTable`.
+  3. First mobile screenshot (`step_68_shot_2.png`) clipped the 5th dryer (`ghd Helios`) behind the floating `#1` center card; tightened mobile 5-product grid to `grid-cols-[1fr_1fr_84px_1fr_1fr]` with `92px` center card and `min-w-0`.
+  4. Re-test screenshot `step_83_shot_1.png` caught async image decode leaving `muuhu` and `ghd.jpg` (165 KB) blank on initial capture; switched hero showcase images to `decoding="sync"` and re-verified `step_89_shot_1.png` showing all 5 dryers cleanly painted on `390x844`.
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (116/116 static pages generated).
+  - Built HTML audit across all 14 hair dryer routes: exact card counts (5 on main & 8 guides, 3 on three-way, 2 on each direct VS), 2 `BIGGEST CHRISTMAS SALE` badges per page, 0 mojibake, 0 visible `£149` / `was £299` prices outside RSC payload.
+  - Browser QA (`0a985d25-cae1-4924-8918-3bdd93c33306`) on local `http://localhost:3041` desktop (`1440x900`) and mobile (`390x844`) against `/best-electric-toothbrush-uk-2026` reference + `/best-led-face-mask-uk-2026` regression check: HTTP 200, 0 console errors, 0 horizontal overflow, all 5 hero dryers cleanly painted & white-blended (`step_68_shot_1.png`, `step_89_shot_1.png`, `step_74_shot_1.png`, `step_74_shot_2.png`).
+  - `snyk_code_scan`: Not available in current MCP server toolset.
+- **Commit, Push & Deployment Status**:
+  - Local working tree only. Zero commits, zero pushes, zero branches, zero PRs, and zero Vercel deployments performed (per Rule 4).
+- **Open Notes for Owner**:
+  - Outbound CTA domain remains `https://uk.muuhu.com/products/muuhu-hair-dryer` per `DESIGN.md`/`AGENTS.md`; if Sahil wants outbound links switched to `https://www.muuhu.com/products/...` (the newer Whop storefront), confirm explicitly.
+  - Incoming `origin/main` commit `a028bfb` (mask-only WebP optimization) was left untouched and unpulled.
