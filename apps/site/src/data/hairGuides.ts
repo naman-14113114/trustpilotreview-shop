@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hairAlternates, hairCopy, hairMarketPath, type HairMarket } from "@/lib/hairMarkets";
 import { SITE_NAME, SITE_URL } from "@/lib/brand";
 
 export const MUUHU_HAIR_URL = "https://uk.muuhu.com/products/muuhu-hair-dryer";
@@ -1919,35 +1920,30 @@ export function getHairGuide(slug: HairGuideSlug) {
   return hairGuides[slug];
 }
 
-export function hairGuideMetadata(slug: HairGuideSlug): Metadata {
+export function hairGuideMetadata(slug: HairGuideSlug, market: HairMarket = "uk"): Metadata {
   const guide = getHairGuide(slug);
-  const path = `/${slug}`;
+  const path = hairMarketPath(`/${slug}`, market);
   const url = `${SITE_URL}${path}`;
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: guide.seoTitle,
-    description: guide.seoDescription,
+    title: market === "us" ? { absolute: hairCopy(guide.seoTitle, market) } : guide.seoTitle,
+    description: hairCopy(guide.seoDescription, market),
     authors: [{ name: `${SITE_NAME} editorial team` }],
-    alternates: {
-      canonical: path,
-      languages: {
-        "en-GB": path,
-        "x-default": path,
-      },
-    },
+    alternates: hairAlternates(path, market, SITE_URL),
     openGraph: {
-      title: guide.seoTitle,
-      description: guide.seoDescription,
+      title: hairCopy(guide.seoTitle, market),
+      description: hairCopy(guide.seoDescription, market),
       type: "article",
+      locale: market === "us" ? "en_US" : "en_GB",
       url,
       siteName: SITE_NAME,
       images: [guide.heroImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.seoTitle,
-      description: guide.seoDescription,
+      title: hairCopy(guide.seoTitle, market),
+      description: hairCopy(guide.seoDescription, market),
       images: [guide.heroImage],
     },
   };

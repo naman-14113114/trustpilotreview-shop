@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { hairAlternates } from "@/lib/hairMarkets";
 import HairDryerAdvertorial from "@/legacy-pages/HairDryerAdvertorial";
 import { getUkPageContext } from "@/lib/page-context";
 import { metadataForPath } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...metadataForPath("/best-hair-dryer-uk-2026"),
+  alternates: hairAlternates("/best-hair-dryer-uk-2026", "uk", "https://www.trustpilotreview.shop"),
   title: "Best Hair Dryers UK (2026) | Top 5 Best Hair Dryer Reviews",
   description:
     "Compare the top 5 best hair dryers in the UK for 2026. Ranked for fast drying speed, heat control, attachments, hair protection and value.",
@@ -40,5 +42,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HairDryerAdvertorial market="uk" context={getUkPageContext()} />;
+  return <HairDryerAdvertorial market="uk" pagePath="/best-hair-dryer-uk-2026" context={getUkPageContext()} />;
 }

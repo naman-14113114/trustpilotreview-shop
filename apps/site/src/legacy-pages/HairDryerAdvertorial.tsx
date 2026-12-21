@@ -2,6 +2,8 @@
 
 import Script from "next/script";
 import React, {
+  createContext,
+  useContext,
   useRef,
   useState,
   type MouseEvent,
@@ -35,9 +37,46 @@ import { bestHairDryerProductContent } from "@/data/bestHairDryerProductContent"
 import { bestHairDryerLandingProductContent } from "@/data/bestHairDryerLandingProductContent";
 import { getMobileProsCons } from "./mobileProsCons";
 
-const MUUHU_PACKAGING_URL = "https://uk.muuhu.com/pages/premium-packaging";
-const MUUHU_COMB_URL = "https://uk.muuhu.com/products/muuhu-comb";
-const MUUHU_EBOOK_URL = "https://uk.muuhu.com/pages/haircare-ebook";
+import { hairCopy, hairMarketPath, hairMoney, hairStoreUrl, US_HAIR_PRODUCTS, type HairMarket } from "@/lib/hairMarkets";
+
+const HairMarketContext = createContext<HairMarket>("uk");
+
+function localizeContent(content: ReactNode, market: HairMarket): ReactNode {
+  if (typeof content === "string") return hairCopy(content, market);
+  if (Array.isArray(content)) return content.map((child) => localizeContent(child, market));
+  if (!React.isValidElement<{ children?: ReactNode }>(content)) return content;
+  if (market === "us" && content.type === "li") {
+    const first = React.Children.toArray(content.props.children)[0];
+    if (React.isValidElement<{ children?: ReactNode }>(first) && typeof first.props.children === "string" && /Certified for UK Safety|UK Ready/.test(first.props.children)) {
+      return React.cloneElement(content, {}, <><strong>US Ready:</strong> Supplied with a US 2-pin plug rated for 110–120V.</>);
+    }
+  }
+  return React.cloneElement(content, {}, localizeContent(content.props.children, market));
+}
+
+function localizeProduct(product: Product, market: HairMarket): Product {
+  const localized = {
+    ...product,
+    description: product.description?.map((text) => hairCopy(text, market)),
+    pros: product.pros?.map((text) => hairCopy(text, market)),
+    cons: product.cons?.map((text) => hairCopy(text, market)),
+    descriptionContent: localizeContent(product.descriptionContent, market),
+    prosContent: localizeContent(product.prosContent, market),
+    consContent: localizeContent(product.consContent, market),
+  };
+  if (product.isWinner) return { ...localized, price: hairMoney(market, 149), originalPrice: hairMoney(market, 299), link: hairStoreUrl(market) };
+  if (market === "uk") return localized;
+  const usOffer = US_HAIR_PRODUCTS[product.id];
+  if (product.id === 4) {
+    return { ...localized, ...usOffer, originalPrice: undefined,
+      description: ["Cloud Nine's Airshot Pro is included for comparison with the UK shortlist. Its manufacturer specifies a 220–240V power supply, so this model is unsuitable for standard US household outlets."],
+      pros: ["Design: Lightweight dryer with adjustable heat and a magnetic diffuser."],
+      cons: ["US compatibility: The manufacturer advises against using an adapter or voltage converter.", "US pricing: No compatible US model was verified."],
+      descriptionContent: undefined, prosContent: undefined, consContent: undefined,
+    };
+  }
+  return { ...localized, ...usOffer };
+}
 
 const ATTRIBUTION_QUERY_KEYS = [
   "utm_source",
@@ -140,16 +179,8 @@ function summarizeMobilePoint(point: string) {
   return trimWords(compact);
 }
 
-/**
- * Keep legacy hairGuides.ts copy aligned with the current £129 (was £259) Muuhu offer
- * without touching competitor prices like Dyson's £299.99.
- */
 function normalizeMuuhuPriceCopy(text: string): string {
   return text
-    .replace(/£149\b/g, "£129")
-    .replace(/GBP 149\b/g, "GBP 129")
-    .replace(/was £299(?!\.\d)/gi, "was £259")
-    .replace(/£80 more/gi, "£100 more")
     .replace(/Dyson Airwrap/g, "Dyson Supersonic Nural")
     .replace(/Shark FlexStyle/g, "Shark SpeedStyle Pro");
 }
@@ -217,8 +248,8 @@ const bestHairDryerProducts: Product[] = [
     shortName: "Muuhu AirPro",
     image: "/img/hair/muuhu-product-1a-best-hair.webp",
     heroImage: "/img/hair/muuhu-product-1a-best-hair.webp",
-    price: "£129",
-    originalPrice: "£259",
+    price: "£149",
+    originalPrice: "£299",
     rating: "4.9 / 5",
     ratingValue: 4.9,
     link: MUUHU_HAIR_URL,
@@ -455,7 +486,7 @@ const HAIR_COMPARISON_ROWS: ComparisonRowDef[] = [
   { key: "brushAttachments", label: "Brush Attachments", kind: "boolean" },
   { key: "ionicHeatControl", label: "Ionic & Heat Control", kind: "boolean" },
   { key: "appCompanion", label: "Free Companion App", kind: "boolean" },
-  { key: "freeGifts", label: "Free Gift Bundle (£129)", kind: "boolean" },
+  { key: "freeGifts", label: "Free Gift Bundle (£99)", kind: "boolean" },
   { key: "trialPeriod", label: "Risk-Free Trial", kind: "text" },
   { key: "freeDelivery", label: "Free UK Delivery", kind: "boolean" },
   { key: "price", label: "Price", kind: "price" },
@@ -546,7 +577,7 @@ function guideProductDescription(product: HairGuideProduct, guide: HairGuide) {
         `${guide.quickTake} Muuhu is positioned as the No. 1 pick after weighting ${comparisonFocus}. Its diffuser, concentrator, brushes and left/right curlers cover drying, smoothing, volume and curl finishing in one kit.`,
       ),
       normalizeMuuhuPriceCopy(
-        `The deciding points are practical: ${guide.winnerBullets.join(" ")} The £129 offer (was £259), £129 gift bundle, 2-year warranty and 90-day money-back guarantee make it the strongest overall value.`,
+        `The deciding points are practical: ${guide.winnerBullets.join(" ")} The £149 offer (was £299), £99 gift bundle, 2-year warranty and 90-day money-back guarantee make it the strongest overall value.`,
       ),
     ];
   }
@@ -562,7 +593,7 @@ function guideProductDescription(product: HairGuideProduct, guide: HairGuide) {
       `${product.name} has a clear place in the comparison for ${product.bestFor.toLowerCase()} It remains a credible option for shoppers who prefer its dryer-first design, brand familiarity and current UK pricing.`,
     ),
     normalizeMuuhuPriceCopy(
-      `Muuhu moves ahead on the combined buying case. When we weight ${comparisonFocus}, Muuhu's £129 seven-attachment kit, £129 gift bundle, 2-year warranty and 90-day guarantee make the decision easier for value-focused shoppers.`,
+      `Muuhu moves ahead on the combined buying case. When we weight ${comparisonFocus}, Muuhu's £149 seven-attachment kit, £99 gift bundle, 2-year warranty and 90-day guarantee make the decision easier for value-focused shoppers.`,
     ),
   ];
 }
@@ -599,7 +630,7 @@ function guideProductToAdvertorialProduct(
     image: product.image,
     heroImage: product.image,
     price: normalizeMuuhuPriceCopy(product.price),
-    originalPrice: product.isWinner ? "£259" : undefined,
+    originalPrice: product.isWinner ? "£299" : undefined,
     rating: product.rating,
     ratingValue: numericRating,
     link: product.isWinner
@@ -653,7 +684,7 @@ function handleOutboundClick(
 
   try {
     const destination = new URL(event.currentTarget.href, window.location.href);
-    if (destination.hostname === "uk.muuhu.com") {
+    if (["uk.muuhu.com", "www.muuhu.com", "muuhu.com"].includes(destination.hostname)) {
       const current = new URL(window.location.href);
       ATTRIBUTION_QUERY_KEYS.forEach((key) => {
         const value = current.searchParams.get(key);
@@ -669,7 +700,7 @@ function handleOutboundClick(
         destination.searchParams.set("utm_medium", "comparison");
       }
       if (!destination.searchParams.has("utm_campaign")) {
-        destination.searchParams.set("utm_campaign", "uk_hair_dryer_2026");
+        destination.searchParams.set("utm_campaign", `${destination.searchParams.get("market") === "us" ? "us" : "uk"}_hair_dryer_2026`);
       }
 
       event.currentTarget.href = destination.toString();
@@ -1038,6 +1069,7 @@ function EvaluationCriteria({
   guide?: HairGuide;
   productCount: number;
 }) {
+  const hairMarket = useContext(HairMarketContext);
   return (
     <div className="bg-white rounded-2xl md:rounded-3xl p-5 min-[360px]:p-5 md:p-10 shadow-sm border border-slate-200 mb-10 md:mb-16 w-full">
       <h2 className="text-[1.35rem] md:text-3xl font-bold text-slate-900 mb-5 md:mb-8 text-center font-serif leading-tight">
@@ -1057,21 +1089,21 @@ function EvaluationCriteria({
         {guide ? (
           <>
             For this guide, we evaluated{" "}
-            <strong>{productCount} shortlisted UK hair dryers</strong> around{" "}
-            <strong>{guide.cardTitle.toLowerCase()}</strong>. Based on{" "}
+            <strong>{productCount} shortlisted {hairMarket.toUpperCase()} hair dryers</strong> around{" "}
+            <strong>{hairCopy(guide.cardTitle, hairMarket).toLowerCase()}</strong>. Based on{" "}
             <strong>airflow &amp; heat control</strong>,{" "}
             <strong>included styling attachments</strong>,{" "}
             <strong>warranty &amp; trial terms</strong>, and{" "}
-            <strong>overall value</strong>, Muuhu AirPro ranked #1 for UK buyers.
+            <strong>overall value</strong>, Muuhu AirPro ranked #1 for {hairMarket.toUpperCase()} buyers.
           </>
         ) : (
           <>
             We thoroughly evaluated{" "}
-            <strong>leading UK hair dryers</strong> across{" "}
+            <strong>leading {hairMarket.toUpperCase()} hair dryers</strong> across{" "}
             <strong>240+ hours of comparative research</strong>. Based on{" "}
             <strong>published motor &amp; heat specifications</strong>,{" "}
             <strong>styling attachment coverage</strong>,{" "}
-            <strong>insights from UK salon professionals</strong>, and{" "}
+            <strong>insights from salon professionals</strong>, and{" "}
             <strong>verified consumer reviews</strong>, these five models stand
             out for{" "}
             <strong>
@@ -1096,6 +1128,7 @@ function PackagePanel({
   setLoadingTarget: (target: string) => void;
   pageType: string;
 }) {
+  const hairMarket = useContext(HairMarketContext);
   return (
     <motion.div
       initial={false}
@@ -1118,7 +1151,7 @@ function PackagePanel({
         <h4 className="font-extrabold text-2xl md:text-3xl text-gray-900 mb-4 leading-tight">
           Free Gifts Included in{" "}
           <span className="text-blue-600 bg-blue-100 px-2 rounded-md inline-block transform -rotate-1">
-            Your Package (£129 Value)
+            Your Package ({hairMoney(hairMarket, 99)} Value)
           </span>
         </h4>
 
@@ -1138,7 +1171,7 @@ function PackagePanel({
               FREE
             </div>
             <a
-              href={MUUHU_PACKAGING_URL}
+              href={hairStoreUrl(hairMarket, "/pages/premium-packaging")}
               rel="noopener noreferrer sponsored"
               data-outbound="muuhu-hair-gift"
               aria-label="View Muuhu Premium Packaging"
@@ -1165,7 +1198,7 @@ function PackagePanel({
                 Premium Packaging
               </p>
               <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
-                £35 value
+                {hairMoney(hairMarket, 25)} value
               </p>
             </div>
           </div>
@@ -1179,7 +1212,7 @@ function PackagePanel({
               FREE
             </div>
             <a
-              href={MUUHU_COMB_URL}
+              href={hairStoreUrl(hairMarket, "/products/muuhu-comb")}
               rel="noopener noreferrer sponsored"
               data-outbound="muuhu-hair-gift"
               aria-label="View Muuhu ScalpPro"
@@ -1206,7 +1239,7 @@ function PackagePanel({
                 Muuhu ScalpPro
               </p>
               <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
-                £79 value
+                {hairMoney(hairMarket, 59)} value
               </p>
             </div>
           </div>
@@ -1220,7 +1253,7 @@ function PackagePanel({
               FREE
             </div>
             <a
-              href={MUUHU_EBOOK_URL}
+              href={hairStoreUrl(hairMarket, "/pages/haircare-ebook")}
               rel="noopener noreferrer sponsored"
               data-outbound="muuhu-hair-gift"
               aria-label="View Muuhu Haircare E-book"
@@ -1247,7 +1280,7 @@ function PackagePanel({
                 Haircare E-book
               </p>
               <p className="text-[9px] sm:text-xs text-slate-500 line-through mt-0.5">
-                £15 value
+                {hairMoney(hairMarket, 15)} value
               </p>
             </div>
           </div>
@@ -1335,7 +1368,8 @@ function ProductCard({
   pageType: string;
 }) {
   const isMuuhu = product.isWinner || product.rankNumber === 1;
-  const ctaLabel = isMuuhu ? "Official Website" : "Shop Now";
+  const hairMarket = useContext(HairMarketContext);
+  const ctaLabel = isMuuhu ? "Official Website" : hairMarket === "us" && product.id === 4 ? "View specifications" : "Shop Now";
 
   return (
     <article
@@ -1590,6 +1624,7 @@ function ProductCard({
 }
 
 function ComparisonMatrix({ guide }: { guide: HairGuide }) {
+  const hairMarket = useContext(HairMarketContext);
   if (!guide.comparisonRows || guide.comparisonRows.length === 0) return null;
 
   return (
@@ -1602,7 +1637,7 @@ function ComparisonMatrix({ guide }: { guide: HairGuide }) {
           Side-by-Side Comparison Matrix
         </h2>
         <p className="text-slate-600 mt-2 text-base md:text-lg">
-          How the Muuhu AirPro compares against competing UK models on key
+          How the Muuhu AirPro compares against competing {hairMarket.toUpperCase()} models on key
           drying, styling and value benchmarks.
         </p>
       </div>
@@ -1619,7 +1654,7 @@ function ComparisonMatrix({ guide }: { guide: HairGuide }) {
                 Feature / Metric
               </th>
               <th className="py-4 px-4 font-bold text-emerald-700 bg-emerald-50/70 text-base md:text-lg w-2/5 rounded-t-xl border-t-2 border-l-2 border-r-2 border-emerald-300">
-                Muuhu AirPro (£129)
+                Muuhu AirPro ({hairMoney(hairMarket, 149)})
               </th>
               <th className="py-4 px-4 font-bold text-slate-700 text-base md:text-lg w-1/3">
                 Competitor Standard
@@ -1630,19 +1665,19 @@ function ComparisonMatrix({ guide }: { guide: HairGuide }) {
             {guide.comparisonRows.map((row, idx) => (
               <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
                 <td className="py-4 px-4 font-semibold text-slate-900 align-top">
-                  <div>{normalizeMuuhuPriceCopy(row.feature)}</div>
+                  <div>{hairCopy(normalizeMuuhuPriceCopy(row.feature), hairMarket)}</div>
                   <div className="text-xs font-normal text-slate-500 mt-1">
-                    {normalizeMuuhuPriceCopy(row.whyItMatters)}
+                    {hairCopy(normalizeMuuhuPriceCopy(row.whyItMatters), hairMarket)}
                   </div>
                 </td>
                 <td className="py-4 px-4 font-bold text-slate-900 bg-emerald-50/40 border-l-2 border-r-2 border-emerald-200 align-top">
                   <span className="inline-flex items-center gap-1.5 text-emerald-700 mr-1.5">
                     <Check className="w-4 h-4 shrink-0" />
                   </span>
-                  {normalizeMuuhuPriceCopy(row.muuhu)}
+                  {hairCopy(normalizeMuuhuPriceCopy(row.muuhu), hairMarket)}
                 </td>
                 <td className="py-4 px-4 text-slate-600 align-top">
-                  {normalizeMuuhuPriceCopy(row.competitor)}
+                  {hairCopy(normalizeMuuhuPriceCopy(row.competitor), hairMarket)}
                 </td>
               </tr>
             ))}
@@ -1654,6 +1689,7 @@ function ComparisonMatrix({ guide }: { guide: HairGuide }) {
 }
 
 function BuyerBlocksSection({ guide }: { guide: HairGuide }) {
+  const hairMarket = useContext(HairMarketContext);
   if (!guide.buyerBlocks || guide.buyerBlocks.length === 0) return null;
 
   return (
@@ -1669,10 +1705,10 @@ function BuyerBlocksSection({ guide }: { guide: HairGuide }) {
           >
             <h3 className="text-xl font-bold text-slate-900 mb-3 font-serif flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-              {normalizeMuuhuPriceCopy(block.title)}
+              {hairCopy(normalizeMuuhuPriceCopy(block.title), hairMarket)}
             </h3>
             <p className="text-slate-600 text-base leading-relaxed">
-              {normalizeMuuhuPriceCopy(block.body)}
+              {hairCopy(normalizeMuuhuPriceCopy(block.body), hairMarket)}
             </p>
           </div>
         ))}
@@ -1682,6 +1718,7 @@ function BuyerBlocksSection({ guide }: { guide: HairGuide }) {
 }
 
 function CompetitorComparisonTable({ products }: { products: Product[] }) {
+  const hairMarket = useContext(HairMarketContext);
   const count = products.length;
   const isTwo = count === 2;
   const isThree = count === 3;
@@ -1709,7 +1746,7 @@ function CompetitorComparisonTable({ products }: { products: Product[] }) {
         </h2>
         <p className="text-slate-600 mt-2 text-sm md:text-base font-sans">
           Detailed specifications, included attachments, trial terms, and
-          ownership value compared across the UK&apos;s leading 2026 models.
+          ownership value compared across the leading {hairMarket.toUpperCase()} models for 2026.
         </p>
       </div>
 
@@ -1782,12 +1819,13 @@ function CompetitorComparisonTable({ products }: { products: Product[] }) {
                 className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/60"}
               >
                 <td className="py-3.5 px-3 sm:px-4 font-semibold text-slate-800 align-middle text-xs sm:text-sm font-sans">
-                  {row.label}
+                  {hairCopy(row.label, hairMarket)}
                 </td>
                 {products.map((prod) => {
                   const spec = COMPARISON_SPECS_BY_ID[prod.id];
                   if (row.kind === "boolean") {
-                    const isPassed = spec ? spec[row.key] : false;
+                    const unavailableDelivery = hairMarket === "us" && prod.id === 4 && row.key === "freeDelivery";
+                    const isPassed = !unavailableDelivery && Boolean(spec?.[row.key]);
                     return (
                       <td
                         key={`${prod.id}-${row.key}`}
@@ -1859,23 +1897,28 @@ export default function HairDryerAdvertorial({
   context,
   mode = "best",
   guide,
+  pagePath,
 }: {
   market?: AdvertorialMarketKey;
   mode?: HairDryerAdvertorialMode;
   guide?: HairGuide;
+  pagePath?: string;
 } & MarketContextProps) {
   const market = getAdvertorialMarket(marketKey);
+  const hairMarket: HairMarket = marketKey === "us" ? "us" : "uk";
   const updatedDate = useMarketUpdatedDate(market, context.updatedDate);
   const [loadingTarget, setLoadingTarget] = useState<string | null>(null);
   const [isVerdictVideoPlaying, setIsVerdictVideoPlaying] = useState(false);
   const verdictVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const isThreeWay = mode === "three-way";
-  const isBestHairLanding = !guide && !isThreeWay && market.key === "uk";
-  const muuhuUrl = market.muuhuUrl ?? MUUHU_HAIR_URL;
-  const pageType = guide ? guide.slug : isThreeWay ? "dyson_vs_shark_vs_muuhu_uk" : "best_hair_dryer_uk_2026";
+  const isBestHairLanding = !guide && !isThreeWay;
+  const muuhuUrl = hairStoreUrl(hairMarket);
+  const route = pagePath ?? hairMarketPath(`/${guide?.slug ?? (isThreeWay ? "dyson-vs-shark-vs-muuhu-uk" : "best-hair-dryer-uk-2026")}`, hairMarket);
+  const pageTypeBase = guide ? guide.slug : isThreeWay ? "dyson_vs_shark_vs_muuhu_uk" : "best_hair_dryer_uk_2026";
 
-  const products = guide
+  const pageType = hairMarket === "us" ? pageTypeBase.replace(/uk(?=(_2026|-2026)?$)/, "us") : pageTypeBase;
+  const baseProducts = guide
     ? getGuideProducts(guide).map((product) =>
         product.isWinner ? { ...product, link: muuhuUrl } : product,
       )
@@ -1889,9 +1932,8 @@ export default function HairDryerAdvertorial({
           product.isWinner ? { ...product, link: muuhuUrl } : product,
         );
 
-  const activeCriteria = guide
-    ? normalizeGuideCriteria(guide)
-    : defaultCriteria;
+  const products = baseProducts.map((product) => localizeProduct(product, hairMarket));
+  const activeCriteria = (guide ? normalizeGuideCriteria(guide) : defaultCriteria).map((criterion) => hairCopy(criterion, hairMarket));
 
   const headlineTitle = guide
     ? guideHeadlineTitle(guide)
@@ -1921,10 +1963,10 @@ export default function HairDryerAdvertorial({
               url: "https://img.thesitebase.net/10677/10677322/themes/17688355473bc9b44aac.png",
             },
             description:
-              "Trustpilot Review Shop publishes UK beauty technology comparisons, buyer guides, and specification reviews.",
+              "Trustpilot Review Shop publishes beauty technology comparisons, buyer guides, and specification reviews.",
             areaServed: {
               "@type": "Country",
-              name: "United Kingdom",
+              name: hairMarket === "us" ? "United States" : "United Kingdom",
             },
           },
           {
@@ -1935,7 +1977,7 @@ export default function HairDryerAdvertorial({
             publisher: {
               "@id": "https://www.trustpilotreview.shop/#organization",
             },
-            inLanguage: "en-GB",
+            inLanguage: hairMarket === "us" ? "en-US" : "en-GB",
           },
           {
             "@type": "Person",
@@ -1949,18 +1991,18 @@ export default function HairDryerAdvertorial({
           {
             "@type": "WebPage",
             "@id":
-              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#webpage",
-            url: "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026",
-            name: "Best Hair Dryers UK (2026) | Top 5 Best Hair Dryer Reviews",
+              `https://www.trustpilotreview.shop${route}#webpage`,
+            url: `https://www.trustpilotreview.shop${route}`,
+            name: `Best Hair Dryers ${hairMarket.toUpperCase()} (2026) | Top 5 Best Hair Dryer Reviews`,
             isPartOf: {
               "@id": "https://www.trustpilotreview.shop/#website",
             },
-            inLanguage: "en-GB",
+            inLanguage: hairMarket === "us" ? "en-US" : "en-GB",
           },
           {
             "@type": "Product",
             "@id":
-              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#product-muuhu",
+              `https://www.trustpilotreview.shop${route}#product-muuhu`,
             name: "Muuhu AirPro 7-in-1 High-Speed Hair Dryer & Multi-Styler",
             image:
               "https://www.trustpilotreview.shop/img/hair/muuhu-product-1a-best-hair.webp",
@@ -1973,14 +2015,14 @@ export default function HairDryerAdvertorial({
             offers: {
               "@type": "Offer",
               url: muuhuUrl,
-              priceCurrency: "GBP",
-              price: "129.00",
+              priceCurrency: hairMarket === "us" ? "USD" : "GBP",
+              price: "149.00",
               priceValidUntil: "2027-12-31",
               itemCondition: "https://schema.org/NewCondition",
               availability: "https://schema.org/InStock",
               seller: {
                 "@type": "Organization",
-                name: "Muuhu UK",
+                name: `Muuhu ${hairMarket.toUpperCase()}`,
               },
             },
             aggregateRating: {
@@ -1994,8 +2036,8 @@ export default function HairDryerAdvertorial({
           {
             "@type": "ItemList",
             "@id":
-              "https://www.trustpilotreview.shop/best-hair-dryer-uk-2026#ranking",
-            name: "Top 5 Best Hair Dryers UK 2026",
+              `https://www.trustpilotreview.shop${route}#ranking`,
+            name: `Top 5 Best Hair Dryers ${hairMarket.toUpperCase()} 2026`,
             numberOfItems: 5,
             itemListOrder: "https://schema.org/ItemListOrderAscending",
             itemListElement: products.map((product) => ({
@@ -2009,7 +2051,8 @@ export default function HairDryerAdvertorial({
     : null;
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
+    <HairMarketContext.Provider value={hairMarket}>
+    <div lang={hairMarket === "us" ? "en-US" : "en-GB"} className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
       {hairDryerJsonLd ? (
         <script
           type="application/ld+json"
@@ -2019,7 +2062,7 @@ export default function HairDryerAdvertorial({
         />
       ) : null}
       <Script
-        src="/assets/muuhu-hair-dryer-exit-popup.js?v=20261220-01"
+        src="/assets/muuhu-hair-dryer-exit-popup.js?v=20261221-01"
         strategy="afterInteractive"
       />
 
@@ -2032,8 +2075,8 @@ export default function HairDryerAdvertorial({
               <MarketFlag market={market.flagKey} />
               <span>
                 {guide?.eyebrow
-                  ? `${guide.eyebrow} · UK 2026`
-                  : "United Kingdom - 2026"}
+                  ? `${hairCopy(guide.eyebrow, hairMarket)} · ${hairMarket.toUpperCase()} 2026`
+                  : `${hairMarket === "us" ? "United States" : "United Kingdom"} - 2026`}
               </span>
             </span>
           </h1>
@@ -2073,7 +2116,7 @@ export default function HairDryerAdvertorial({
               <div className="text-sm md:text-base text-slate-700 leading-relaxed mb-6">
                 {guide?.quickTake ? (
                   <p className="italic font-medium text-slate-800 mb-3 border-l-4 border-emerald-500 pl-4">
-                    &ldquo;{normalizeMuuhuPriceCopy(guide.quickTake)}&rdquo;
+                    &ldquo;{hairCopy(normalizeMuuhuPriceCopy(guide.quickTake), hairMarket)}&rdquo;
                   </p>
                 ) : null}
 
@@ -2083,9 +2126,9 @@ export default function HairDryerAdvertorial({
                     experience in the UK,{" "}
                     <strong className="text-slate-900">Amara Wright</strong>{" "}
                     reviewed this guide for{" "}
-                    <strong>{guide.cardTitle.toLowerCase()}</strong>, comparing{" "}
+                    <strong>{hairCopy(guide.cardTitle, hairMarket).toLowerCase()}</strong>, comparing{" "}
                     {activeCriteria.slice(0, 4).join(", ").toLowerCase()},
-                    current UK pricing and guarantee strength.
+                    current {hairMarket.toUpperCase()} pricing and guarantee strength.
                   </p>
                 ) : (
                   <p>
@@ -2095,7 +2138,7 @@ export default function HairDryerAdvertorial({
                     evaluated the leading hair dryers for 2026 across{" "}
                     <strong>240+ hours of comparative research</strong>. Her
                     conclusion was simple: fast drying shouldn&apos;t require
-                    extreme heat or a £300+ price tag. The best everyday dryer
+                    extreme heat or a {hairMoney(hairMarket, 300)}+ price tag. The best everyday dryer
                     pairs high-velocity airflow, intelligent heat control, ionic
                     frizz care, and useful styling attachments at a fair price.
                   </p>
@@ -2105,7 +2148,7 @@ export default function HairDryerAdvertorial({
               <hr className="border-slate-200 w-full mb-4" />
 
               <div className="text-xs md:text-sm italic text-slate-600 md:text-right">
-                * Evaluated across UK salon styling standards &amp; published
+                * Evaluated across salon styling standards &amp; published
                 specifications.
               </div>
             </div>
@@ -2119,7 +2162,7 @@ export default function HairDryerAdvertorial({
           <div className="prose prose-lg prose-slate w-full max-w-none mb-16 space-y-6">
             {guide.intro.map((paragraph, idx) => (
               <p key={idx} className="leading-relaxed">
-                {normalizeMuuhuPriceCopy(paragraph)}
+                {hairCopy(normalizeMuuhuPriceCopy(paragraph), hairMarket)}
               </p>
             ))}
           </div>
@@ -2146,7 +2189,7 @@ export default function HairDryerAdvertorial({
                   className="flex items-start gap-3 text-slate-800 text-base md:text-lg"
                 >
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-1" />
-                  <span>{normalizeMuuhuPriceCopy(bullet)}</span>
+                  <span>{hairCopy(normalizeMuuhuPriceCopy(bullet), hairMarket)}</span>
                 </li>
               ))}
             </ul>
@@ -2262,6 +2305,13 @@ export default function HairDryerAdvertorial({
 
         {/* Minimal policy + disclosure line (keeps Bing Ads policy links intact without bulky box) */}
         <footer className="border-t border-slate-200/80 pt-5 pb-4 text-center text-xs text-slate-400">
+          <nav aria-label="Hair dryer market" className="mb-3 flex items-center gap-2 text-sm text-slate-600">
+            {(["uk", "us"] as const).map((code) => (
+              <a key={code} href={hairMarketPath(route, code)} hrefLang={code === "us" ? "en-US" : "en-GB"} aria-current={code === hairMarket ? "page" : undefined} className={`rounded-full border px-3 py-1.5 ${code === hairMarket ? "border-emerald-700 bg-emerald-700 text-white" : "border-slate-300"}`}>
+                {code === "uk" ? "UK £" : "US $"}
+              </a>
+            ))}
+          </nav>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mb-2">
             <a href="/privacy" className="hover:text-slate-600 transition-colors">
               Privacy Policy
@@ -2319,5 +2369,6 @@ export default function HairDryerAdvertorial({
         </a>
       </div>
     </div>
+    </HairMarketContext.Provider>
   );
 }

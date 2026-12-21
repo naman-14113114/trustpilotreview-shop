@@ -1,7 +1,7 @@
 import "server-only";
 
 export type PageMarketContext = {
-  marketKey: "uk";
+  marketKey: "uk" | "us";
   updatedDate: string;
   rates: {
     GBP: 1;
@@ -31,4 +31,8 @@ export function getUkPageContext(): PageMarketContext {
       source: "fallback"
     }
   };
+}
+
+export function getUsPageContext(): PageMarketContext {
+  return { ...getUkPageContext(), marketKey: "us", updatedDate: new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "America/New_York" }).format(new Date()) };
 }
