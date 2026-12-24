@@ -164,7 +164,7 @@ const baseProducts: Product[] = [
     description: [
       "Our top pick is the Buudy 7 Colour LED Mask, a medical-grade device that outperforms the competition with a <strong>7-colour</strong> spectrum plus 830nm <strong>near-infrared</strong>. While most brands focus only on basic red light, Buudy uses targeted wavelengths to support everything from deep wrinkles and acne to inflammation, uneven tone, and overall skin recovery. This Health Canada Approved technology (with CE, FCC, and ROHS certifications) ensures professional-grade results for all skin types.",
       'A major advantage is the built-in <strong>neck coverage</strong>, a vital feature often missing from more expensive models. This allows you to treat "turkey neck" and sagging skin simultaneously. The <strong>cordless</strong>, rechargeable design features "Tap Technology" and <strong>Buudy AI</strong> guided sessions, making it simple to choose the right routine for your skin goals.',
-      "Trusted by over 16,000 customers with a <strong>4.9-star</strong> rating, this mask delivers visible improvements in as few as ten uses. Currently priced at £179 during their <strong>Holiday Sale</strong>, it offers the best value on the market, combining full-face and neck rejuvenation, advanced eye protection, and a <strong>90-day money-back</strong> guarantee for a safer, lower-risk trial.",
+      "Trusted by over 16,000 customers with a <strong>4.9-star</strong> rating, this mask delivers visible improvements in as few as ten uses. Currently priced at £179 during their <strong>Christmas Sale</strong>, it offers the best value on the market, combining full-face and neck rejuvenation, advanced eye protection, and a <strong>90-day money-back</strong> guarantee for a safer, lower-risk trial.",
     ],
     pros: [
       "Proven Results: Has an outstanding rating of 5/5 and 4.9 stars based on over 4,000 reviews and performed well in internal testing.",
@@ -532,7 +532,7 @@ function localizeProductCopy(
 
   if (productKey === "buudy") {
     if (text.startsWith("Trusted by over 16,000 customers")) {
-      return `Trusted by over 16,000 customers with a <strong>4.9-star</strong> rating, this mask delivers visible improvements in as few as ten uses. Currently priced at ${prices.buudy.price} during their <strong>Holiday Sale</strong>, it offers the best value on the market, combining full-face and neck rejuvenation, advanced eye protection, and a <strong>90-day money-back</strong> guarantee for a safer, lower-risk trial.`;
+      return `Trusted by over 16,000 customers with a <strong>4.9-star</strong> rating, this mask delivers visible improvements in as few as ten uses. Currently priced at ${prices.buudy.price} during their <strong>Christmas Sale</strong>, it offers the best value on the market, combining full-face and neck rejuvenation, advanced eye protection, and a <strong>90-day money-back</strong> guarantee for a safer, lower-risk trial.`;
     }
 
     if (text.startsWith("Cost-effective:")) {
@@ -1155,7 +1155,7 @@ function CompetitorComparisonTable({
                     {prod.rank === 1 && (
                       <div className="mt-1.5 flex justify-center">
                         <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2 sm:px-2.5 py-0.5 text-[8px] sm:text-[9px] md:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                          HOLIDAY SALE
+                          CHRISTMAS SALE
                         </span>
                       </div>
                     )}
@@ -1215,7 +1215,7 @@ function CompetitorComparisonTable({
                           </div>
                           {prod.rank === 1 && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2 py-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                              HOLIDAY SALE
+                              CHRISTMAS SALE
                             </span>
                           )}
                         </div>
@@ -1727,7 +1727,7 @@ export default function Home({
                         )}
                         {product.isWinner && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                            HOLIDAY SALE
+                            CHRISTMAS SALE
                           </span>
                         )}
                       </div>
@@ -1943,7 +1943,7 @@ export default function Home({
 
                         <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8">
                           While doing our research, we found that Buudy is
-                          currently running a <strong className="font-extrabold text-slate-900 bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">Holiday Sale</strong> where you can
+                          currently running a <strong className="font-extrabold text-slate-900 bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">Christmas Sale</strong> where you can
                           get these premium accessories bundled for free with
                           every mask purchase.
                         </p>
