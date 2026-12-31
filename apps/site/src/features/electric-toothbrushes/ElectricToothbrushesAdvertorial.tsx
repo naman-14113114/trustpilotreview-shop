@@ -4,7 +4,6 @@ import Image from "next/image";
 import Script from "next/script";
 import { motion } from "motion/react";
 import React, {
-  useEffect,
   useState,
   type MouseEvent,
   type ReactNode,
@@ -32,6 +31,8 @@ import {
   type ToothbrushMetric as Metric,
 } from "@/data/toothbrushes";
 
+import { getAdvertorialMarket } from "@/lib/advertorialMarkets";
+import { useMarketUpdatedDate } from "@/lib/useMarketUpdatedDate";
 import { type ToothbrushGuide } from "@/data/toothbrushGuides";
 
 const defaultEvaluationCriteria = [
@@ -64,23 +65,6 @@ type TrackingWindow = Window & {
     push: (...args: unknown[]) => unknown;
   };
 };
-
-function formatMarketDate(date: Date, market: "uk" | "us" | "au" = "uk") {
-  const timeZone =
-    market === "us"
-      ? "America/New_York"
-      : market === "au"
-      ? "Australia/Sydney"
-      : "Europe/London";
-  const locale =
-    market === "us" ? "en-US" : market === "au" ? "en-AU" : "en-GB";
-  return new Intl.DateTimeFormat(locale, {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone,
-  }).format(date);
-}
 
 function handleOutboundClick(
   event: MouseEvent<HTMLAnchorElement>,
@@ -1404,9 +1388,10 @@ export default function ElectricToothbrushesAdvertorial({
   guide,
   market = "uk",
 }: ElectricToothbrushesAdvertorialProps = {}) {
-  const [updatedDate, setUpdatedDate] = useState(() =>
-    formatMarketDate(new Date(), market),
-  );
+  const marketConfig = getAdvertorialMarket(market);
+  const fallbackUpdatedDate =
+    market === "us" ? "December 31, 2026" : "31 December 2026";
+  const updatedDate = useMarketUpdatedDate(marketConfig, fallbackUpdatedDate);
   const [loadingTarget, setLoadingTarget] = useState<string | null>(null);
   const mirooooTargetUrl =
     market === "au"
@@ -1423,10 +1408,6 @@ export default function ElectricToothbrushesAdvertorial({
       : market === "au"
       ? toothbrushProductsAU
       : toothbrushProducts;
-
-  useEffect(() => {
-    setUpdatedDate(formatMarketDate(new Date(), market));
-  }, [market]);
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">

@@ -12642,3 +12642,52 @@ ext/image unconfigured host 500 error that was crashing the page.
 - Added the US routes to the production sitemap. US route slugs: /best-hair-dryer-us-2026, /best-hair-dryer-in-us-2026, /best-hair-dryer-curly-hair-us-2026, /best-hair-dryer-fine-hair-us-2026, /best-hair-dryer-thick-hair-us-2026, /best-hair-dryer-frizzy-hair-us-2026, /best-hair-dryer-straight-hair-us-2026, /best-hair-dryer-damaged-hair-us-2026, /best-dyson-supersonic-nural-alternative-us-2026, /best-shark-speedstyle-pro-alternative-us-2026, /muuhu-vs-dyson-supersonic-nural-us, /muuhu-vs-shark-speedstyle-pro-us, /muuhu-vs-ghd-helios-us, /dyson-vs-shark-vs-muuhu-us.
 - Verified both sets of built HTML (28 per repository) for card count 5/3/2, pricing, gift values, absence of stale Muuhu offer prices, region flags, canonical, hreflang and all Muuhu CTA/gift destinations. Next production builds passed. Browser checks on 1440x900 and 390x844 showed correct market heading and emerald theme, no horizontal overflow or broken visible images; UK/US footer navigation worked. TrustpilotReview typecheck/lint/parity and Best Product Verdict typecheck ran successfully. Browser recorded existing third-party Clarity UET error and localhost-only Tawk CORS warning; the market interactions worked and integrations were protected. No customer data or real checkout used.
 - Corrected the US Cloud Nine delivery comparison boolean during final review and rebuilt. Publication authorized after verification. Commit/push and public deployment results recorded in the workspace context after completion. No unrelated branches or PRs created.
+
+
+## 2026-12-31 — Fixed Frozen Daily `Last updated` Date Across All 42 Electric Toothbrush Pages (UK, US & AU)
+
+- **Date / Time**: 2026-12-31T13:12:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop` / `https://trustpilotreview-shop-six.vercel.app`)
+- **User Intent & Protected Scope**:
+  - Request: `"update your memory take pull then do below changes in this repo / what ishappening on brush US pages why date is not updating daily as happeing in UK, according to US timeline fix this on all brush pages and in AU too check locally and push clean code on github"` (with attached screenshot of `trustpilotreview-shop-six.vercel.app/best-electric-toothbrush-us-2026` showing `Last updated – December 25, 2026`).
+  - Protected Scope: Strictly confined to electric toothbrush pages via `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (all 42 brush routes: 14 UK, 14 US, 14 AU). Zero edits to LED mask pages, hair dryer pages, grounding sheets, pillows, water flossers, hearing aids, `useMarketUpdatedDate.ts`, `advertorialMarkets.ts`, outbound links, tracking scripts, pricing, layout, or any outside repository.
+- **Starting & Synchronized Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - Starting HEAD: `891bc2c` (`feat(hair-dryers): add US market pages and update Muuhu offers`), clean worktree, 2 commits behind `origin/main` (`36f8349`).
+  - Pulled via `git pull --ff-only origin main` -> fast-forwarded `891bc2c..36f8349` (incoming commits `d8eb9da` and `36f8349` were mask-only sale copy updates by Naman).
+- **Root Cause Found (Live Browser & SSR Audit)**:
+  - Checked live `https://trustpilotreview-shop-six.vercel.app/` across 4 URLs in headless Chromium (`browser` subagent `36496a44-0860-45a5-a476-31f611c221a2`):
+    - `/best-electric-toothbrush-us-2026`: SSR `December 25, 2026` -> **stayed stuck** at `December 25, 2026` after hydration.
+    - `/best-electric-toothbrush-uk-2026`: SSR `26 December 2026` -> **stayed stuck** at `26 December 2026` after hydration.
+    - `/best-electric-toothbrush-au-2026`: SSR `26 December 2026` -> **stayed stuck** at `26 December 2026` after hydration.
+    - `/best-led-face-mask-uk-2026`: SSR `26 December 2026` -> **updated cleanly** to `31 December 2026` after hydration.
+  - Root cause in `ElectricToothbrushesAdvertorial.tsx`: `useState(() => formatMarketDate(new Date(), market))` evaluated `new Date()` during client initial render. Because SSR baked in the Dec 25/26 build date (from commit `36f8349` at `2026-12-26 10:04 IST` = `2026-12-25 23:34 EST`) and `<span suppressHydrationWarning>{updatedDate}</span>` prevented React from patching the mismatched text node on hydration, the subsequent `useEffect` calling `setUpdatedDate(formatMarketDate(new Date(), market))` saw `Object.is(today, today) === true`, bailed out, and left the stale SSR date frozen forever on all UK, US, and AU brush pages.
+  - By contrast, `useMarketUpdatedDate.ts` (used by `BestLedFaceMaskAdvertorial.tsx`, `MaskAdvertorialCommon.tsx`, and `HairDryerAdvertorial.tsx`) initializes `useState(fallbackDate)` with a stable fallback matching SSR, then updates inside `useEffect` to `new Date()` in the market timezone (`America/New_York` for US, `Europe/London` for UK, `Australia/Sydney` for AU).
+- **Changed Files**:
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+    - Removed unused `useEffect` import and local `formatMarketDate` helper.
+    - Imported `getAdvertorialMarket` (`@/lib/advertorialMarkets`) and `useMarketUpdatedDate` (`@/lib/useMarketUpdatedDate`).
+    - Replaced `useState(() => formatMarketDate(new Date(), market))` + `useEffect` with `useMarketUpdatedDate(marketConfig, fallbackUpdatedDate)` using deterministic `fallbackUpdatedDate = market === "us" ? "December 31, 2026" : "31 December 2026"`.
+    - Confirmed all 42 brush `page.tsx` routes pass the correct `market` prop (`"us"`, `"au"`, or default `"uk"`).
+- **Out-of-Scope Same-Pattern Findings (Not Edited)**:
+  - Noted same `useState(() => ...)` pattern in `GroundingSheetsInUsAdvertorial.tsx:1030`, `HearingAidsAdvertorial.tsx:1107`, `PillowsAdvertorial.tsx:691`, and `WaterFlossersAdvertorial.tsx:919`, plus static JSON-LD `dateModified` fields in the 3 main brush `page.tsx` files (`2026-09-08` UK, `2026-11-27` US/AU). Left untouched per scope lock.
+- **Verification Executed**:
+  - Node `Intl.DateTimeFormat` timezone rollover check:
+    - `2026-12-31T07:38:00Z` -> US `December 31, 2026`, UK `31 December 2026`, AU `31 December 2026`
+    - `2026-12-31T14:00:00Z` -> US `December 31, 2026`, UK `31 December 2026`, AU `1 January 2027`
+    - `2027-01-01T00:30:00Z` -> US `December 31, 2026`, UK `1 January 2027`, AU `1 January 2027`
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (130/130 static pages generated cleanly).
+  - Built HTML audit across all 42 brush HTML files in `apps/site/.next/server/app/`: `42/42` matched expected date format (`December 31, 2026` US, `31 December 2026` UK/AU), `mismatches=0`.
+  - Local Next.js server (`http://localhost:3045`) verified via `browser` subagent (`56680a64-cdfe-4947-b073-737d496b2c55`):
+    - `/best-electric-toothbrush-us-2026` (desktop `1440x900` & mobile `390x844`): HTTP `200`, `Last updated – December 31, 2026`, 0 console/hydration errors, 0 horizontal overflow.
+    - `/best-electric-toothbrush-au-2026` (desktop `1440x900` & mobile `390x844`): HTTP `200`, `Last updated – 31 December 2026`, 0 console/hydration errors, 0 horizontal overflow.
+    - `/best-electric-toothbrush-uk-2026` (desktop `1440x900`): HTTP `200`, `Last updated – 31 December 2026`, 0 console/hydration errors, 0 horizontal overflow.
+    - `/miroooo-vs-oral-b-io6-us` (desktop `1440x900`): HTTP `200`, `Last updated – December 31, 2026`, 0 console/hydration errors, 0 horizontal overflow.
+    - `/miroooo-vs-suri-au` (desktop `1440x900`): HTTP `200`, `Last updated – 31 December 2026`, 0 console/hydration errors, 0 horizontal overflow.
+    - Local server stopped cleanly after verification.
+  - `snyk_code_scan`: Not available in the active MCP toolset (noted transparently).
+- **Commit & Push Status**:
+  - Staging and pushing clean 2-file changeset (`apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) to `origin/main` per explicit user instruction.
