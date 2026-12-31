@@ -12753,3 +12753,42 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `snyk_code_scan`: Not available in the active MCP toolset.
 - **Commit & Push Status**:
   - Staging and pushing the clean 2-file changeset (`ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) to `origin/main` per explicit user instruction.
+
+
+## 2026-12-31 (Follow-up 3) — Full US Brush Currency/Price Localization, SURI Pro 2.0 `$119.99`, and Removal of SURI Base-Price Con (All 14 US Pages, Local Only)
+
+- **Date / Time**: 2026-12-31T14:16:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"if we changing country then your price and currency must change in data too not only in product price and no need ot write that base price expensive cons and chnage suri price to 119.99. do this on all brush pages of US only adn chekc weather u changes currency in side data like pros cons, etc. according to country and see the price of that competitor first beofre changing currency in that country"` (with screenshot of `/best-electric-toothbrush-us-2026` showing SURI Pro 2.0 `$95` with UK `£14.99` and `Expensive £85 Base Price` cons).
+  - Protected Scope: Strictly **all 14 US brush pages only**. Zero edits to UK or AU brush pages, mask pages, hair dryer pages, other product families, or outside repositories. Held locally without commit/push per Rule 4 (no publish request in this turn).
+- **Starting & Ending Git State**:
+  - Branch: `main` at `01e999a` matching `origin/main` (`0/0` before edits).
+  - Ending: Modified locally across 3 source files + `CONTEXT.md`. Zero commits, pushes, branches, PRs, or deployments performed.
+- **Verified Live US Retail & Refill Prices**:
+  - **Miroooo X2 (US, `miroooo.us`):** `$89` (`$178` compare-at), 2-pack replacement heads `$13` (`~$6.50/head`).
+  - **Oral-B iO Series 6 (US):** `$149.99` (iO heads: ~$12–$15/head in 2-packs, ~$7.50/head in 6-packs -> `$8–$15/head`, `$32–$60/year`).
+  - **Philips Sonicare DiamondClean 9000 (US):** `$199.99` (typical MSRP `$179.99–$229.99`, bundles `$250+`; C3 heads: `$10–$12/head`).
+  - **SURI Pro 2.0 (US, `trysuri.com`):** `$119.99` (owner-confirmed + live), 3-pack plant-based heads `$18.99` one-time, free US prepaid mail-back recycling.
+  - **Oral-B iO3 (US):** `$79.99` (MSRP `$89.99`), iO heads: `$8–$15/head`, `$32–$60/year`.
+- **Root Cause Found**:
+  - `toothbrushProductsUS` spread `...toothbrushProducts[1/2/3/4]`, inheriting UK `pros`, `cons`, and `sourceLinks` containing `£` prices and `free UK` wording.
+  - `toothbrushGuidesUS.ts`'s `transformUS()` only replaced a few tokens (leaving `£129.99`, `£149`, `£14.99`, `£85`, `£75`, `£160`, `£349`, `£8–£12`, `RRP`, `£32–£48/year`, `~£3/head`, and producing `$10–£12` / `RRP $200` double-transform bugs).
+- **Changed Files**:
+  1. `apps/site/src/data/toothbrushes.ts` (`toothbrushProductsUS` ranks 2, 3, 4, 5):
+     - Added US-native `sourceLinks` (`* US Store`), `cons`, `pros` (SURI), and updated `review` copy with verified US USD figures.
+     - Set SURI Pro 2.0 US price to `$119.99`, refill con to `$18.99 for 3 Heads`, recycling pro to `free US prepaid mail-back recycling`, and **removed** the `Expensive ... Base Price` con.
+  2. `apps/site/src/data/toothbrushGuidesUS.ts`:
+     - Rewrote `transformUS()` with longest-match-first rules covering all `£` competitor/refill prices, `RRP -> MSRP`, `free UK prepaid -> free US prepaid`, accurate US savings math (`over $110 upfront savings` vs Philips `$199.99 - $89`; `"just $9 more"` vs Oral-B iO3 `$79.99`), and `~$6.50/head` for Miroooo US heads.
+  3. `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+     - Updated `TOP_5_COMPARISON_PRODUCTS_US` Rank 4 (`SURI Pro 2.0`): `$95 -> $119.99`.
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): all passed (`0` errors).
+  - Strict audit across all **14/14** built US brush HTML files: `pounds=0`, `freeUk=0`, `rrp=0`, `suri95=0`, `baseCon=0`, `$119.99` present on every page (`failures=0`).
+  - Browser QA (`26470edf-e954-4291-a8d5-a9904722d33a`) on `http://localhost:3048` (desktop `1440x900`) verified `/best-electric-toothbrush-us-2026`, `/miroooo-vs-suri-us`, `/miroooo-vs-oral-b-io3-us`, and `/best-electric-toothbrush-uk-2026` (regression: UK SURI still `£85`, `£14.99 for 2 Heads`, `Expensive £85 Base Price` untouched), with `0` console errors.
+  - Note: AU main brush HTML (`best-electric-toothbrush-au-2026`) still has the same inherited `£` leaks in pros/cons (untouched per strict US-only instruction).
+  - `snyk_code_scan`: Not available in the active MCP toolset.
+- **Commit & Push Status**:
+  - Local working tree only (`01e999a` remains `HEAD` and `origin/main`). Awaiting explicit user confirmation to push to GitHub (and whether to localize AU pros/cons similarly).
+
+- **Follow-up Publish (`2026-12-31T14:19:00+05:30`)**: User confirmed `"yes push clean code on github"`. Staging and pushing the clean 4-file changeset (`toothbrushes.ts`, `toothbrushGuidesUS.ts`, `ElectricToothbrushesAdvertorial.tsx`, and `CONTEXT.md`) to `origin/main`.

@@ -1060,7 +1060,7 @@ const TOP_5_COMPARISON_PRODUCTS_US: ComparisonTableProduct[] = [
     name: "SURI Pro 2.0",
     shortName: "SURI Pro 2.0",
     image: "/img/toothbrushes/suri-sonic-comparison.png",
-    price: "$95",
+    price: "$119.99",
     rating: 3.6,
     weight: "~85g",
     batteryLife: "34 Days",
