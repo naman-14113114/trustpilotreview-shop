@@ -621,14 +621,58 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
   {
     ...toothbrushProducts[1],
     price: "$249",
+    sourceLinks: [
+      {
+        label: "Oral-B iO6 product page",
+        href: "https://amzn.to/4wLZUyf",
+      },
+      {
+        label: "Oral-B Australia Store",
+        href: "https://amzn.to/4wLZUyf",
+      },
+    ],
+    cons: [
+      "Very Noisy Operation (~64dB+): Mechanical oscillating gearbox generates a loud motor whine exceeding 64dB that vibrates through teeth and jawbone.",
+      "Clunky Bluetooth App Sync: The Oral-B smartphone app frequently disconnects mid-brush and noticeably increases handle battery drain.",
+      "No Wall-Mounted Storage: Ships without any wall-mounted bathroom dock or magnetic cradle, forcing countertop placement.",
+      "Standard 2-Year Limited Warranty: Covered by only a 2-year limited manufacturer warranty, trailing Miroooo Brush X2's 3-year comprehensive warranty.",
+      "Short 14-Day Battery Life: Requires recharging every two weeks, falling well behind modern 90-day standards set by Miroooo Brush X2.",
+      "Heavy Plastic Handle (~140g): Substantially heavier and bulkier in hand than lightweight aluminium brushes.",
+      "Expensive Refills ($10–$20/head): High ongoing replacement head prices create costly long-term maintenance.",
+      "Poor Durability: Polycarbonate plastic body and rubber seams degrade and trap grime over time, lacking the lasting build quality of metal brushes.",
+      "Standard 30-Day Trial: Lacks extended 90-day risk-free home trial protection.",
+      "High $249 Upfront Price: At $249 upfront plus high refill costs, it represents a substantial long-term investment.",
+    ],
     review: [
       "The Oral-B iO Series 6 earns our runner-up position for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
-      "Where it falls behind Miroooo Brush X2 is everyday ergonomics, sound, and ongoing cost. The 14-day battery life requires frequent recharges, the motor runs noticeably loud (>64dB), the plastic handle is heavy (140g), it lacks wall-mounted storage, offers only a 2-year warranty, and the $249 upfront price combined with high recurring cost of iO replacement heads ($12–$16 per head) makes ownership over two years considerably more expensive.",
+      "Where it falls behind Miroooo Brush X2 is everyday ergonomics, sound, and ongoing cost. The 14-day battery life requires frequent recharges, the motor runs noticeably loud (>64dB), the plastic handle is heavy (140g), it lacks wall-mounted storage, offers only a 2-year warranty, and the $249 upfront price combined with high recurring cost of iO replacement heads ($10–$20 per head) makes ownership over two years considerably more expensive.",
     ],
   },
   {
     ...toothbrushProducts[2],
     price: "$299",
+    sourceLinks: [
+      {
+        label: "Philips Sonicare product page",
+        href: "https://amzn.to/4hQE7BS",
+      },
+      {
+        label: "Philips Australia Store",
+        href: "https://amzn.to/4hQE7BS",
+      },
+    ],
+    cons: [
+      "High-Pitched Sonic Buzz Noise (~56–60dB): High-frequency sonic vibrations generate an irritating high-pitched humming and buzz in the ear during use.",
+      "Frustrating App Connectivity: The Sonicare mobile app suffers from frequent Bluetooth dropouts, sync delays, and lacks seamless real-time guidance.",
+      "No Wall-Mounted Storage Dock: Does not include any space-saving wall-mounted bathroom dock, requiring a bulky glass charging cup that clutters sink counters.",
+      "Standard 2-Year Limited Warranty: Philips provides only a standard 2-year limited warranty, falling short of Miroooo Brush X2's 3-year comprehensive coverage.",
+      "Exorbitant $299+ Upfront Price: At $299 (and more for dual-handle packs), it is the most expensive electric toothbrush in this comparison.",
+      "Short 14-Day Battery Life: Requires bi-weekly charging, far shorter than Miroooo Brush X2's 90-day cobalt cell endurance.",
+      "Heavy Composite Handle (~135g): More than 2.6x the weight of Miroooo Brush X2's 51g featherlight aerospace aluminium body.",
+      "Poor Durability & Shaft Loosening: Composite plastic casing and internal vibrating shaft are prone to seal wear and motor rattle over time, reducing working lifespan compared to unibody metal.",
+      "Costly Refills ($12–$18/head): Official Sonicare replacement heads cost upwards of $12 to $18 per head in Australia.",
+      "Standard 28-Day Return Window: Minimal return period with no extended 90-day trial.",
+    ],
     review: [
       "Philips Sonicare DiamondClean 9000 is well known for its luxury bathroom presentation and iconic charging glass. Its sleek finish and smart brush sync tracking offer an attractive high-end feel for countertops.",
       "However, the value equation is difficult to justify for most Australian buyers. The $299 purchase price is steep, the handle is heavy (135g), it lacks wall-mounted dock storage, comes with only a 2-year warranty, produces high-pitched sonic buzz, and the 14-day battery life feels dated compared to modern 90-day cobalt battery endurance. If luxury countertop aesthetics are your sole priority, it's a solid performer—otherwise, Miroooo Brush X2 offers superior lightweight comfort, battery life, and long-term value at $137.",
@@ -637,17 +681,69 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
   {
     ...toothbrushProducts[3],
     price: "$150",
+    sourceLinks: [
+      {
+        label: "SURI Pro 2.0 product page",
+        href: "https://amzn.to/4wRV2YF",
+      },
+      {
+        label: "SURI Australia Store",
+        href: "https://amzn.to/4wRV2YF",
+      },
+    ],
+    pros: [
+      "Plant-Based Heads: Heads crafted from cornstarch with castor oil bristles; free prepaid mail-back recycling scheme included.",
+      "Compact Minimalist Design: Slim Scandinavian-inspired profile designed for portable everyday handling.",
+      "Touchsense™ Pressure Sensor: Built-in haptic pressure sensor alerts users when pressing too firmly against gums.",
+      "Slim Aesthetic: Minimalist Scandinavian-style handle with magnetic USB-C charging.",
+    ],
+    cons: [
+      "Noticeable Motor Buzz Noise (~54dB): High-frequency sonic buzzing is noticeably audible compared to Miroooo Brush X2's whisper-quiet <45dB acoustic motor.",
+      "Zero Smart App Connectivity: Lacks Bluetooth tracking, coverage mapping, or real-time mobile app coaching to identify missed brushing zones.",
+      "Mould-Prone Magnetic Mirror Mount: While it includes a magnetic mirror mount, toothpaste slurry and humidity easily trap behind it, creating stubborn black mould.",
+      "Short 1-Year Limited Warranty: Backed by only a 1-year limited warranty, compared to Miroooo Brush X2's 3-year comprehensive warranty.",
+      "Heavier in Hand (~85g): Noticeably heavier and bulkier than Miroooo Brush X2's 51g featherlight aerospace aluminium unibody.",
+      "Extortionate Refill Costs ($40–$45 for 3 Heads): Proprietary plant-based replacement heads cost around $40–$45 per 3-pack via Australian import channels, adding to ongoing yearly maintenance expenses.",
+      "Poor 34-Day Battery Life: Delivers only 34 days of runtime on a full charge—requiring frequent recharges compared to Miroooo Brush X2's industry-leading 90+ day cobalt battery endurance.",
+      "Cornstarch Head Cracking & Loosening: Fragile plant-based brush head stems frequently develop hairline cracks or loosen on the vibrating motor shaft under moisture, reducing cleaning power.",
+      "Poor Durability: Modular multi-piece joints and fragile plant-based head attachments compromise long-term daily reliability.",
+      "Limited 2 Cleaning Modes: Only offers Everyday Clean and Polish at 33k VPM, lacking sensitive speed adjustments.",
+      "Short 30-Day Return Trial: No extended 90-day risk-free home testing window, unlike Miroooo's generous guarantee.",
+    ],
     review: [
       "The SURI Pro 2.0 continues SURI's eco-conscious mission with recyclable cornstarch heads, castor-oil bristles, an aluminium alloy chassis, and an integrated Touchsense™ pressure sensor, selling as a standalone brush for $150.",
-      "While its sustainability focus is commendable, everyday ownership reveals persistent trade-offs. The $150 base box includes zero extra heads or travel case, the battery delivers a mediocre 34 days per charge, the motor buzz is noticeable (~54dB), the warranty is limited to just 1 year, the plant-based cornstarch heads are prone to micro-cracking and loosening under moisture, the magnetic mirror mount easily gathers black mould, and proprietary refill packs remain expensive. Without companion app coaching, only 2 cleaning modes, a heavier 85g handle, and a standard 30-day return policy, SURI Pro 2.0 remains a high-priced eco alternative that trails Miroooo Brush X2 in performance and long-term convenience.",
+      "While its sustainability focus is commendable, everyday ownership reveals persistent trade-offs. The $150 base box includes zero extra heads or travel case, the battery delivers a mediocre 34 days per charge, the motor buzz is noticeable (~54dB), the warranty is limited to just 1 year, the plant-based cornstarch heads are prone to micro-cracking and loosening under moisture, the magnetic mirror mount easily gathers black mould, and proprietary refill packs remain expensive ($40–$45 for 3 heads). Without companion app coaching, only 2 cleaning modes, a heavier 85g handle, and a standard 30-day return policy, SURI Pro 2.0 remains a high-priced eco alternative that trails Miroooo Brush X2 in performance and long-term convenience.",
     ],
   },
   {
     ...toothbrushProducts[4],
     price: "$119",
+    sourceLinks: [
+      {
+        label: "Oral-B iO3 product page",
+        href: "https://amzn.to/4x7VTo5",
+      },
+      {
+        label: "Oral-B Australia Store",
+        href: "https://amzn.to/4x7VTo5",
+      },
+    ],
+    cons: [
+      "Loud Motor Noise (~64dB): Mechanical oscillating motor produces a loud 64dB whine and vibration that resonates through the jaw, far louder than Miroooo Brush X2's <45dB whisper-quiet operation.",
+      "No Smart App Connectivity: Hardware is completely stripped of Bluetooth and mobile app coaching, offering zero tracking or guidance for missed brushing zones.",
+      "No Wall-Mounted Stand: Ships without any wall-mounted storage dock or magnetic cradle, forcing the handle to sit on damp, bacteria-prone bathroom countertops.",
+      "Short 2-Year Limited Warranty: Backed by only a basic 2-year manufacturer warranty, falling behind Miroooo Brush X2's 3-year comprehensive warranty coverage.",
+      "Stripped-Down Feature Set: At $119 (RRP $199.99) for a basic plastic handle with no OLED display or Bluetooth, it lacks the smart features and included accessories of the $137 aluminium Miroooo Brush X2.",
+      "No Interactive OLED Display Screen: Completely lacks the real-time visual timer screen, battery percentage display, and mode icons found on higher iO models like the iO6.",
+      "Dated 14-Day Battery Life: Requires recharging every two weeks on a sluggish 16-hour charge, falling far behind modern 90-day standards.",
+      "Extortionate iO Refill Costs ($10–$20/head): Incompatible with standard Oral-B heads, creating a costly $40–$80/year ongoing maintenance trap.",
+      "Heavy Plastic Chassis (~136g): Bulky polycarbonate handle is more than 2.6x heavier than featherlight aluminium brushes, increasing wrist fatigue.",
+      "Poor Durability: Bulky plastic housing and rubber buttons easily scuff, collect mildew, and degrade far faster than solid aluminium brushes.",
+      "Standard 30-Day Terms: Ships with only a single brush head, backed by standard 30-day corporate return terms with no extended risk-free home trial.",
+    ],
     review: [
-      "The Oral-B iO3 serves as an accessible $119 entry point to Oral-B's magnetic micro-vibration system. Featuring the classic round brush head, a 360-degree smart pressure ring that glows green for optimal brushing and red for excess force, 3 cleaning modes, and a hard travel case, it delivers a capable mechanical clean.",
-      "However, in stripping down the brush, Oral-B removed the defining smart features of the iO line. The iO3 has no interactive OLED screen, no Bluetooth app coaching for missed zones, no wall-mounted dock, only a standard 2-year warranty, a dated 14-day battery that demands a sluggish 16-hour charge cycle, and locks owners into extortionate refill heads. At $119 with a loud 64dB motor, heavy 136g plastic body, no display, and only a 30-day return window, it delivers substantially less daily convenience compared to the premium aluminium Miroooo Brush X2 ($137).",
+      "The Oral-B iO3 serves as an accessible $119 entry point (RRP $199.99) to Oral-B's magnetic micro-vibration system. Featuring the classic round brush head, a 360-degree smart pressure ring that glows green for optimal brushing and red for excess force, 3 cleaning modes, and a hard travel case, it delivers a capable mechanical clean.",
+      "However, in stripping down the brush, Oral-B removed the defining smart features of the iO line. The iO3 has no interactive OLED screen, no Bluetooth app coaching for missed zones, no wall-mounted dock, only a standard 2-year warranty, a dated 14-day battery that demands a sluggish 16-hour charge cycle, and locks owners into extortionate $10–$20 iO refill heads. At $119 with a loud 64dB motor, heavy 136g plastic body, no display, and only a 30-day return window, it delivers substantially less daily convenience compared to the premium aluminium Miroooo Brush X2 ($137).",
     ],
   },
 ];

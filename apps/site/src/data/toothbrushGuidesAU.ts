@@ -63,18 +63,61 @@ export const MIROOOO_GIFT_BUNDLE_AU = MIROOOO_PACKAGE_CONTENTS_AU;
 function transformAU(text: string): string {
   if (!text) return text;
   return text
+    // Specific multi-token phrases & accurate AU math FIRST
+    .replace(
+      /Miroooo Brush X2 saves £6 upfront while including complete premium accessories whereas Oral-B provides only 1 head\./g,
+      "For just $18 more, Miroooo Brush X2 includes a Luxury Travel Case, Wall-Mounted Storage & Free Brush Heads whereas Oral-B provides only 1 head.",
+    )
+    .replace(
+      /costs less upfront than the £75 iO3/g,
+      "costs just $18 more upfront than the $119 iO3",
+    )
+    .replace(
+      /For less than the £75 entry model, Miroooo Brush X2 \(£69\)/g,
+      "For just $18 more than the $119 entry model, Miroooo Brush X2 ($137)",
+    )
+    .replace(/over £150 in upfront savings/g, "over $160 in upfront savings")
+    .replace(/saves over £150 upfront/g, "saves over $160 upfront")
+    .replace(/£14\.99 per 2-pack/g, "$40–$45 per 3-pack")
+    .replace(/£14\.99 for 2 heads/g, "$40–$45 for 3 heads")
+    .replace(/£8–£12 per iO replacement head \(£32–£48\/year\)/g, "$10–$20 per iO replacement head ($40–$80/year)")
+    .replace(/£8–£12/g, "$10–$20")
+    .replace(/£8 – £12/g, "$10 – $20")
+    .replace(/£8 to £12/g, "$10 to $20")
+    .replace(/£9–£12/g, "$12–$18")
+    .replace(/£32–£48\/year/g, "$40–$80/year")
+    .replace(/up to £48 per year/g, "up to $80 per year")
+    .replace(/£30 to £50 every year/g, "$40 to $80 every year")
+    .replace(/~£3\/head/g, "~$9.50/head")
+    .replace(/£10\/head/g, "$10–$20/head")
+    .replace(/£85 – £149\.99/g, "$150 – $299")
+    .replace(/£85 to £149 base price with £20–£40 add-on accessories/g, "$150 to $299 base price with $35–$75 add-on accessories")
+    .replace(/£20–£40 add-on/g, "$35–$75 add-on")
+    .replace(/£20\+ add-on/g, "$35+ add-on")
+    .replace(/RRP £349/g, "RRP $399+")
+    .replace(/RRP £160/g, "RRP $199.99")
+    // Individual prices
     .replace(/£69/g, "$137")
     .replace(/£139/g, "$274")
+    .replace(/£189\.99/g, "$299")
+    .replace(/£199\.99/g, "$299")
+    .replace(/£149\.99/g, "$299")
+    .replace(/£149\+/g, "$299+")
+    .replace(/£149/g, "$299")
+    .replace(/£150\+/g, "$299+")
+    .replace(/£129\.99/g, "$249")
+    .replace(/£119\.99/g, "$249")
+    .replace(/£95/g, "$150")
+    .replace(/£85/g, "$150")
+    .replace(/£79\.99/g, "$119")
+    .replace(/£75/g, "$119")
     .replace(/£35/g, "$69")
     .replace(/£16/g, "$30")
     .replace(/£10/g, "$20")
     .replace(/£9(?!\d)/g, "$19")
-    .replace(/£189\.99/g, "$299")
-    .replace(/£199\.99/g, "$299")
-    .replace(/£149\.99/g, "$249")
-    .replace(/£119\.99/g, "$249")
-    .replace(/£95/g, "$150")
-    .replace(/£79\.99/g, "$119")
+    // Regional terminology
+    .replace(/\bprepaid UK mail-back\b/g, "prepaid mail-back")
+    .replace(/\bfree UK prepaid\b/g, "free prepaid")
     .replace(/\bUK\b/g, "AU")
     .replace(/\bBritish\b/g, "Australian")
     .replace(/\bNHS\b/g, "ADA")

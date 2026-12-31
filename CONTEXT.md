@@ -12792,3 +12792,28 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Local working tree only (`01e999a` remains `HEAD` and `origin/main`). Awaiting explicit user confirmation to push to GitHub (and whether to localize AU pros/cons similarly).
 
 - **Follow-up Publish (`2026-12-31T14:19:00+05:30`)**: User confirmed `"yes push clean code on github"`. Staging and pushing the clean 4-file changeset (`toothbrushes.ts`, `toothbrushGuidesUS.ts`, `ElectricToothbrushesAdvertorial.tsx`, and `CONTEXT.md`) to `origin/main`.
+
+
+## 2026-12-31 (Follow-up 4) — Full AU Brush Currency/Price Localization, Removal of SURI Base-Price Con, and Push of US + AU Fixes to GitHub
+
+- **Date / Time**: 2026-12-31T14:24:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"yes do it in AU too and then push clean code on github"`
+  - Protected Scope: Strictly **all 14 AU brush pages** (plus pushing the already-verified 14 US brush page fixes). Zero edits to UK brush pages (`£69`/`£139`, SURI `£85`, `Expensive £85 Base Price` untouched), mask pages, hair dryer pages, other product families, or outside repositories.
+- **Verified Live Australian (AUD) Retail & Refill Prices**:
+  - **Miroooo X2 (AU, `trymiroooo.com?market=au`):** `$137` (`$274` compare-at), 2-pack replacement heads `A$19` (`~$9.50/head`).
+  - **Oral-B iO Series 6 (AU):** `$249` card price; Chemist Warehouse AU iO heads (`$19.97`–`$39.95` 2-pack, `$37.47`–`$74.95` 4-pack -> `$10–$20/head`, `$40–$80/year`).
+  - **Philips Sonicare DiamondClean 9000 (AU):** `$299` card price; BrushSync heads (`~$25–$35` 2-pack, `~$45–$60` 4-pack -> `$12–$18/head`).
+  - **SURI Pro 2.0 (AU):** `$150` card price (kept); 3-pack plant-based heads `~$40–$45 AUD` via AU import channels; prepaid mail-back recycling scheme.
+  - **Oral-B iO3 (AU):** `$119` card price (RRP `$199.99`); iO heads `$10–$20/head`, `$40–$80/year`.
+- **Changed Files (AU Addition)**:
+  1. `apps/site/src/data/toothbrushes.ts` (`toothbrushProductsAU` ranks 2, 3, 4, 5): AU-native `sourceLinks` (`* Australia Store`), `cons`, `pros` (SURI), and `review` copy in AUD; removed SURI `Expensive ... Base Price` con.
+  2. `apps/site/src/data/toothbrushGuidesAU.ts`: Rewrote `transformAU()` longest-match-first covering all `£` competitor/refill prices, `free UK prepaid`/`prepaid UK` -> `free prepaid`/`prepaid`, accurate AU savings math (`over $160 upfront savings` vs Philips `$299 - $137`; `"for just $18 more"` vs Oral-B iO3 `$119`), `~$9.50/head` for Miroooo AU heads, and `RRP $199.99` for Oral-B iO3.
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): all passed (`0` errors).
+  - Strict **42/42** brush HTML audit (14 US + 14 AU + 14 UK): `failures=0` (`0` `£`, `0` `free UK`/`prepaid UK`, `0` `Expensive ... Base Price` across all 28 US & AU pages; UK `£69`/`£85` intact).
+  - Browser QA (`73c9201e-cb97-4285-8992-312a60ee7076`) on `http://localhost:3049` (desktop `1440x900`) verified `/best-electric-toothbrush-au-2026`, `/miroooo-vs-suri-au`, and `/miroooo-vs-oral-b-io3-au` (`0` `£` in text and HTML, `0` console errors, exact AUD prices/refills/`just $18 more`).
+  - `snyk_code_scan`: Not available in the active MCP toolset.
+- **Commit & Push Status**:
+  - Staging and pushing the clean 5-file US + AU changeset (`toothbrushes.ts`, `toothbrushGuidesUS.ts`, `toothbrushGuidesAU.ts`, `ElectricToothbrushesAdvertorial.tsx`, `CONTEXT.md`) to `origin/main` per explicit user instruction.
