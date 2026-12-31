@@ -63,8 +63,8 @@ export const MIROOOO_GIFT_BUNDLE_AU = MIROOOO_PACKAGE_CONTENTS_AU;
 function transformAU(text: string): string {
   if (!text) return text;
   return text
-    .replace(/£69/g, "$129")
-    .replace(/£139/g, "$259")
+    .replace(/£69/g, "$137")
+    .replace(/£139/g, "$274")
     .replace(/£35/g, "$69")
     .replace(/£16/g, "$30")
     .replace(/£10/g, "$20")

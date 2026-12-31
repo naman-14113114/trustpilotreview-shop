@@ -765,7 +765,7 @@ function ComparisonMatrix({
 }) {
   if (!guide.comparisonRows || guide.comparisonRows.length === 0) return null;
 
-  const winnerPrice = market === "us" ? "$85" : market === "au" ? "$129" : "£69";
+  const winnerPrice = market === "us" ? "$89" : market === "au" ? "$137" : "£69";
 
   return (
     <section className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-sm my-16">
@@ -1005,8 +1005,8 @@ const TOP_5_COMPARISON_PRODUCTS_US: ComparisonTableProduct[] = [
     name: "Miroooo X2",
     shortName: "Miroooo X2",
     image: "/img/toothbrushes/miroooo-brush-x2-electric-toothbrush-banner.webp",
-    price: "$85",
-    originalPrice: "$179",
+    price: "$89",
+    originalPrice: "$178",
     rating: 4.9,
     weight: "51g",
     batteryLife: "90 Days",
@@ -1099,8 +1099,8 @@ const TOP_5_COMPARISON_PRODUCTS_AU: ComparisonTableProduct[] = [
     name: "Miroooo X2",
     shortName: "Miroooo X2",
     image: "/img/toothbrushes/miroooo-brush-x2-electric-toothbrush-banner.webp",
-    price: "$129",
-    originalPrice: "$259",
+    price: "$137",
+    originalPrice: "$274",
     rating: 4.9,
     weight: "51g",
     batteryLife: "90 Days",
@@ -1412,7 +1412,7 @@ export default function ElectricToothbrushesAdvertorial({
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
       <Script
-        src="/assets/miroooo-x-electric-toothbrush-exit-popup.js?v=20260907-01"
+        src="/assets/miroooo-x-electric-toothbrush-exit-popup.js?v=20261231-01"
         strategy="afterInteractive"
       />
       {/* Header / Hero */}

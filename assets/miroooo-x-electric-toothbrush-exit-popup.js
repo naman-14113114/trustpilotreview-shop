@@ -88,9 +88,9 @@
 
   var offerPriceText = "£69 instead of £139";
   if (window.location.pathname.indexOf("-us") !== -1) {
-    offerPriceText = "$85 instead of $179";
+    offerPriceText = "$89 instead of $178";
   } else if (window.location.pathname.indexOf("-au") !== -1) {
-    offerPriceText = "$129 instead of $259";
+    offerPriceText = "$137 instead of $274";
   }
 
   var armed = false;

@@ -12691,3 +12691,39 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `snyk_code_scan`: Not available in the active MCP toolset (noted transparently).
 - **Commit & Push Status**:
   - Staging and pushing clean 2-file changeset (`apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) to `origin/main` per explicit user instruction.
+
+
+## 2026-12-31 (Follow-up) — Updated US ($89/$178) and AU ($137/$274) Miroooo Brush X2 Prices Across All 28 US & AU Brush Pages (Local Only)
+
+- **Date / Time**: 2026-12-31T13:30:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"now as I changed price of brush to 89 and comapre at price too in US and for AU to 137 and compare at price accordingly to make it 50% on trymiroooo already do this chaneg here too on all brush US and AU pages."`
+  - Protected Scope: Strictly confined to Miroooo Brush X2 US & AU price and compare-at price across all 28 US & AU brush pages and both exit-popup script copies. Zero edits to UK brush prices (`£69`/`£139`), competitor prices, free gift bundle values (`$49` US / `$69` AU), outbound URLs, mask pages, hair dryer pages, other product families, or outside repositories. Held locally without commit/push per Rule 4 (no publish instruction in this turn).
+- **Starting & Ending Git State**:
+  - Branch: `main` at `9d97fcc` matching `origin/main` (`0/0` before edits).
+  - Ending: Modified locally across 6 source/asset files + `CONTEXT.md`. Zero commits, pushes, branches, PRs, or deployments performed.
+- **Live Store Prices Confirmed (`browser` subagent `4e04f700-1369-4bd9-a15a-e07b302e96d9`)**:
+  - `https://www.miroooo.us/products/miroooo-x2` -> **`$89`** (strikethrough **`$178`**, `50% OFF`, `CHRISTMAS EXTENDED`, live gift value `$59`).
+  - `https://www.trymiroooo.com/products/miroooo-x2?market=au&country=AU` -> **`A$137`** (strikethrough **`A$274`**, `50% OFF`, `CHRISTMAS EXTENDED`, live gift value `A$74`).
+  - Side observation noted (not changed): `https://www.trymiroooo.com/products/miroooo-x2?market=intl&country=US` displayed `Australia · AUD (A$)` (`A$137`/`A$274`) in the browser check.
+- **Changed Files**:
+  1. `apps/site/src/data/toothbrushes.ts` (US `$85/$179 -> $89/$178` in `MIROOOO_X_DATASET_US` + cons + `toothbrushProductsUS` ranks 3 & 5 reviews; AU `$129/$259 -> $137/$274` in `MIROOOO_X_DATASET_AU` + cons + `toothbrushProductsAU` ranks 3 & 5 reviews).
+  2. `apps/site/src/data/toothbrushGuidesUS.ts` (`transformUS`: `£69 -> $89`, `£139 -> $178`).
+  3. `apps/site/src/data/toothbrushGuidesAU.ts` (`transformAU`: `£69 -> $137`, `£139 -> $274`).
+  4. `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (`ComparisonMatrix` `winnerPrice`, `TOP_5_COMPARISON_PRODUCTS_US`, `TOP_5_COMPARISON_PRODUCTS_AU`, and exit-popup `<Script>` cache-buster `?v=20260907-01 -> ?v=20261231-01`).
+  5. `apps/site/public/assets/miroooo-x-electric-toothbrush-exit-popup.js` (`$89 instead of $178`, `$137 instead of $274`).
+  6. `assets/miroooo-x-electric-toothbrush-exit-popup.js` (mirror synced identically).
+- **Verification Executed**:
+  - Source grep confirmed `0` remaining `$85`, `$179`, `$129`, `$259` in brush data/components/exit popups.
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (130/130 static pages).
+  - Audited all `42/42` built brush HTML files in `apps/site/.next/server/app/`: 14 US (`$89`/`$178`, zero `$85`/`$179`), 14 AU (`$137`/`$274`, zero `$129`/`$259`), 14 UK (`£69`/`£139` untouched), `failures=0`.
+  - Browser QA (`00c16fa6-c4bc-406e-85c3-59c7f9c7ebdf`) on `http://localhost:3046` (desktop `1440x900`) confirmed exact card, comparison table header/bottom row, and matrix prices with 0 stale prices and 0 console/hydration errors across `/best-electric-toothbrush-us-2026`, `/best-electric-toothbrush-au-2026`, `/miroooo-vs-oral-b-io6-us`, `/miroooo-vs-suri-au`, and `/best-electric-toothbrush-uk-2026` (regression).
+  - `snyk_code_scan`: Not available in the active MCP toolset.
+- **Commit & Push Status**:
+  - Local working tree only (`9d97fcc` remains `HEAD` and `origin/main`). Awaiting explicit user confirmation to push to GitHub.
+
+- **Follow-up Publish (`2026-12-31T13:48:00+05:30`)**: User confirmed `"yesh take pull and push clean code on github"`. Re-verified `git fetch origin` (`0/0` against `origin/main` at `9d97fcc`). Staging and pushing the clean 7-file changeset (`toothbrushes.ts`, `toothbrushGuidesUS.ts`, `toothbrushGuidesAU.ts`, `ElectricToothbrushesAdvertorial.tsx`, both `miroooo-x-electric-toothbrush-exit-popup.js` copies, and `CONTEXT.md`) to `origin/main`.

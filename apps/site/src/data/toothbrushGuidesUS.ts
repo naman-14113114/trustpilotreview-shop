@@ -63,8 +63,8 @@ export const MIROOOO_GIFT_BUNDLE_US = MIROOOO_PACKAGE_CONTENTS_US;
 function transformUS(text: string): string {
   if (!text) return text;
   return text
-    .replace(/£69/g, "$85")
-    .replace(/£139/g, "$179")
+    .replace(/£69/g, "$89")
+    .replace(/£139/g, "$178")
     .replace(/£35/g, "$45")
     .replace(/£16/g, "$20")
     .replace(/£10/g, "$15")
