@@ -366,7 +366,7 @@ function PackagePanel({
         <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8">
           While doing our research, we found that Miroooo is currently running a{" "}
           <strong className="font-extrabold text-slate-900 bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">
-            Biggest Christmas Sale
+            Christmas Extended
           </strong>{" "}
           where you can get these premium accessories bundled for free with
           every Miroooo Brush X2 order.
@@ -575,7 +575,7 @@ function ProductCard({
                 ) : null}
                 {isMiroooo && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                    BIGGEST CHRISTMAS SALE
+                    CHRISTMAS EXTENDED
                   </span>
                 )}
               </div>
@@ -1350,7 +1350,7 @@ function CompetitorComparisonTable({
                           </div>
                           {prod.rank === 1 && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 text-amber-300 border border-amber-400/40 px-2 py-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                              BIGGEST CHRISTMAS SALE
+                              CHRISTMAS EXTENDED
                             </span>
                           )}
                         </div>

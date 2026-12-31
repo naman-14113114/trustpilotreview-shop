@@ -12727,3 +12727,29 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Local working tree only (`9d97fcc` remains `HEAD` and `origin/main`). Awaiting explicit user confirmation to push to GitHub.
 
 - **Follow-up Publish (`2026-12-31T13:48:00+05:30`)**: User confirmed `"yesh take pull and push clean code on github"`. Re-verified `git fetch origin` (`0/0` against `origin/main` at `9d97fcc`). Staging and pushing the clean 7-file changeset (`toothbrushes.ts`, `toothbrushGuidesUS.ts`, `toothbrushGuidesAU.ts`, `ElectricToothbrushesAdvertorial.tsx`, both `miroooo-x-electric-toothbrush-exit-popup.js` copies, and `CONTEXT.md`) to `origin/main`.
+
+
+## 2026-12-31 (Follow-up 2) — Switched All 42 Brush Pages (UK, US & AU) from `Christmas Sale` to `Christmas Extended`
+
+- **Date / Time**: 2026-12-31T14:03:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"see mask best page and like that instead of christams sale make it to christams Extended like of mask page, do this on all brush paegs in all ciuntries UK US AU in all countries and check locally and push clean code on github"`
+  - Protected Scope: Strictly confined to the 3 sale labels in `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (matching commit `36f8349` on `BestLedFaceMaskAdvertorial.tsx`), covering all 42 brush routes (14 UK, 14 US, 14 AU). Zero edits to prices, dates, outbound URLs, mask pages, hair dryer pages, other product families, or outside repositories.
+- **Starting & Synchronized Git State**:
+  - Branch: `main` at `7e0f7b7` matching `origin/main` (`0/0` before edits).
+- **Changed Files**:
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+    1. `PackagePanel` amber highlight pill: `Biggest Christmas Sale` -> `Christmas Extended`
+    2. `ProductCard` `#1` price row badge: `BIGGEST CHRISTMAS SALE` -> `CHRISTMAS EXTENDED`
+    3. `CompetitorComparisonTable` `#1` price row badge: `BIGGEST CHRISTMAS SALE` -> `CHRISTMAS EXTENDED`
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: Passed (0 errors).
+  - `pnpm --filter @trustpilotreview/site lint`: Passed (0 errors).
+  - `pnpm verify:parity`: Passed (Exit Code 0).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: Passed (130/130 static routes).
+  - Audited all `42/42` built brush HTML files: every single route has `2` `CHRISTMAS EXTENDED`, `1` `Christmas Extended`, and `0` `Christmas Sale`, `failures=0`.
+  - Browser QA (`951a282b-c5c4-47c2-92d4-5adcd1945cdd`) on `http://localhost:3047` (desktop `1440x900`) confirmed HTTP `200`, exact badges/copy, `0` `Christmas Sale` / `Biggest Christmas` leftovers, and `0` console/hydration errors on `/best-electric-toothbrush-uk-2026`, `/best-electric-toothbrush-us-2026`, and `/best-electric-toothbrush-au-2026`.
+  - `snyk_code_scan`: Not available in the active MCP toolset.
+- **Commit & Push Status**:
+  - Staging and pushing the clean 2-file changeset (`ElectricToothbrushesAdvertorial.tsx` + `CONTEXT.md`) to `origin/main` per explicit user instruction.
