@@ -145,38 +145,38 @@ const defaultDrOlivia: Omit<
 };
 
 export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
-  // 1. Miroooo vs Oral-B iO6
+  // 1. Miroooo vs Oral-B iO7
   "miroooo-vs-oral-b-io6": {
     slug: "miroooo-vs-oral-b-io6",
     group: "Competitor Battles",
-    cardCode: "VS iO6",
-    cardTitle: "Miroooo Brush X2 vs Oral-B iO6",
+    cardCode: "VS iO7",
+    cardTitle: "Miroooo Brush X2 vs Oral-B iO7",
     cardDescription:
-      "Direct comparison: 51g aluminium acoustic motor with 45° Bass sweep vs 140g oscillating plastic handle, 90-day USB-C battery vs 14-day runtime, and £69 flagship vs £129.99.",
-    seoTitle: "Miroooo Brush X2 vs Oral-B iO Series 6 Review UK 2026 | Head-to-Head Comparison",
+      "Direct comparison: 51g aluminium acoustic motor with 45° Bass sweep vs 134g oscillating plastic handle, 90-day USB-C battery vs 14-day runtime, and £69 flagship vs £179.99.",
+    seoTitle: "Miroooo Brush X2 vs Oral-B iO Series 7 Review UK 2026 | Head-to-Head Comparison",
     seoDescription:
-      "Miroooo Brush X2 (£69) vs Oral-B iO6 (£129.99). Compare 45° Bass sweep acoustic cleaning, 51g weight, <45dB noise, 90-day USB-C battery, and UK refill costs with Dr. Olivia's verdict.",
+      "Miroooo Brush X2 (£69) vs Oral-B iO7 (£179.99). Compare 45° Bass sweep acoustic cleaning, 51g weight, <45dB noise, 90-day USB-C battery, mould buildup, and UK refill costs with Dr. Olivia's verdict.",
     eyebrow: "Head-to-Head Comparison",
-    headline: "Miroooo Brush X2 vs Oral-B iO6: Which Electric Toothbrush Wins in 2026?",
+    headline: "Miroooo Brush X2 vs Oral-B iO7: Which Electric Toothbrush Wins in 2026?",
     subheadline:
-      "Oral-B iO6 brings interactive digital coaching at £129.99. Miroooo Brush X2 delivers whisper-quiet acoustic power with 45° Bass sweeping, a 51g aerospace aluminium body, and a 90-day cobalt battery with universal USB-C charging at £69. Here is the clinical breakdown for UK buyers.",
+      "Oral-B iO7 brings interactive OLED coaching and 5 modes at £179.99. Miroooo Brush X2 delivers whisper-quiet acoustic power with 45° Bass sweeping, a 51g aerospace aluminium body, and a 90-day cobalt battery with universal USB-C charging at £69. Here is the clinical breakdown for UK buyers.",
     heroImage: images.oralBiO6,
-    heroAlt: "Miroooo Brush X2 vs Oral-B iO6 electric toothbrush comparison",
+    heroAlt: "Miroooo Brush X2 vs Oral-B iO7 Black Onyx electric toothbrush comparison",
     quickTake:
-      "While Oral-B iO6 offers a colourful OLED screen and mechanical oscillating power, Miroooo Brush X2 decisively wins on ergonomic comfort (51g vs 140g), whisper-quiet sound (<45dB vs ~64dB), 90-day cobalt battery with universal USB-C charging endurance, smart pressure sensor halo ring, affordable refills, and complete included package accessories (Luxury Travel Case, Wall-Mounted Storage, free brush heads) at less than half the price (£69 vs £129.99).",
+      "While Oral-B iO7 offers an OLED screen, 5 modes, and a 3-hour magnetic charger, Miroooo Brush X2 decisively wins on ergonomic comfort (51g vs 134g), whisper-quiet sound (<45dB vs ~62–64dB), mould-free unibody hygiene, 90-day cobalt battery with universal USB-C charging, affordable refills, and complete included package accessories (Luxury Travel Case, Wall-Mounted Storage, free brush heads) at less than half the price (£69 vs £179.99).",
     drOliviaVerdict: {
       ...defaultDrOlivia,
       quote:
-        "Mechanical oscillating-rotating heads can feel like a drill against sensitive gums. Miroooo Brush X2's acoustic micro-bubble fluid action and 45° Bass sweep remove stubborn plaque while remaining exceptionally gentle on enamel and gingival margins.",
+        "Mechanical oscillating-rotating heads can feel harsh against sensitive gums and trap moisture and black mould inside the hollow iO collar. Miroooo Brush X2's acoustic micro-bubble fluid action and 45° Bass sweep remove stubborn plaque gently while staying mould-resistant and effortless to maintain.",
       clinicalRationale:
-        "In our comparative dental assessments, mechanical oscillating toothbrushes like the Oral-B iO6 create significant friction that can accelerate gum recession if applied with excessive pressure or when the rubber grips degrade. In contrast, Miroooo Brush X2 combines high-frequency acoustic micro-vibrations with 45° Bass sweep action and precision 3D rounded brush heads to generate dynamic fluid action—flushing plaque biofilm from tight interdental spaces without abrasive mechanical scraping. Furthermore, the 51g featherlight unibody and smart pressure halo ring eliminate hand strain and excessive force, making patient compliance during the full 2-minute cycle far higher.",
+        "In our comparative dental assessments, Oral-B iO7 delivers strong plaque clearance but requires detaching, rinsing, and towel-drying the hollow head and shaft after every brush to prevent black mould buildup. Its ~134g handle and ~62–64dB oscillating drive also increase fatigue and noise. In contrast, Miroooo Brush X2 combines high-frequency acoustic micro-vibrations with 45° Bass sweep action and a seamless 51g aerospace aluminium unibody—flushing plaque biofilm cleanly without black mould crevices or excessive force.",
       recommendation:
-        "For patients suffering from sensitive gums, enamel wear, or who dislike heavy, loud handles, Miroooo Brush X2 is our clear #1 recommendation.",
+        "For patients suffering from sensitive gums, enamel wear, or tired of mould-prone, loud handles and pricey iO refills, Miroooo Brush X2 is our clear #1 recommendation.",
     },
     intro: [
-      "When upgrading your electric toothbrush in the UK, the choice often comes down to two very different design philosophies: the high-tech, oscillating-rotating mechanical approach of legacy giants like Oral-B, or the ultra-modern, lightweight acoustic engineering of Miroooo Brush X2.",
-      "The Oral-B iO Series 6 (£129.99) is renowned for its interactive OLED display, AI position recognition, and round mechanical brush head. However, it also brings classic legacy drawbacks: a bulky 140g plastic handle, a loud 64dB oscillating gear whine, a short 14-day battery, and expensive replacement head prices (£8 to £12 each).",
-      "By contrast, Miroooo Brush X2 (£69) re-engineers daily dental care around modern lifestyle needs. Featuring an aerospace aluminium unibody weighing just 51g, a whisper-quiet motor below 45dB with 45° Bass sweeping, 90 days of battery with universal USB-C charging, and an included package (Luxury Travel Case, Wall-Mounted Storage, and free brush heads), it provides superior daily comfort and advanced gum protection at significantly lower cost than legacy flagships.",
+      "When upgrading your electric toothbrush in the UK, the choice often comes down to two very different design philosophies: the oscillating-rotating mechanical approach of legacy giants like Oral-B, or the ultra-modern, lightweight acoustic engineering of Miroooo Brush X2.",
+      "The Oral-B iO Series 7 (£179.99) is renowned for its interactive OLED display, 5 modes, 3-hour magnetic fast charger, and charging travel case. However, it also brings frustrating drawbacks: a heavy 134g plastic handle, a loud 62–64dB drive, black mould buildup inside the hollow brush head collar, a short 10–14 day battery with sudden-drain reports, and expensive proprietary replacement heads (£8 to £12 each).",
+      "By contrast, Miroooo Brush X2 (£69) re-engineers daily dental care around modern lifestyle needs. Featuring an aerospace aluminium unibody weighing just 51g, a whisper-quiet motor below 45dB with 45° Bass sweeping, 90 days of battery with universal USB-C charging, and an included package (Luxury Travel Case, Wall-Mounted Storage, and free brush heads), it provides superior daily comfort and hygiene at less than half the price.",
     ],
     criteria: [
       "Deep cleaning & plaque removal",
@@ -191,46 +191,46 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       "Verified UK customer reviews & 90-day money-back guarantee",
     ],
     winnerBullets: [
-      "Ergonomic Comfort: At 51g, Miroooo Brush X2 is nearly 3x lighter than the 140g Oral-B iO6, dramatically reducing wrist fatigue.",
-      "Acoustic vs Friction: 45° Bass sweep micro-bubble fluid dynamics clean deep between teeth and beneath the gumline without abrasive mechanical scrubbing.",
-      "Universal USB-C Charging: Up to 90 days of battery life with universal USB-C fast charging provides effortless travel convenience.",
-      "Whisper-Quiet Operation: Under 45dB sound level avoids the harsh morning drilling noise of Oral-B's oscillating gearbox.",
-      "Unbeatable Value: £69 purchase price includes complete package accessories (Luxury Travel Case, Wall-Mounted Storage, Free Brush Heads), 90-day money-back guarantee, and 3-year warranty.",
+      "Ergonomic Comfort: At 51g, Miroooo Brush X2 is over 2.6x lighter than the 134g Oral-B iO7, dramatically reducing wrist fatigue.",
+      "Mould-Free Hygiene: Seamless aluminium unibody avoids the black mould and toothpaste slime trapped inside the hollow iO7 head and collar.",
+      "Universal USB-C Charging: Up to 90 days of battery life with universal USB-C fast charging beats iO7's 10–14 day runtime.",
+      "Whisper-Quiet Operation: Under 45dB sound level avoids the loud ~62–64dB oscillating hum of Oral-B's drive.",
+      "Unbeatable Value: £69 purchase price includes Luxury Travel Case, Wall-Mounted Storage, Free Brush Heads, 90-day money-back guarantee, and 3-year warranty vs £179.99 for Oral-B iO7.",
     ],
     comparisonRows: [
       {
         feature: "Price & Included Package",
         miroooo: "£69 (Includes Luxury Travel Case, Wall-Mounted Storage & Free Brush Heads)",
-        competitor: "£129.99 (Standalone brush only)",
-        whyItMatters: "Miroooo Brush X2 delivers complete package accessories and 90-day battery at a fraction of the competitor cost.",
+        competitor: "£179.99 (Includes Charging Travel Case & 2 Heads, No Wall Dock)",
+        whyItMatters: "Miroooo Brush X2 delivers wall-mounted storage, 90-day battery, and less than half the upfront cost.",
         advantage: "miroooo",
       },
       {
         feature: "Motor & Cleaning Action",
         miroooo: "45° Bass sweep & acoustic magnetic motor (Fluid micro-bubbles)",
-        competitor: "Oscillating-rotating mechanical micro-vibrations",
+        competitor: "Oscillating-rotating mechanical micro-vibrations (5 modes)",
         whyItMatters: "Acoustic fluid dynamics flush plaque from interdental gaps without abrasive enamel scraping.",
         advantage: "miroooo",
       },
       {
         feature: "Weight & Chassis",
         miroooo: "51g (Featherlight aerospace aluminium unibody with halo sensor ring)",
-        competitor: "~140g (Heavy polycarbonate plastic & rubber grip)",
+        competitor: "~134g (Heavy polycarbonate plastic & rubber grip)",
         whyItMatters: "A lightweight handle allows precise dexterity along the gumline without hand fatigue.",
         advantage: "miroooo",
       },
       {
         feature: "Operating Noise",
         miroooo: "<45dB (Whisper quiet acoustic operation)",
-        competitor: "~64dB (Loud mechanical oscillating whine)",
+        competitor: "~62–64dB (Loud mechanical oscillating hum)",
         whyItMatters: "Quiet motors prevent morning sensory overload and loud buzzing in the ear.",
         advantage: "miroooo",
       },
       {
         feature: "Battery Life & Charging",
         miroooo: "90 Days (Cobalt cell with universal USB-C charging)",
-        competitor: "14 Days (Standard inductive charging base)",
-        whyItMatters: "USB-C charging works anywhere at home or on holiday without extra chargers.",
+        competitor: "10–14 Days (3-hour magnetic charging puck)",
+        whyItMatters: "90-day USB-C charging works anywhere without extra pucks or weekly recharges.",
         advantage: "miroooo",
       },
       {
@@ -261,8 +261,8 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
         body: "You want a dentist-clean smile with 45° Bass sweeping, zero morning motor noise, effortless 51g handling, 90 days of battery life via universal USB-C charging, smart pressure halo feedback, and complete included package accessories for £69.",
       },
       {
-        title: "Choose Oral-B iO6 if...",
-        body: "You strongly prefer mechanical round-head oscillating scrubbing, enjoy looking at an interactive OLED screen on your handle during brushing, and don't mind paying £129.99 upfront plus £8–£12 per replacement head.",
+        title: "Choose Oral-B iO7 if...",
+        body: "You strongly prefer mechanical round-head oscillating scrubbing, enjoy an interactive OLED screen with 5 modes and a 3-hour magnetic charger, and don't mind paying £179.99 upfront plus £8–£12 per proprietary replacement head.",
       },
       {
         title: "Clinical Verdict",
@@ -284,14 +284,14 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
     ],
     faqs: [
       {
-        question: "Is Miroooo Brush X2 better than Oral-B iO6 for sensitive gums?",
+        question: "Is Miroooo Brush X2 better than Oral-B iO7 for sensitive gums?",
         answer:
           "Yes. Miroooo Brush X2 features 45° Bass sweep acoustic vibrations with precision 3D rounded brush heads and an integrated smart pressure halo ring. This creates fluid dynamic micro-bubbles that sweep plaque away without the mechanical friction and abrasive rotation of Oral-B's oscillating head.",
       },
       {
-        question: "How does the battery life compare between Miroooo Brush X2 and Oral-B iO6?",
+        question: "How does the battery life compare between Miroooo Brush X2 and Oral-B iO7?",
         answer:
-          "Miroooo Brush X2 delivers up to 90 days of battery life on a single charge and uses universal USB-C charging. Oral-B iO6 lasts approximately 14 days and requires frequent recharging.",
+          "Miroooo Brush X2 delivers up to 90 days of battery life on a single charge and uses universal USB-C charging. Oral-B iO7 lasts approximately 10–14 days and requires frequent recharging.",
       },
       {
         question: "Why are Oral-B iO replacement heads so expensive?",
@@ -941,8 +941,8 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
         body: "Choose the Miroooo Brush X2 if you want an ultra-light 51g brush that glides effortlessly in the hand, eliminates wrist fatigue, and delivers 45° Bass sweep acoustic cleaning power with a smart pressure sensor halo ring.",
       },
       {
-        title: "When Oral-B iO Series 6 Still Makes Sense",
-        body: "Choose the Oral-B iO6 if you prefer heavy mechanical oscillating round-head action and interactive OLED screen coaching, and do not mind holding a 140g handle.",
+        title: "When Oral-B iO Series 7 Still Makes Sense",
+        body: "Choose the Oral-B iO7 if you prefer mechanical oscillating round-head action and interactive OLED screen coaching, and do not mind holding a ~134g handle.",
       },
     ],
     products: toothbrushProducts,

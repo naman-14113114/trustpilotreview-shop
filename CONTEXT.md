@@ -12869,3 +12869,36 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Browser QA (`fd49044e-7051-4a54-8798-c99323c628e1`) on local `http://localhost:3051` (`1440×900` & `390×844`): HTTP `200` on all 5 sampled pages (`/best-electric-toothbrush-uk-2026`, `-us-2026`, `-au-2026`, `/miroooo-vs-philips-sonicare-us`, `/miroooo-vs-oral-b-io6-us`), verified hero banner order, dark blue Midnight Blue cutout, `#2`/`#3` cards, comparison table, `0` first-party console errors, `0` mobile overflow. Host-verified screenshot: `final_step_29.png`. Local server cleanly stopped.
 - **Commit & Push Status**:
   - Staging and pushing the clean changeset (`13` modified files + `CONTEXT.md`) to `origin/main` per explicit user instruction.
+
+
+## 2027-01-02 (Follow-up) — Replaced #3 Oral-B iO Series 6 with Black Onyx Oral-B iO Series 7 (`B088CGMXG5`) Across All 42 Brush Pages
+
+- **Date / Time**: 2027-01-02T10:00:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `[Amazon.com: Oral-B Rechargeable Electric Toothbrush, iO7 ... Black](https://www.amazon.com/dp/B088CFK5VQ?...) change #3 io6 with io7 with only brush image change everywhere, rest u know already what to do, push clean code on github`
+  - Protected Scope: Strictly `#3 Oral-B iO Series 6 -> Oral-B iO Series 7 (Black Onyx)` across all **42 brush pages** (14 UK, 14 US, 14 AU) and their 5 shared toothbrush PNG/WebP assets. Preserved stable public URL slugs (`/miroooo-vs-oral-b-io6*`), stable asset path (`/img/toothbrushes/oral-b-io6-comparison.png`), and Sahil's existing Amazon Associates link (`https://amzn.to/4wLZUyf`). Zero edits to `#1 Miroooo X2`, `#2 Philips Sonicare 9900 Prestige`, `#4 SURI Pro 2.0`, `#5 Oral-B iO3`, mask pages, hair dryer pages, other product families, or outside repositories.
+- **Starting & Ending Git State**:
+  - Branch: `main` matching `origin/main` at `7fdaba0` (`0/0` before edits).
+- **Amazon / Web Data Notes**:
+  - `B088CFK5VQ` corresponded to White Alabaster (`$215.00`); the Black Onyx variant on that listing is ASIN **`B088CGMXG5`** (`4.3` across `4,651` global ratings). Direct reload on Amazon triggered a bot-verification checkbox, so our browser subagent stopped immediately without bypassing per policy.
+  - Verified retail pricing & specs via web search + Amazon snippet: US **`$215.00`** (MSRP `$219.99`), UK **`£179.99`** (typical street `£150–£240`), AU **`$326`** (Amazon AU ~$326.37, Shaver Shop RRP `$579`), `~134g` with brush head, `~62–64dB`, `10–14 day` battery (`3-hour` magnetic fast charge), `5` cleaning modes, `2` brush heads + charging travel case.
+  - Verified long-term owner complaints (Reddit / Electric Teeth / consumer reviews): black mould & toothpaste gunk inside hollow iO head/collar, expensive proprietary iO heads (`£8–£12` UK / `$8–$15` US / `$10–$20` AU), sudden `100% -> 0%` battery drops, finicky Bluetooth AI tracking, splatter/leakage down handle seams, loud hum, heavy ~134g handle, no wall-mounted dock, 2-year limited warranty.
+- **Image Extraction & Mistakes Corrected**:
+  - First `rembg` pass on `oral-b-io7-amazon-0.jpg` clipped half of the white/blue bristles against the dark navy box backdrop; second `rembg` pass on `io7-flipkart.jpg` timed out on CPU.
+  - Replaced with fast OpenCV border flood-fill + shadow threshold on the razor-sharp `1500px` pure-white-background straight-front **Black Onyx Oral-B iO Series 7** photo (`io7-flipkart.jpg`), protected the bristles & glowing blue LED collar, removed the right-side cyan streak and tiny gray neck shadow nub, and saved cleanly to:
+    1. `apps/site/public/img/toothbrushes/oral-b-io6-comparison.png` (`600×600` RGBA, `h=519px`, `y=40..558`)
+    2. `apps/site/public/img/toothbrushes/top-4-competitors-container-bar.png` & `.webp` (`Slot 2`, `cx=430, y=83, h=265`)
+    3. `apps/site/public/img/toothbrushes/top-5-electric-toothbrushes-uk.png` & `.webp` (`Slot 2` patched cleanly from updated bar)
+- **Source Files Updated**:
+  1. `apps/site/src/data/toothbrushes.ts` — UK/US/AU `#3` updated to `Oral-B iO Series 7 Electric Toothbrush` (`£179.99` / `$215.00` / `$326`, 4 pros + 10 brutal cons, neutral review wording removing `"ranks #3"` so 2-way VS pages read cleanly); `#5 iO3` updated `iO6 -> iO7`.
+  2. `apps/site/src/data/toothbrushGuides.ts` — `miroooo-vs-oral-b-io6` content + `best-lightweight` buyer block updated to **Oral-B iO7** (`slug` preserved).
+  3. `apps/site/src/data/toothbrushGuidesUS.ts` & `toothbrushGuidesAU.ts` — `transformUS()` / `transformAU()` updated (`£179.99 / £129.99 -> $215.00` US / `$326` AU).
+  4. `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` — `TOP_5_COMPARISON_PRODUCTS_{UK,US,AU}` rank 3 updated to `Oral-B iO Series 7` / `Oral-B iO7` (`~134g`, `~62dB`, `travelCase: true`, `£179.99` / `$215.00` / `$326`).
+  5. `apps/site/src/app/best-electric-toothbrush-{uk,us,au}-2026/page.tsx` — keyword `"oral b io series 6 review"` -> `"oral b io series 7 review"`.
+- **Verification Executed**:
+  - `typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): **PASS** (`0` errors).
+  - 42-page HTML audit (`audit_42_brush_io7.py`): exact `#1 Miroooo -> #2 Philips 9900 -> #3 Oral-B iO7 -> #4 SURI -> #5 Oral-B iO3` across all 5-product pages, exact 2-way VS competitors, zero `"ranks #3"` on VS pages, zero `£` leaks in US/AU, zero mojibake. Only regex hit across 42 files was `"Unlike the iO6, iO7, iO8, and iO9 models"` in the iO3 Bluetooth FAQ (accurate).
+  - Browser QA (`bc652736-5bf7-4789-94d0-9aa5162821a1`) on `http://localhost:3052` (`1440×900` & `390×844`): HTTP `200`, `0` broken visible images, `0` first-party console errors, `0` mobile overflow on UK/US/AU main pages & `/miroooo-vs-oral-b-io6-us`. Host-verified screenshot: `final_step_23.png`. Local server cleanly stopped.
+- **Commit & Push Status**:
+  - Staging and pushing the clean changeset (`13` modified files + `CONTEXT.md`) to `origin/main` per explicit user instruction.

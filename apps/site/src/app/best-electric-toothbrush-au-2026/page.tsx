@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "best electric toothbrush for sensitive gums",
     "miroooo brush x2",
     "miroooo brush x",
-    "oral b io series 6 review",
+    "oral b io series 7 review",
     "philips sonicare 9900 prestige",
     "suri pro 2.0 review",
     "oral b io3 review",
