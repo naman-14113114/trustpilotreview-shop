@@ -74,7 +74,10 @@ function handleOutboundClick(
 ) {
   try {
     const destination = new URL(event.currentTarget.href, window.location.href);
-    if (destination.hostname === "www.trymiroooo.com") {
+    if (
+      destination.hostname === "www.trymiroooo.com" ||
+      destination.hostname === "www.miroooo.us"
+    ) {
       const current = new URL(window.location.href);
       attributionQueryKeys.forEach((key) => {
         const value = current.searchParams.get(key);
@@ -100,10 +103,10 @@ function handleOutboundClick(
         destination.searchParams.set("utm_campaign", campaignName);
       }
 
-      if (market === "au") {
+      if (market === "au" && destination.hostname === "www.trymiroooo.com") {
         destination.searchParams.set("market", "au");
         destination.searchParams.set("country", "AU");
-      } else if (market === "us") {
+      } else if (market === "us" && destination.hostname === "www.trymiroooo.com") {
         destination.searchParams.set("market", "intl");
         destination.searchParams.set("country", "US");
       }
@@ -334,7 +337,7 @@ function PackagePanel({
     market === "au"
       ? "https://www.trymiroooo.com/products/miroooo-x2?market=au"
       : market === "us"
-      ? "https://www.trymiroooo.com/products/miroooo-x2?market=intl"
+      ? "https://www.miroooo.us/products/miroooo-x2"
       : "https://www.trymiroooo.com/products/miroooo-x2";
   return (
     <motion.div
@@ -1397,7 +1400,7 @@ export default function ElectricToothbrushesAdvertorial({
     market === "au"
       ? "https://www.trymiroooo.com/products/miroooo-x2?market=au"
       : market === "us"
-      ? "https://www.trymiroooo.com/products/miroooo-x2?market=intl"
+      ? "https://www.miroooo.us/products/miroooo-x2"
       : "https://www.trymiroooo.com/products/miroooo-x2";
 
   const displayProducts: RankedProduct[] =
@@ -1412,7 +1415,7 @@ export default function ElectricToothbrushesAdvertorial({
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
       <Script
-        src="/assets/miroooo-x-electric-toothbrush-exit-popup.js?v=20261231-01"
+        src="/assets/miroooo-x-electric-toothbrush-exit-popup.js?v=20270102-01"
         strategy="afterInteractive"
       />
       {/* Header / Hero */}

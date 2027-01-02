@@ -12995,3 +12995,22 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Combined **42/42** built HTML audit: **42/42 PASS, 0 FAIL** covering US gift values (`$59`/`$31`/`$15`/`$13`), UK (`£39`) & AU (`$69`) intact, US `link.amazon` links with zero leaks, `New Year Extended` (`0` `Christmas`), and `White Alabaster` (`0` `Black Onyx`).
 - **Commit & Push Status**:
   - Fetching `origin`, committing the clean 10-file changeset, and pushing to `origin/main` per explicit user instruction (`"push all clean code to github make all changes live"`).
+
+
+## 2027-01-02 (Follow-up 6) — Switched All US `#1` Miroooo X2 Links to `https://www.miroooo.us/products/miroooo-x2` (US Only, Pushed Live)
+
+- **Date / Time**: 2027-01-02T10:35:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"https://www.miroooo.us/products/miroooo-x2 for US only send all #1 link instead of that trymirooo link to this above url and push clean code on github, strictly only for US pages"`
+  - Protected Scope: Strictly **all 14 US brush pages** (`#1` Miroooo X2 product card, PackagePanel gift cards & CTA, Dentist's Verdict CTA, sticky mobile CTA, `handleOutboundClick` tracking, `sourceLinks`, and US branch of both exit-popup script copies). Zero changes to UK or AU `#1` links (`trymiroooo.com`), competitor links, prices, images, or non-brush pages.
+- **Changed Files**:
+  1. `apps/site/src/data/toothbrushes.ts` (`MIROOOO_X_DATASET_US.ctaUrl` & `sourceLinks`).
+  2. `apps/site/src/data/toothbrushGuidesUS.ts` (`MIROOOO_URL`).
+  3. `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (`handleOutboundClick` hostname match includes `www.miroooo.us` while omitting `market=intl&country=US` on `miroooo.us`; `PackagePanel` & main `mirooooTargetUrl` for `market === "us"`; exit-popup cache-buster `?v=20270102-01`).
+  4. `apps/site/public/assets/miroooo-x-electric-toothbrush-exit-popup.js` & root mirror `assets/miroooo-x-electric-toothbrush-exit-popup.js` (US branch uses `https://www.miroooo.us/products/miroooo-x2`, UK/AU unchanged).
+- **Verification Executed**:
+  - `typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): **PASS** (`0` errors).
+  - 42/42 built HTML audit: **0 FAIL** (`14/14` US pages have `https://www.miroooo.us/products/miroooo-x2` and `0` `trymiroooo.com`; `14/14` UK and `14/14` AU pages retain `trymiroooo.com` with `0` `miroooo.us` leaks; both exit-popup copies byte-identical).
+- **Commit & Push Status**:
+  - Fetching `origin`, committing clean 6-file changeset, and pushing to `origin/main` per explicit user instruction.

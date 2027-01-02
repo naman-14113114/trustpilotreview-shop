@@ -49,16 +49,17 @@
   var MOBILE_DELAY_MS = 14000;
   var currentCampaign = "toothbrush_exit";
   var marketParam = "";
+  var ctaBaseUrl = "https://www.trymiroooo.com/products/miroooo-x2";
   if (typeof window !== "undefined") {
     if (window.location.pathname.indexOf("-us") !== -1) {
       currentCampaign = "toothbrush_exit_us";
-      marketParam = "&market=intl&country=US";
+      ctaBaseUrl = "https://www.miroooo.us/products/miroooo-x2";
     } else if (window.location.pathname.indexOf("-au") !== -1) {
       currentCampaign = "toothbrush_exit_au";
       marketParam = "&market=au&country=AU";
     }
   }
-  var CTA_URL = "https://www.trymiroooo.com/products/miroooo-x2?utm_source=trustpilotreview.shop&utm_medium=exit_popup&utm_campaign=" + currentCampaign + marketParam + "&utm_content=last_chance";
+  var CTA_URL = ctaBaseUrl + "?utm_source=trustpilotreview.shop&utm_medium=exit_popup&utm_campaign=" + currentCampaign + marketParam + "&utm_content=last_chance";
 
   function isEligiblePath(pathname) {
     return ELIGIBLE_PATHS.some(function (eligiblePath) {
