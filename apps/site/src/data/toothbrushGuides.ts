@@ -324,18 +324,18 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
     heroImage: images.philipsSonicare,
     heroAlt: "Miroooo Brush X2 vs Philips Sonicare 9900 comparison",
     quickTake:
-      "While Philips Sonicare 9900 adds SenseIQ adaptive pressure sensing and a USB charging travel case, Miroooo Brush X2 decisively wins on daily practicality and reliability: it automates the 45° Bass sweep, includes an active LED halo pressure ring with on-handle mode switching, lasts over 6x longer on battery (90-day cobalt cell vs 14 days), avoids Sonicare's shaft rattle and charging failures (4.3★ rating with 18% 1-star reviews), and saves over £130 upfront (£69 complete package vs £199.99).",
+      "While Philips Sonicare 9900 adds SenseIQ adaptive pressure sensing and a slim travel case, Miroooo Brush X2 decisively wins on daily practicality and reliability: it automates the 45° Bass sweep, includes an active LED halo pressure ring with on-handle mode switching, lasts over 6x longer on battery (90-day cobalt cell vs 14 days), avoids Sonicare's shaft rattle and charging failures (4.3★ rating with 18% 1-star reviews), and saves over £130 upfront (£69 complete package vs £199.99).",
     drOliviaVerdict: {
       ...defaultDrOlivia,
       quote:
         "High vibration frequencies and app gimmicks do not guarantee better gum health or reliability. Miroooo Brush X2's 45° Bass sweep physically angles micro-bubbles along the gingival sulcus, delivering superior subgingival cleaning without the £199.99 markup or 9900's reliability complaints.",
       clinicalRationale:
-        "Philips Sonicare 9900 relies on linear 62,000 movements/min vibrations and removes dedicated on-handle mode buttons, forcing patients to open a smartphone app just to adjust settings. Meanwhile, across 2,612 global reviews, 18% of buyers left 1-star ratings citing units breaking down, intermittent charging failures, and rattling shafts. Miroooo's CNC aerospace aluminium unibody eliminates these mechanical weak points with true IPX7 waterproofing, effortless 51g balance, and automated 45° Bass sweep motion.",
+        "Philips Sonicare 9900 removes dedicated on-handle mode buttons, forcing patients to open a smartphone app just to adjust settings. Meanwhile, across 2,612 global reviews, 18% of buyers left 1-star ratings citing units breaking down, intermittent charging failures, and rattling shafts. Miroooo's solid aerospace aluminium body eliminates these weak points with true IPX7 waterproofing and effortless 51g balance.",
       recommendation:
         "Skip the £199.99 brand markup of the Sonicare 9900. Miroooo Brush X2 delivers superior 45° Bass sweep cleaning, 90-day cobalt battery convenience, active gumline pressure protection, and unmatched aerospace aluminium durability for £69.",
     },
     intro: [
-      "Sonic toothbrushes have become the gold standard for gentle, effective plaque removal in the UK. Philips' flagship Sonicare 9900 (HX9990/12) pushes the price even higher—around £199.99 street price (RRP £299.99)—adding SenseIQ sensors and a USB charging travel case while still limiting users to a 14-day battery and single-button app-dependent handle.",
+      "Sonic toothbrushes have become the gold standard for gentle, effective plaque removal in the UK. Philips' top Sonicare 9900 (HX9990/12) pushes the price even higher—around £199.99—adding SenseIQ sensors and a slim travel case while still limiting users to a 14-day battery and single-button app-dependent handle.",
       "Miroooo Brush X2 (£69) elevates sonic oral care to next-generation flagship standards without the luxury markup. Engineered with an acoustic motor featuring 45° Bass sweep oscillation, an intelligent microprocessor with an active LED halo pressure sensor, a 90-day high-energy cobalt cell with universal USB-C fast charging, and a seamless aerospace aluminium unibody, it provides elite daily performance for over £130 less.",
     ],
     criteria: [
@@ -361,14 +361,14 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       {
         feature: "Price & Accessories",
         miroooo: "£69 (Includes Luxury Travel Case, Wall-Mounted Storage, Free Brush Heads)",
-        competitor: "£199.99 (RRP £299.99, Charging Travel Case & Stand Puck, No Wall Dock)",
+        competitor: "£199.99 (Charging Travel Case & Stand Puck, No Wall Dock)",
         whyItMatters: "Miroooo saves over £130 upfront while including wall-mounted storage and free extra brush heads.",
         advantage: "miroooo",
       },
       {
         feature: "Sonic Cleaning & Motion",
         miroooo: "45° Bass sweep & acoustic magnetic motor (Fluid micro-bubbles)",
-        competitor: "Up to 62,000 movements/min sonic drive + SenseIQ",
+        competitor: "Sonic drive + SenseIQ adaptive sensors",
         whyItMatters: "The 45° sweep motion guides bristles beneath the gumline to sweep plaque away rather than vibrating in place.",
         advantage: "miroooo",
       },
@@ -442,7 +442,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       {
         ...toothbrushProducts[1],
         rank: 2,
-        bestFor: "Buyers who want SenseIQ adaptive intensity and a USB charging travel case at flagship pricing.",
+        bestFor: "Buyers who want SenseIQ adaptive intensity and a slim travel case at flagship pricing.",
       },
     ],
     faqs: [
