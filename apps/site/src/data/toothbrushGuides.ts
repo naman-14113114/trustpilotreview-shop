@@ -161,7 +161,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
     subheadline:
       "Oral-B iO7 brings interactive OLED coaching and 5 modes at £179.99. Miroooo Brush X2 delivers whisper-quiet acoustic power with 45° Bass sweeping, a 51g aerospace aluminium body, and a 90-day cobalt battery with universal USB-C charging at £69. Here is the clinical breakdown for UK buyers.",
     heroImage: images.oralBiO6,
-    heroAlt: "Miroooo Brush X2 vs Oral-B iO7 White Alabaster electric toothbrush comparison",
+    heroAlt: "Miroooo Brush X2 vs Oral-B iO7 electric toothbrush comparison",
     quickTake:
       "While Oral-B iO7 offers an OLED screen, 5 modes, and a 3-hour magnetic charger, Miroooo Brush X2 decisively wins on ergonomic comfort (51g vs 134g), whisper-quiet sound (<45dB vs ~62–64dB), mould-free unibody hygiene, 90-day cobalt battery with universal USB-C charging, affordable refills, and complete included package accessories (Luxury Travel Case, Wall-Mounted Storage, free brush heads) at less than half the price (£69 vs £179.99).",
     drOliviaVerdict: {
@@ -632,7 +632,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
     },
     intro: [
       "For UK shoppers evaluating electric toothbrushes around the entry £75 price point, the market presents a stark contrast: a stripped-down plastic model from a legacy brand, or a fully loaded, precision-engineered acoustic flagship for £69.",
-      "The Oral-B iO3 Matt Black (£75, RRP £160) is designed as an entry gateway into Oral-B's magnetic micro-vibration system. It includes a 360° smart pressure ring, 3 basic cleaning modes, and a hard travel case. However, to hit this product line, Oral-B stripped away the defining smart features of the iO line: there is no interactive OLED display screen, no Bluetooth app tracking, a dated 14-day battery that takes a sluggish 16 hours to charge, and proprietary iO refill heads that cost £8 to £12 each.",
+      "The Oral-B iO3 (£75, RRP £160) is designed as an entry gateway into Oral-B's magnetic micro-vibration system. It includes a 360° smart pressure ring, 3 basic cleaning modes, and a hard travel case. However, to hit this product line, Oral-B stripped away the defining smart features of the iO line: there is no interactive OLED display screen, no Bluetooth app tracking, a dated 14-day battery that takes a sluggish 16 hours to charge, and proprietary iO refill heads that cost £8 to £12 each.",
       "Miroooo Brush X2 (£69) represents flagship acoustic engineering without compromise. It features a precision aerospace aluminium unibody, 45° Bass sweep dynamic micro-vibrations, an intelligent smart pressure sensor halo ring with 3 halo LED modes, whisper-quiet acoustic sound under 45dB, an industry-leading 90-day cobalt cell battery with universal USB-C charging, Miroooo Dentalcare App connectivity, and an included package (Luxury Travel Case, Wall-Mounted Storage, and free brush heads).",
     ],
     criteria: [
