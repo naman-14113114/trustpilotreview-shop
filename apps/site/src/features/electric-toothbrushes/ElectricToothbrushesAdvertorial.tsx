@@ -1078,19 +1078,19 @@ const TOP_5_COMPARISON_PRODUCTS_US: ComparisonTableProduct[] = [
   },
   {
     rank: 5,
-    name: "Oral-B iO3 Matt Black",
-    shortName: "Oral-B iO3",
-    image: "/img/toothbrushes/oral-b-io3-comparison.png",
-    price: "$79.99",
+    name: "Philips Sonicare 7300",
+    shortName: "Philips 7300",
+    image: "/img/toothbrushes/philips-sonicare-7300-comparison.png",
+    price: "$139.96",
     rating: 3.4,
-    weight: "~136g",
-    batteryLife: "14 Days",
-    travelCase: false,
+    weight: "~135g",
+    batteryLife: "21 Days",
+    travelCase: true,
     wallMount: false,
     appTracking: false,
-    chassisMaterial: "Matte Plastic",
+    chassisMaterial: "Composite Plastic",
     freeHeads: false,
-    noiseLevel: ">64dB",
+    noiseLevel: "~56dB",
     moneyBackTrial: "30-Day Guarantee",
     freeDelivery: false,
   },
@@ -1452,7 +1452,11 @@ export default function ElectricToothbrushesAdvertorial({
           <div className="relative w-full max-w-6xl mx-auto mb-10 md:mb-12 flex items-center justify-center">
             {/* Layer 1: Background Container Bar with 4 competitors and open center space */}
             <img
-              src="/img/toothbrushes/top-4-competitors-container-bar.webp"
+              src={
+                market === "us"
+                  ? "/img/toothbrushes/top-4-competitors-container-bar-us.webp"
+                  : "/img/toothbrushes/top-4-competitors-container-bar.webp"
+              }
               alt={`Electric Toothbrushes ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} Comparison`}
               className="w-full h-auto object-contain pointer-events-none"
             />

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "oral b io series 7 review",
     "philips sonicare 9900 prestige",
     "suri pro 2.0 review",
-    "oral b io3 review",
+    "philips sonicare 7300 review",
   ],
   openGraph: {
     title: "Best Electric Toothbrush US 2026: Top 5 Compared & Reviewed",
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     type: "article",
     url: canonical,
     siteName: "Trustpilot Review Shop",
-    images: ["/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"],
+    images: ["/img/toothbrushes/top-5-electric-toothbrushes-us.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Best Electric Toothbrush US 2026: Top 5 Compared & Reviewed",
     description:
       "Compare the five best electric toothbrushes in the US for 2026 by price, battery life, pressure control, brush heads, warranties and overall value today.",
-    images: ["/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"],
+    images: ["/img/toothbrushes/top-5-electric-toothbrushes-us.webp"],
   },
 };
 

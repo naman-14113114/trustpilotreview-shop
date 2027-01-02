@@ -13014,3 +13014,43 @@ ext/image unconfigured host 500 error that was crashing the page.
   - 42/42 built HTML audit: **0 FAIL** (`14/14` US pages have `https://www.miroooo.us/products/miroooo-x2` and `0` `trymiroooo.com`; `14/14` UK and `14/14` AU pages retain `trymiroooo.com` with `0` `miroooo.us` leaks; both exit-popup copies byte-identical).
 - **Commit & Push Status**:
   - Fetching `origin`, committing clean 6-file changeset, and pushing to `origin/main` per explicit user instruction.
+
+
+## 2027-01-02 — US-Only #5 Replaced With Philips Sonicare 7300 (Deep Navy Blue, HX7423/05) [Local Only — Pending Affiliate Link]
+
+- **User intent & protected scope:** Replace `#5` specifically on **US** electric toothbrush pages (previously Oral-B iO3) with **Philips Sonicare 7300 Electric Toothbrush** (Deep Navy Blue, `HX7423/05`, Amazon ASIN `B0G66ZJG3Y`) using a clean brush-only deep navy cutout and competitor-breaking pros/cons matching prior style, while keeping everything else intact (`#1` Miroooo X2 `miroooo.us` links, `#2` Philips 9900 Midnight Blue + `link.amazon/B09dvxR55`, `#3` Oral-B iO7 White Alabaster + `link.amazon/B00UTJfEX`, `#4` SURI Pro 2.0 + `link.amazon/B0dAGSqIf`, `$59 Value` US gifts, `New Year Extended` badges, and all UK/AU pages retaining `#5 Oral-B iO3`). Affiliate link will be provided shortly by Sahil, so placeholder `https://www.amazon.com/Philips-Sonicare-7300-Electric-Toothbrush/dp/B0G66ZJG3Y` is used for now.
+- **Starting and ending Git state:** Branch `main...origin/main`, `HEAD` and `origin/main` both at `52f32867a33f86930ca5ff59e234750dc1409578` (`0/0`). Local uncommitted changes only (no commit, push, branch, PR, or deployment performed).
+- **Changed code files (4):**
+  - `apps/site/src/data/toothbrushes.ts`: Replaced `toothbrushProductsUS[4]` (`#5`) with Philips Sonicare 7300 (`Deep Navy Blue, HX7423/05`, `$139.96`, `3.4` editorial rating [prose cites Amazon `4.6★` / `1,377` global ratings], grade `C+`, badge `"Pricey Mid-Tier & Missing Adapter"`, 4 pros, 10 fact-backed cons, metrics `72/60/68/66/62`, placeholder Amazon URL).
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`: Updated `TOP_5_COMPARISON_PRODUCTS_US` rank 5 to `Philips Sonicare 7300` / `Philips 7300` (`$139.96`, `3.4`, `~135g`, `21 Days`, `travelCase: true`, `wallMount: false`, `appTracking: false`, `Composite Plastic`, `freeHeads: false`, `~56dB`, `30-Day Guarantee`, `freeDelivery: false`). Switched hero container bar `<img>` to `/img/toothbrushes/top-4-competitors-container-bar-us.webp` when `market === "us"`, preserving `/img/toothbrushes/top-4-competitors-container-bar.webp` for UK/AU.
+  - `apps/site/src/data/toothbrushGuidesUS.ts`: Kept `/miroooo-vs-oral-b-io3-us` explicitly mapped to Oral-B iO3 (`$79.99`, `https://amzn.to/4x7VTo5`, `transformUS` applied) checked *before* brand fallback so it cannot accidentally match Oral-B iO7 (`rank: 3`). Mapped US guide hero/OG/Twitter fallback image from `top-5-electric-toothbrushes-uk.webp` to `/img/toothbrushes/top-5-electric-toothbrushes-us.webp`.
+  - `apps/site/src/app/best-electric-toothbrush-us-2026/page.tsx`: Updated keyword `"oral b io3 review"` → `"philips sonicare 7300 review"`, and OG/Twitter images → `["/img/toothbrushes/top-5-electric-toothbrushes-us.webp"]`.
+- **Added US-only public assets (5):**
+  - `apps/site/public/img/toothbrushes/philips-sonicare-7300-comparison.png` (`600×600` RGBA, `57×519` centered at `x=271, y=40`, extracted from clean gradient source `p7300-amz-10.jpg` → `p7300-v3-rgba.png` trimmed `127×1150`)
+  - `apps/site/public/img/toothbrushes/top-4-competitors-container-bar-us.png` & `.webp` (`1536×430`, Slot 4 replaced with Deep Navy Philips 7300 at `x=1336, y=83, 29×265`)
+  - `apps/site/public/img/toothbrushes/top-5-electric-toothbrushes-us.png` & `.webp` (`1536×430`, Slot 4 patched directly from `top-4-competitors-container-bar-us.png`)
+- **Mistakes & corrections during task:**
+  - Caught latent lookup order bug in `toothbrushGuidesUS.ts` where `ukSlug === "miroooo-vs-oral-b-io3"` was checked *after* `brand === "Oral-B" && rank !== 1`, which would have matched Oral-B iO7; moved explicit `ukSlug === "miroooo-vs-oral-b-io3"` check first and changed `let` → `const`.
+  - Updated `build_p7300_assets.py` reference image filename from `philips-sonicare-9900-comparison.png` to actual `philips-sonicare-comparison.png`.
+  - Fixed trailing `|` in `audit_p7300_42.py` mojibake regex and confirmed the single flagged `Philips Sonicare 7300` mention on `miroooo-vs-oral-b-io3-us.html` is solely in the shared secondary bottom US Top 5 comparison table (main battle remains Oral-B iO3 `$79.99`).
+- **Verification performed:**
+  - Visual `read_file` inspection of `p7300-v3-green.png`, `p7300-v3-white.png`, `philips-sonicare-7300-comparison.png`, `top-4-competitors-container-bar-us.webp`, and `top-5-electric-toothbrushes-us.webp` — clean cutout and aligned hero bars.
+  - `pnpm --filter @trustpilotreview/site typecheck` — exit `0`.
+  - `pnpm --filter @trustpilotreview/site lint` — exit `0`.
+  - `pnpm verify:parity` — exit `0`.
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack` — exit `0`, `130/130` static routes.
+  - 42-page HTML audit (`audit_p7300_42.py`) across 14 US + 14 UK + 14 AU pages: confirmed Philips 7300 (`$139.96`, `philips-sonicare-7300-comparison.png`, `B0G66ZJG3Y`) and `top-4-competitors-container-bar-us.webp` / `top-5-electric-toothbrushes-us.webp` on US, `miroooo.us` on US, `link.amazon/{B09dvxR55,B00UTJfEX,B0dAGSqIf}` on US, `$59 Value` (`$31`/`$15`/`$13`) & `New Year Extended` on US, `White Alabaster` iO7 intact, UK/AU completely untouched with `#5 Oral-B iO3` and `trymiroooo.com`, zero mojibake, zero `Christmas`, zero `Black Onyx`, zero `£` on US.
+  - Live browser QA on temporary `next start -p 3054` (subsequently stopped): PASS on `/best-electric-toothbrush-us-2026` (desktop `1440×900` & mobile `390×844`, no horizontal overflow), `/miroooo-vs-oral-b-io3-us` (main battle remains Oral-B iO3 `$79.99`), and `/best-electric-toothbrush-uk-2026` (regression pass, slot 4 and `#rank-5` still Oral-B iO3 `£75`).
+  - Note: `trustpilotreview-shop-six.vercel.app` screenshot shared earlier reflected the pre-push/pre-update view (`$49 Value` / `Christmas Extended`); verified local repo and `origin/main` already have `$59 Value` (`$31`/`$15`/`$13`) and `New Year Extended` from commit `c9ea728`.
+- **Verification skipped:** `snyk_code_scan` tool is not available in active MCP toolset. No live production verification performed for Philips 7300 because changes are local-only awaiting affiliate link & push instruction.
+- **Commit / push / deploy status:** Local uncommitted changes only on top of `52f3286`. NOT committed, NOT pushed, NOT deployed.
+
+## 2027-01-02 — US #5 Philips Sonicare 7300 Affiliate Link Applied & Pushed
+
+- **User intent & protected scope:** Set US-only affiliate link `https://link.amazon/B0b10R2Uu` on `#5` Philips Sonicare 7300 (`ctaUrl` and both `sourceLinks` in `apps/site/src/data/toothbrushes.ts`) and push clean code to GitHub (`origin main`). UK/AU untouched (`#5 Oral-B iO3`, `trymiroooo.com`, zero `link.amazon`).
+- **Verification performed:**
+  - Confirmed `0` remaining `B0G66ZJG3Y` references in `apps/site/src/`.
+  - `pnpm --filter @trustpilotreview/site typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes) all exited `0`.
+  - 42-page HTML audit: `0` errors — confirmed all 5 US links on `best-electric-toothbrush-us-2026.html` (`miroooo.us`, `link.amazon/B09dvxR55`, `link.amazon/B00UTJfEX`, `link.amazon/B0dAGSqIf`, `link.amazon/B0b10R2Uu`), `link.amazon/B0b10R2Uu` on all 10 non-battle US brush pages, zero `B0G66ZJG3Y` anywhere, and zero `link.amazon`/`miroooo.us`/Philips 7300 leaks on all 28 UK/AU pages.
+- **Verification skipped:** `snyk_code_scan` tool is not available in the active MCP toolset. Live Vercel production URL check pending deployment completion after push.
+- **Commit / push / deploy status:** Committing and pushing to `origin main` immediately after this log update (exact commit SHA reported in final response).

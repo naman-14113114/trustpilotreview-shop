@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/brand";
 import {
   MIROOOO_X_DATASET_US,
+  toothbrushProducts,
   toothbrushProductsUS,
   type RankedToothbrushProduct,
 } from "./toothbrushes";
@@ -162,10 +163,22 @@ export const toothbrushGuidesUS = Object.entries(toothbrushGuides).reduce(
 
     if (isBattle) {
       const compName = ukGuide.products[1]?.name ?? "";
+      // Keep /miroooo-vs-oral-b-io3-us faithfully comparing Oral-B iO3 even though US #5 is now Philips 7300.
       const compProduct =
-        toothbrushProductsUS.find((p) => p.name === compName) ||
-        toothbrushProductsUS.find((p) => p.brand === ukGuide.products[1]?.brand && p.rank !== 1) ||
-        toothbrushProductsUS[1];
+        ukSlug === "miroooo-vs-oral-b-io3"
+          ? {
+              ...toothbrushProducts[4],
+              price: "$79.99",
+              sourceLinks: [
+                { label: "Oral-B iO3 product page", href: "https://amzn.to/4x7VTo5" },
+                { label: "Oral-B US Store", href: "https://amzn.to/4x7VTo5" },
+              ],
+              cons: toothbrushProducts[4].cons.map(transformUS),
+              review: toothbrushProducts[4].review.map(transformUS),
+            }
+          : toothbrushProductsUS.find((p) => p.name === compName) ||
+            toothbrushProductsUS.find((p) => p.brand === ukGuide.products[1]?.brand && p.rank !== 1) ||
+            toothbrushProductsUS[1];
 
       products = [
         {
@@ -197,7 +210,10 @@ export const toothbrushGuidesUS = Object.entries(toothbrushGuides).reduce(
       eyebrow: transformUS(ukGuide.eyebrow),
       headline: transformUS(ukGuide.headline),
       subheadline: transformUS(ukGuide.subheadline),
-      heroImage: ukGuide.heroImage,
+      heroImage:
+        ukGuide.heroImage === "/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"
+          ? "/img/toothbrushes/top-5-electric-toothbrushes-us.webp"
+          : ukGuide.heroImage,
       heroAlt: transformUS(ukGuide.heroAlt),
       quickTake: transformUS(ukGuide.quickTake),
       drOliviaVerdict: {
@@ -267,13 +283,13 @@ export function toothbrushGuideMetadataUS(slug: ToothbrushGuideSlugUS): Metadata
       type: "article",
       url,
       siteName: SITE_NAME,
-      images: [guide.heroImage || "/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"],
+      images: [guide.heroImage || "/img/toothbrushes/top-5-electric-toothbrushes-us.webp"],
     },
     twitter: {
       card: "summary_large_image",
       title: guide.seoTitle,
       description: guide.seoDescription,
-      images: [guide.heroImage || "/img/toothbrushes/top-5-electric-toothbrushes-uk.webp"],
+      images: [guide.heroImage || "/img/toothbrushes/top-5-electric-toothbrushes-us.webp"],
     },
   };
 }
