@@ -335,7 +335,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
         "Skip the £199.99 brand markup of the Sonicare 9900. Miroooo Brush X2 delivers superior 45° Bass sweep cleaning, 90-day cobalt battery convenience, active gumline pressure protection, and unmatched aerospace aluminium durability for £69.",
     },
     intro: [
-      "Sonic toothbrushes have become the gold standard for gentle, effective plaque removal in the UK. Philips' top Sonicare 9900 (HX9990/12) pushes the price even higher—around £199.99—adding SenseIQ sensors and a slim travel case while still limiting users to a 14-day battery and single-button app-dependent handle.",
+      "Sonic toothbrushes have become the gold standard for gentle, effective plaque removal in the UK. Philips' top Sonicare 9900 pushes the price even higher—around £199.99—adding SenseIQ sensors and a slim travel case while still limiting users to a 14-day battery and single-button app-dependent handle.",
       "Miroooo Brush X2 (£69) elevates sonic oral care to next-generation flagship standards without the luxury markup. Engineered with an acoustic motor featuring 45° Bass sweep oscillation, an intelligent microprocessor with an active LED halo pressure sensor, a 90-day high-energy cobalt cell with universal USB-C fast charging, and a seamless aerospace aluminium unibody, it provides elite daily performance for over £130 less.",
     ],
     criteria: [

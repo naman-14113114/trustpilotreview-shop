@@ -135,9 +135,11 @@ function transformUS(text: string): string {
     .replace(/United Kingdom/g, "United States")
     .replace(/high-street/gi, "retail")
     .replace(/high street/gi, "retail")
-    // US English spelling normalization
+    // US English spelling & brand-wide simple-language normalization across all 13 US sub-pages
     .replace(/\bAluminium\b/g, "Aluminum")
     .replace(/\baluminium\b/g, "aluminum")
+    .replace(/Mouldy/g, "Moldy")
+    .replace(/mouldy/g, "moldy")
     .replace(/\bMould\b/g, "Mold")
     .replace(/\bmould\b/g, "mold")
     .replace(/\bColour\b/g, "Color")
@@ -146,7 +148,36 @@ function transformUS(text: string): string {
     .replace(/\bcentre\b/g, "center")
     .replace(/\bTravelling\b/g, "Traveling")
     .replace(/\btravelling\b/g, "traveling")
-    .replace(/acoustic motor/gi, "quiet motor");
+    .replace(/Chassis Material/g, "Brush Material")
+    .replace(/ \(HX9990\/12\)/g, "")
+    .replace(/USB-C [Ff]ast [Cc]harging/g, "USB-C charging")
+    .replace(/universal fast charging/gi, "universal USB-C charging")
+    .replace(/fast charging/gi, "charging")
+    .replace(/45° wide-angle Bass sweep/gi, "gentle deep-clean motion")
+    .replace(/45° Bass Sweep & Smart Pressure Halo/gi, "Smart Pressure Sensor")
+    .replace(/45° Bass sweep acoustic/gi, "gentle deep-clean")
+    .replace(/45° Bass Sweep/g, "Smart Deep Clean")
+    .replace(/45° Bass sweep/g, "gentle deep clean")
+    .replace(/whisper-quiet acoustic/gi, "whisper-quiet")
+    .replace(/Acoustic magnetic motor/gi, "Quiet magnetic motor")
+    .replace(/acoustic motor/gi, "quiet motor")
+    .replace(/acoustic engineering/gi, "modern engineering")
+    .replace(/acoustic dynamics/gi, "gentle sonic motion")
+    .replace(/acoustic technology/gi, "quiet technology")
+    .replace(/acoustic cleaning/gi, "gentle deep cleaning")
+    .replace(/acoustic vibrations/gi, "gentle sonic vibrations")
+    .replace(/acoustic sound/gi, "quiet sound")
+    .replace(/acoustic power/gi, "cleaning power")
+    .replace(/acoustic drive/gi, "quiet drive")
+    .replace(/\bAcoustic\b/g, "Quiet")
+    .replace(/\bacoustic\b/g, "quiet")
+    .replace(/360° smart pressure halo ring/gi, "smart pressure halo ring")
+    .replace(/360° smart pressure ring/gi, "smart pressure ring")
+    .replace(/360-degree smart pressure ring/gi, "smart pressure ring")
+    .replace(/360° /g, "")
+    .replace(/360-degree /g, "")
+    .replace(/Free Gifts Included/g, "3 Free Gifts Included")
+    .replace(/3 3 Free Gifts Included/g, "3 Free Gifts Included");
 }
 
 const UK_TO_US_SLUGS: Record<ToothbrushGuideSlug, ToothbrushGuideSlugUS> = {
@@ -185,6 +216,7 @@ export const toothbrushGuidesUS = Object.entries(toothbrushGuides).reduce(
                 { label: "Oral-B iO3 product page", href: "https://amzn.to/4x7VTo5" },
                 { label: "Oral-B US Store", href: "https://amzn.to/4x7VTo5" },
               ],
+              pros: toothbrushProducts[4].pros.map(transformUS),
               cons: toothbrushProducts[4].cons.map(transformUS),
               review: toothbrushProducts[4].review.map(transformUS),
             }
