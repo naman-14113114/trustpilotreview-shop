@@ -324,13 +324,13 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
     heroImage: images.philipsSonicare,
     heroAlt: "Miroooo Brush X2 vs Philips Sonicare 9900 Prestige Midnight Blue comparison",
     quickTake:
-      "While Philips Sonicare 9900 Prestige adds SenseIQ adaptive pressure sensing and a USB charging travel case, Miroooo Brush X2 decisively wins on daily practicality and reliability: it automates the 45° Bass sweep, includes an active LED halo pressure ring with on-handle mode switching, lasts over 6x longer on battery (90-day cobalt cell vs 14 days), avoids Sonicare's shaft rattle and charging failures (3.9★ Amazon rating with 18% 1-star reviews), and saves over £130 upfront (£69 complete package vs £199.99).",
+      "While Philips Sonicare 9900 Prestige adds SenseIQ adaptive pressure sensing and a USB charging travel case, Miroooo Brush X2 decisively wins on daily practicality and reliability: it automates the 45° Bass sweep, includes an active LED halo pressure ring with on-handle mode switching, lasts over 6x longer on battery (90-day cobalt cell vs 14 days), avoids Sonicare's shaft rattle and charging failures (4.3★ rating with 18% 1-star reviews), and saves over £130 upfront (£69 complete package vs £199.99).",
     drOliviaVerdict: {
       ...defaultDrOlivia,
       quote:
         "High vibration frequencies and app gimmicks do not guarantee better gum health or reliability. Miroooo Brush X2's 45° Bass sweep physically angles micro-bubbles along the gingival sulcus, delivering superior subgingival cleaning without the £199.99 markup or 9900 Prestige's reliability complaints.",
       clinicalRationale:
-        "Philips Sonicare 9900 Prestige relies on linear 62,000 movements/min vibrations and removes dedicated on-handle mode buttons, forcing patients to open a smartphone app just to adjust settings. Meanwhile, across 2,612 global Amazon reviews, 18% of buyers left 1-star ratings citing units breaking down, intermittent charging failures, and rattling shafts. Miroooo's CNC aerospace aluminium unibody eliminates these mechanical weak points with true IPX7 waterproofing, effortless 51g balance, and automated 45° Bass sweep motion.",
+        "Philips Sonicare 9900 Prestige relies on linear 62,000 movements/min vibrations and removes dedicated on-handle mode buttons, forcing patients to open a smartphone app just to adjust settings. Meanwhile, across 2,612 global reviews, 18% of buyers left 1-star ratings citing units breaking down, intermittent charging failures, and rattling shafts. Miroooo's CNC aerospace aluminium unibody eliminates these mechanical weak points with true IPX7 waterproofing, effortless 51g balance, and automated 45° Bass sweep motion.",
       recommendation:
         "Skip the £199.99 brand markup of the Sonicare 9900 Prestige. Miroooo Brush X2 delivers superior 45° Bass sweep cleaning, 90-day cobalt battery convenience, active gumline pressure protection, and unmatched aerospace aluminium durability for £69.",
     },
@@ -351,7 +351,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       "Verified UK customer reviews & 90-day money-back guarantee",
     ],
     winnerBullets: [
-      "Proven Reliability vs 18% 1-Star Complaints: Miroooo Brush X2's solid aluminium unibody avoids the Sonicare 9900 Prestige's reported charging failures, wobbly shafts, and early breakdowns (3.9★ across 2,612 global Amazon reviews).",
+      "Proven Reliability vs 18% 1-Star Complaints: Miroooo Brush X2's solid aluminium unibody avoids the Sonicare 9900 Prestige's reported charging failures, wobbly shafts, and early breakdowns (4.3★ across 2,612 global reviews).",
       "45° Bass Sweep & On-Handle Controls: Automatically applies the dentist-recommended 45° sweep with active LED halo feedback and effortless handle switching—no app required just to change modes.",
       "Massive 90-Day Cobalt Cell Battery: Up to 90 days (180 uses) per charge on universal USB-C beats Sonicare 9900's short 14-day battery life.",
       "Hygienic IPX7 Aluminium Body: Seamless 51g unibody resists drops and mould while weighing less than half of Sonicare's ~135g handle.",
@@ -389,7 +389,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       {
         feature: "Motor Reliability & Ratings",
         miroooo: "4.9★ verified rating; solid aluminium unibody (No shaft rattle)",
-        competitor: "3.9★ Amazon rating (18% 1-star reviews citing rattle & charging faults)",
+        competitor: "4.3★ rating (18% 1-star reviews citing rattle & charging faults)",
         whyItMatters: "Long-term reliability matters most on a flagship toothbrush you use twice every day.",
         advantage: "miroooo",
       },
@@ -454,7 +454,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       {
         question: "What causes Philips Sonicare toothbrushes to become loud and loose?",
         answer:
-          "Many Sonicare models use a vibrating metal shaft connected through an internal rubber gasket. On the 9900 Prestige, Amazon reviews also highlight wobbly tips, handle rattling, and intermittent charging faults. Miroooo's unibody aluminium architecture eliminates these weak points.",
+          "Many Sonicare models use a vibrating metal shaft connected through an internal rubber gasket. On the 9900 Prestige, buyer reviews also highlight wobbly tips, handle rattling, and intermittent charging faults. Miroooo's unibody aluminium architecture eliminates these weak points.",
       },
       {
         question: "How does Miroooo Brush X2's 90-day battery compare to the Sonicare 9900 Prestige?",

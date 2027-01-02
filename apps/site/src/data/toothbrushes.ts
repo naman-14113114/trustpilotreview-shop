@@ -290,10 +290,10 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     ],
     cons: [
       "Exorbitant £199.99 Price (RRP £299.99): Nearly 3x the price of Miroooo Brush X2 (£69), making it the most expensive electric toothbrush in this comparison with widespread buyer value-for-money complaints.",
-      "Low 3.9★ Amazon Rating (18% 1-Star Reviews): Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
-      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 Amazon mentions citing intermittent or failed charging.",
+      "4.3★ Rating With 18% 1-Star Reviews: Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
+      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 buyer mentions citing intermittent or failed charging.",
       "No On-Handle Mode Controls or Screen: Single-button handle omits an OLED display and forces you to open the smartphone app just to switch between its 5 modes and 3 intensities.",
-      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 Amazon mentions).",
+      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 buyer mentions).",
       "Sonic Buzz Noise & Shaft Rattle (~56–60dB): High-frequency sonic hum feels jarring in the ear, and buyers report wobbly tips, rattling handles, and vibration failures within weeks (far behind Miroooo Brush X2's <45dB acoustic motor).",
       "No Wall-Mounted Storage Dock: Ships with a countertop charging stand/puck instead of a space-saving magnetic wall dock, leaving handles cluttering damp bathroom sinks.",
       "Heavy Handle (~135g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium body, increasing wrist fatigue over 2-minute sessions.",
@@ -303,7 +303,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     ],
     review: [
       "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
-      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At £199.99 (RRP £299.99) it costs nearly 3x as much yet holds just a 3.9★ rating across 2,612 global Amazon reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey £10–£16 A3 replacement heads.",
+      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At £199.99 (RRP £299.99) it costs nearly 3x as much yet holds a 4.3★ rating across 2,612 global reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey £10–£16 A3 replacement heads.",
     ],
   },
   {
@@ -504,11 +504,11 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
       },
     ],
     cons: [
-      "Exorbitant $329.00 Price (List $379.96): Over 3.6x the price of Miroooo Brush X2 ($89), making it the most expensive electric toothbrush in this comparison with 277 Amazon value-for-money complaints.",
-      "Low 3.9★ Amazon Rating (18% 1-Star Reviews): Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
-      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 Amazon mentions citing intermittent or failed charging.",
+      "Exorbitant $329.00 Price (List $379.96): Over 3.6x the price of Miroooo Brush X2 ($89), making it the most expensive electric toothbrush in this comparison with 277 value-for-money complaints.",
+      "4.3★ Rating With 18% 1-Star Reviews: Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
+      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 buyer mentions citing intermittent or failed charging.",
       "No On-Handle Mode Controls or Screen: Single-button handle omits an OLED display and forces you to open the smartphone app just to switch between its 5 modes and 3 intensities.",
-      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 Amazon mentions).",
+      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 buyer mentions).",
       "Sonic Buzz Noise & Shaft Rattle (~56–60dB): High-frequency sonic hum feels jarring in the ear, and buyers report wobbly tips, rattling handles, and vibration failures within weeks (far behind Miroooo Brush X2's <45dB acoustic motor).",
       "No Wall-Mounted Storage Dock: Ships with a countertop charging stand/puck instead of a space-saving magnetic wall dock, leaving handles cluttering damp bathroom sinks.",
       "Heavy Handle (~135g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium body, increasing wrist fatigue over 2-minute sessions.",
@@ -518,7 +518,7 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
     ],
     review: [
       "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
-      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $329.00 (List $379.96) it costs over 3.6x as much yet holds just a 3.9★ rating across 2,612 global Amazon reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $12–$15 A3 replacement heads.",
+      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $329.00 (List $379.96) it costs over 3.6x as much yet holds a 4.3★ rating across 2,612 global reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $12–$15 A3 replacement heads.",
     ],
   },
   {
@@ -669,10 +669,10 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
     ],
     cons: [
       "Exorbitant $399 Price: Nearly 3x the price of Miroooo Brush X2 ($137), making it the most expensive electric toothbrush in this comparison with widespread buyer value-for-money complaints.",
-      "Low 3.9★ Amazon Rating (18% 1-Star Reviews): Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
-      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 Amazon mentions citing intermittent or failed charging.",
+      "4.3★ Rating With 18% 1-Star Reviews: Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
+      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 buyer mentions citing intermittent or failed charging.",
       "No On-Handle Mode Controls or Screen: Single-button handle omits an OLED display and forces you to open the smartphone app just to switch between its 5 modes and 3 intensities.",
-      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 Amazon mentions).",
+      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 buyer mentions).",
       "Sonic Buzz Noise & Shaft Rattle (~56–60dB): High-frequency sonic hum feels jarring in the ear, and buyers report wobbly tips, rattling handles, and vibration failures within weeks (far behind Miroooo Brush X2's <45dB acoustic motor).",
       "No Wall-Mounted Storage Dock: Ships with a countertop charging stand/puck instead of a space-saving magnetic wall dock, leaving handles cluttering damp bathroom sinks.",
       "Heavy Handle (~135g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium body, increasing wrist fatigue over 2-minute sessions.",
@@ -682,7 +682,7 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
     ],
     review: [
       "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
-      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $399 it costs nearly 3x as much yet holds just a 3.9★ rating across 2,612 global Amazon reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $20–$27 A3 replacement heads.",
+      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $399 it costs nearly 3x as much yet holds a 4.3★ rating across 2,612 global reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $20–$27 A3 replacement heads.",
     ],
   },
   {
