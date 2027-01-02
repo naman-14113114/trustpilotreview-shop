@@ -403,7 +403,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
       {
         feature: "Battery Life & Charger",
         miroooo: "90 Days (Cobalt cell with universal USB-C charging)",
-        competitor: "14 Days (Countertop charging stand & USB travel case)",
+        competitor: "14 Days (Countertop charging stand & travel case)",
         whyItMatters: "90-day USB-C charging means ~4 charges a year instead of 26 bi-weekly recharges.",
         advantage: "miroooo",
       },

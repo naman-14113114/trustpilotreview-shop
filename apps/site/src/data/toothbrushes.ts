@@ -300,7 +300,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     pros: [
       "SenseIQ Adaptive Technology: Automatically adjusts to your brushing pressure, motion, and coverage, easing off intensity if you press too hard.",
       "A3 All-in-One Brush Head: Angled bristle design targets plaque, gum care, and everyday surface stains in a single head.",
-      "Travel Case with USB-C Port: Includes a slim vegan-leather travel case that charges via USB-C (the brush handle itself still sits on a countertop charging puck at home).",
+      "Travel Case: Includes a slim protective travel case for carrying your brush on the go (the brush handle charges on a countertop puck at home).",
       "Seamless Unibody Handle: Sleek handle with a subtle base pressure light ring and offline session sync to the Sonicare app.",
     ],
     cons: [
@@ -365,13 +365,14 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     ],
     cons: [
       "Black Mould & \"Gunk\" Buildup: The hollow iO brush head collar and handle shaft trap moisture and toothpaste slurry, requiring users to detach, rinse, and towel-dry after every brush to avoid black mould.",
+      "Steep £179.99 Price: Over 2.6x Miroooo Brush X2's £69 price for a heavier, louder handle without a wall-mounted dock.",
       "Very Noisy Operation (~62–64dB+): Mechanical oscillating-rotating drive produces a loud hum and whine that vibrates through teeth and jawbone (far louder than Miroooo Brush X2's whisper-quiet <45dB).",
       "Short 10–14 Day Battery & Sudden Drain Reports: Requires recharging every 1–2 weeks—far behind Miroooo Brush X2's 90-day cobalt cell—with owners reporting sudden 100%-to-0% battery drops.",
       "Clunky Bluetooth App Tracking: Real-time AI zone tracking frequently misses brushed areas and requires bringing your phone into the bathroom every session.",
       "Splatter & Toothpaste Leakage: High-frequency micro-vibrations combined with rotation cause foamy saliva to spray or leak down the handle seams.",
       "No Wall-Mounted Storage Dock: Ships with a flat countertop magnetic puck instead of a space-saving magnetic wall dock.",
       "Heavy Handle (~134g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium unibody.",
-      "Steep £179.99 Price & Only 2-Year Warranty: Over 2.6x Miroooo Brush X2's £69 price with only a 2-year limited warranty vs Miroooo's 3-year comprehensive coverage.",
+      "Only 2-Year Limited Warranty: Backed by a basic 2-year limited warranty, trailing Miroooo Brush X2's 3-year comprehensive coverage.",
       "Standard 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
@@ -548,13 +549,14 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
     ],
     cons: [
       "Black Mold & \"Gunk\" Buildup: The hollow iO brush head collar and handle shaft trap moisture and toothpaste slurry, requiring users to detach, rinse, and towel-dry after every brush to avoid black mold.",
+      "Steep $215.00 Price: Over 2.4x Miroooo Brush X2's $89 price for a heavier, louder handle without a wall-mounted dock.",
       "Very Noisy Operation (~62–64dB+): Mechanical oscillating-rotating drive produces a loud hum and whine that vibrates through teeth and jawbone (far louder than Miroooo Brush X2's whisper-quiet <45dB).",
       "Short 10–14 Day Battery & Sudden Drain Reports: Requires recharging every 1–2 weeks—far behind Miroooo Brush X2's 90-day cobalt cell—with owners reporting sudden 100%-to-0% battery drops.",
       "Clunky Bluetooth App Tracking: Real-time AI zone tracking frequently misses brushed areas and requires bringing your phone into the bathroom every session.",
       "Splatter & Toothpaste Leakage: High-frequency micro-vibrations combined with rotation cause foamy saliva to spray or leak down the handle seams.",
       "No Wall-Mounted Storage Dock: Ships with a flat countertop magnetic puck instead of a space-saving magnetic wall dock.",
       "Heavy Handle (~134g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminum unibody.",
-      "Steep $215.00 Price & Only 2-Year Warranty: Over 2.4x Miroooo Brush X2's $89 price with only a 2-year limited warranty vs Miroooo's 3-year comprehensive coverage.",
+      "Only 2-Year Limited Warranty: Backed by a basic 2-year limited warranty, trailing Miroooo Brush X2's 3-year comprehensive coverage.",
       "Standard 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
@@ -654,7 +656,7 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
       "Standard 2-Year Warranty & 30-Day Return Window: Falls short of Miroooo Brush X2's 3-year comprehensive warranty and 90-day risk-free home trial.",
     ],
     review: [
-      "The Philips Sonicare 7300 slots in as Philips' mid-tier smart brush, bundling 3 brush heads, a travel case, 4 modes with 3 intensity levels (12 settings), and a visual base pressure ring.",
+      "The Philips Sonicare 7300 slots in as Philips' mid-tier smart brush, bundling 3 brush heads, a travel case, 4 modes with 3 intensity levels, and a visual base pressure ring.",
       "Where it falls behind Miroooo Brush X2 is everyday value and charging convenience. At $139.96 it costs over $50 more than Miroooo X2 ($89) yet skips a wall power adapter, takes up to 24 hours for a full USB-A recharge, delivers only 21 days of battery life, and lacks a wall-mounted storage dock. Combined with a bulky composite plastic handle, durability complaints, a 2-year warranty, and a 30-day return window, Miroooo X2 offers far better long-term value.",
     ],
   },
@@ -707,13 +709,14 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
     ],
     cons: [
       "Black Mould & \"Gunk\" Buildup: The hollow iO brush head collar and handle shaft trap moisture and toothpaste slurry, requiring users to detach, rinse, and towel-dry after every brush to avoid black mould.",
+      "Steep $326 Price: Nearly 2.4x Miroooo Brush X2's $137 price for a heavier, louder handle without a wall-mounted dock.",
       "Very Noisy Operation (~62–64dB+): Mechanical oscillating-rotating drive produces a loud hum and whine that vibrates through teeth and jawbone (far louder than Miroooo Brush X2's whisper-quiet <45dB).",
       "Short 10–14 Day Battery & Sudden Drain Reports: Requires recharging every 1–2 weeks—far behind Miroooo Brush X2's 90-day cobalt cell—with owners reporting sudden 100%-to-0% battery drops.",
       "Clunky Bluetooth App Tracking: Real-time AI zone tracking frequently misses brushed areas and requires bringing your phone into the bathroom every session.",
       "Splatter & Toothpaste Leakage: High-frequency micro-vibrations combined with rotation cause foamy saliva to spray or leak down the handle seams.",
       "No Wall-Mounted Storage Dock: Ships with a flat countertop magnetic puck instead of a space-saving magnetic wall dock.",
       "Heavy Handle (~134g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium unibody.",
-      "Steep $326 Price & Only 2-Year Warranty: Nearly 2.4x Miroooo Brush X2's $137 price with only a 2-year limited warranty vs Miroooo's 3-year comprehensive coverage.",
+      "Only 2-Year Limited Warranty: Backed by a basic 2-year limited warranty, trailing Miroooo Brush X2's 3-year comprehensive coverage.",
       "Standard 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
