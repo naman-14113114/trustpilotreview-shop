@@ -143,11 +143,11 @@ export const MIROOOO_X_DATASET_US: RankedToothbrushProduct = {
   price: "$89",
   compareAt: "$178",
   bundle: {
-    totalValue: "$45",
+    totalValue: "$59",
     items: [
       {
         name: "Luxury Travel Case",
-        value: "$20",
+        value: "$31",
         image: "/img/toothbrushes/miroooo-brush-x2-luxury-travel-case-gift.webp",
         description: "Slim aerospace-grade travel protection case",
       },
@@ -159,7 +159,7 @@ export const MIROOOO_X_DATASET_US: RankedToothbrushProduct = {
       },
       {
         name: "Free Brush Heads",
-        value: "$10",
+        value: "$13",
         image: "/img/toothbrushes/miroooo-brush-x2-free-brush-heads-gift.webp",
         description: "High-density micro-diamond replacement brush heads",
       },
@@ -311,7 +311,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     name: "Oral-B iO Series 7 Electric Toothbrush",
     brand: "Oral-B",
     image: "/img/toothbrushes/oral-b-io6-comparison.png",
-    imageAlt: "Oral-B iO Series 7 Black Onyx Electric Toothbrush with OLED Display & 5 Cleaning Modes",
+    imageAlt: "Oral-B iO Series 7 White Alabaster Electric Toothbrush with OLED Display & 5 Cleaning Modes",
     price: "£179.99",
     rating: 4.1,
     ratingLabel: "Editorial rating",
@@ -362,7 +362,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
       "Standard 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
-      "The Oral-B iO Series 7 (Black Onyx) appeals to shoppers who want real-time OLED screen coaching, 5 cleaning modes, and Oral-B's fast 3-hour magnetic charger alongside a charging travel case and 2 brush heads. Its round head delivers a classic mechanical clean backed by a 360° visual pressure ring.",
+      "The Oral-B iO Series 7 (White Alabaster) appeals to shoppers who want real-time OLED screen coaching, 5 cleaning modes, and Oral-B's fast 3-hour magnetic charger alongside a charging travel case and 2 brush heads. Its round head delivers a classic mechanical clean backed by a 360° visual pressure ring.",
       "Where it falls sharply behind Miroooo Brush X2 is daily maintenance, sound, and ownership cost. Long-term owners frequently report black mould and slime trapping inside the hollow iO head and handle collar unless detached and dried after every single use, the motor runs loud (~62–64dB), the handle is heavy (~134g), battery life lasts only 10–14 days with sudden-drain reports, it lacks a wall-mounted dock, carries only a 2-year warranty, and its £179.99 price plus pricey £8–£12 proprietary iO refills makes two-year ownership dramatically more expensive.",
     ],
   },
@@ -492,14 +492,15 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
   {
     ...toothbrushProducts[1],
     price: "$329.00",
+    ctaUrl: "https://link.amazon/B09dvxR55",
     sourceLinks: [
       {
         label: "Philips Sonicare 9900 Prestige product page",
-        href: "https://amzn.to/4hQE7BS",
+        href: "https://link.amazon/B09dvxR55",
       },
       {
         label: "Philips US Store",
-        href: "https://amzn.to/4hQE7BS",
+        href: "https://link.amazon/B09dvxR55",
       },
     ],
     cons: [
@@ -523,14 +524,15 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
   {
     ...toothbrushProducts[2],
     price: "$215.00",
+    ctaUrl: "https://link.amazon/B00UTJfEX",
     sourceLinks: [
       {
         label: "Oral-B iO7 product page",
-        href: "https://amzn.to/4wLZUyf",
+        href: "https://link.amazon/B00UTJfEX",
       },
       {
         label: "Oral-B US Store",
-        href: "https://amzn.to/4wLZUyf",
+        href: "https://link.amazon/B00UTJfEX",
       },
     ],
     cons: [
@@ -546,21 +548,22 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
       "Standard 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
-      "The Oral-B iO Series 7 (Black Onyx) appeals to shoppers who want real-time OLED screen coaching, 5 cleaning modes, and Oral-B's fast 3-hour magnetic charger alongside a charging travel case and 2 brush heads. Its round head delivers a classic mechanical clean backed by a 360° visual pressure ring.",
+      "The Oral-B iO Series 7 (White Alabaster) appeals to shoppers who want real-time OLED screen coaching, 5 cleaning modes, and Oral-B's fast 3-hour magnetic charger alongside a charging travel case and 2 brush heads. Its round head delivers a classic mechanical clean backed by a 360° visual pressure ring.",
       "Where it falls sharply behind Miroooo Brush X2 is daily maintenance, sound, and ownership cost. Long-term owners frequently report black mould and slime trapping inside the hollow iO head and handle collar unless detached and dried after every single use, the motor runs loud (~62–64dB), the handle is heavy (~134g), battery life lasts only 10–14 days with sudden-drain reports, it lacks a wall-mounted dock, carries only a 2-year warranty, and its $215.00 price plus pricey $8–$15 proprietary iO refills makes two-year ownership dramatically more expensive.",
     ],
   },
   {
     ...toothbrushProducts[3],
     price: "$119.99",
+    ctaUrl: "https://link.amazon/B0dAGSqIf",
     sourceLinks: [
       {
         label: "SURI Pro 2.0 product page",
-        href: "https://amzn.to/4wRV2YF",
+        href: "https://link.amazon/B0dAGSqIf",
       },
       {
         label: "SURI US Store",
-        href: "https://amzn.to/4wRV2YF",
+        href: "https://link.amazon/B0dAGSqIf",
       },
     ],
     pros: [
@@ -679,7 +682,7 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
       "Standard 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
-      "The Oral-B iO Series 7 (Black Onyx) appeals to shoppers who want real-time OLED screen coaching, 5 cleaning modes, and Oral-B's fast 3-hour magnetic charger alongside a charging travel case and 2 brush heads. Its round head delivers a classic mechanical clean backed by a 360° visual pressure ring.",
+      "The Oral-B iO Series 7 (White Alabaster) appeals to shoppers who want real-time OLED screen coaching, 5 cleaning modes, and Oral-B's fast 3-hour magnetic charger alongside a charging travel case and 2 brush heads. Its round head delivers a classic mechanical clean backed by a 360° visual pressure ring.",
       "Where it falls sharply behind Miroooo Brush X2 is daily maintenance, sound, and ownership cost. Long-term owners frequently report black mould and slime trapping inside the hollow iO head and handle collar unless detached and dried after every single use, the motor runs loud (~62–64dB), the handle is heavy (~134g), battery life lasts only 10–14 days with sudden-drain reports, it lacks a wall-mounted dock, carries only a 2-year warranty, and its $326 price plus pricey $10–$20 proprietary iO refills makes two-year ownership dramatically more expensive.",
     ],
   },

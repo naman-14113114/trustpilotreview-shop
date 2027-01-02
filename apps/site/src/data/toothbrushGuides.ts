@@ -161,7 +161,7 @@ export const toothbrushGuides: Record<ToothbrushGuideSlug, ToothbrushGuide> = {
     subheadline:
       "Oral-B iO7 brings interactive OLED coaching and 5 modes at £179.99. Miroooo Brush X2 delivers whisper-quiet acoustic power with 45° Bass sweeping, a 51g aerospace aluminium body, and a 90-day cobalt battery with universal USB-C charging at £69. Here is the clinical breakdown for UK buyers.",
     heroImage: images.oralBiO6,
-    heroAlt: "Miroooo Brush X2 vs Oral-B iO7 Black Onyx electric toothbrush comparison",
+    heroAlt: "Miroooo Brush X2 vs Oral-B iO7 White Alabaster electric toothbrush comparison",
     quickTake:
       "While Oral-B iO7 offers an OLED screen, 5 modes, and a 3-hour magnetic charger, Miroooo Brush X2 decisively wins on ergonomic comfort (51g vs 134g), whisper-quiet sound (<45dB vs ~62–64dB), mould-free unibody hygiene, 90-day cobalt battery with universal USB-C charging, affordable refills, and complete included package accessories (Luxury Travel Case, Wall-Mounted Storage, free brush heads) at less than half the price (£69 vs £179.99).",
     drOliviaVerdict: {

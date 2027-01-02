@@ -12902,3 +12902,96 @@ ext/image unconfigured host 500 error that was crashing the page.
   - Browser QA (`bc652736-5bf7-4789-94d0-9aa5162821a1`) on `http://localhost:3052` (`1440×900` & `390×844`): HTTP `200`, `0` broken visible images, `0` first-party console errors, `0` mobile overflow on UK/US/AU main pages & `/miroooo-vs-oral-b-io6-us`. Host-verified screenshot: `final_step_23.png`. Local server cleanly stopped.
 - **Commit & Push Status**:
   - Staging and pushing the clean changeset (`13` modified files + `CONTEXT.md`) to `origin/main` per explicit user instruction.
+
+
+## 2027-01-02 (Follow-up 2) — Updated US-Only Affiliate Links for Philips 9900, Oral-B iO7 & SURI Pro 2.0 (Local Only)
+
+- **Date / Time**: 2027-01-02T10:06:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request:
+    - US Oral-B iO7: `https://link.amazon/B00UTJfEX` (US pages only)
+    - US Philips 9900: `https://link.amazon/B09dvxR55` (US pages only)
+    - US SURI Pro 2.0: `https://link.amazon/B0dAGSqIf` (US pages only)
+    - `"don't leave any page of US"`
+  - Protected Scope: Strictly `toothbrushProductsUS` ranks 2, 3, and 4 in `apps/site/src/data/toothbrushes.ts` (all 14 US brush pages). Zero edits to UK or AU affiliate links, `#1 Miroooo X2`, `#5 Oral-B iO3`, images, prices, copy, other product families, or outside repositories. Held locally without commit/push per Rule 4 (no publish instruction in this turn).
+- **Starting & Ending Git State**:
+  - Branch: `main` at `f3ec58b` matching `origin/main` (`0/0` before edits).
+  - Ending: Modified locally in `apps/site/src/data/toothbrushes.ts` and `CONTEXT.md`.
+- **Changed File**:
+  - `apps/site/src/data/toothbrushes.ts` (`toothbrushProductsUS`):
+    - Added explicit `ctaUrl` (previously inherited from `toothbrushProducts`!) and updated both `sourceLinks` entries:
+      - `#2 Philips Sonicare 9900 Prestige (US)`: `https://link.amazon/B09dvxR55`
+      - `#3 Oral-B iO Series 7 (US)`: `https://link.amazon/B00UTJfEX`
+      - `#4 SURI Pro 2.0 (US)`: `https://link.amazon/B0dAGSqIf`
+- **Verification Executed**:
+  - `pnpm --filter @trustpilotreview/site typecheck`: **PASS** (`0` errors).
+  - `pnpm --filter @trustpilotreview/site lint`: **PASS** (`0` errors).
+  - `pnpm verify:parity`: **PASS** (Exit Code `0`).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: **PASS** (`130/130` static routes).
+  - 42-page HTML link audit (`audit_us_links.py`): **0 FAIL** — all `14/14` US pages verified containing exact new `link.amazon` URLs and **0** old UK `amzn.to` URLs for Philips/iO7/SURI (`4` occurrences on main US page, `7` on guide/battle pages); all `14/14` UK and `14/14` AU pages verified containing **0** `link.amazon` leaks.
+  - Note: Skipped extra browser session since this was a pure `href` data change verified directly in the built SSR HTML of all 42 routes.
+- **Commit & Push Status**:
+  - Local working tree only (`f3ec58b` remains `HEAD` and `origin/main`). Awaiting explicit user confirmation to commit and push.
+
+
+## 2027-01-02 (Follow-up 3) — Switched `Christmas Extended` to `New Year Extended` Across All 42 Brush Pages (UK, US & AU, Local Only)
+
+- **Date / Time**: 2027-01-02T10:09:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"change christmas extended to New Year Extended every where in all countries on all brush pages"`
+  - Protected Scope: Strictly `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (shared by all 42 UK/US/AU brush pages). Zero edits to LED masks, hair dryers, other product families, prices, links, or outside repositories. Held locally without commit/push per Rule 4 (no publish instruction in this turn; previous US-only `link.amazon` edit in `toothbrushes.ts` also remains local).
+- **Changed File**:
+  - `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+    1. `PackagePanel` amber highlight pill: `Christmas Extended` -> `New Year Extended`
+    2. `ProductCard` `#1` price badge: `CHRISTMAS EXTENDED` -> `NEW YEAR EXTENDED`
+    3. `CompetitorComparisonTable` `#1` price badge: `CHRISTMAS EXTENDED` -> `NEW YEAR EXTENDED`
+- **Verification Executed**:
+  - `typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): **PASS** (`0` errors).
+  - 42/42 built brush HTML audit: **42/42 PASS, 0 FAIL** (`NEW YEAR EXTENDED` = `2`, `New Year Extended` = `1`, `christmas` = `0` on every single UK, US, and AU brush page).
+- **Commit & Push Status**:
+  - Local working tree only (`f3ec58b` remains `HEAD` and `origin/main`). Modified files pending push confirmation: `toothbrushes.ts` (US affiliate links), `ElectricToothbrushesAdvertorial.tsx` (`New Year Extended`), and `CONTEXT.md`.
+
+
+## 2027-01-02 (Follow-up 4) — Replaced Black iO7 with Clean Zero-Rupture White Alabaster Oral-B iO7 (`B088CFK5VQ`) Across All 42 Brush Pages (Local Only)
+
+- **Date / Time**: 2027-01-02T10:15:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"I said u have to add this white variant of io7 not blue one https://www.amazon.com/dp/B088CFK5VQ?... and be clean at imaeg of brush only as cureent got rupture fix this all on all brush pages specifically in US, change black variant to white keeping all rest things as it is"`
+  - Protected Scope: Strictly Oral-B iO7 variant image + `"Black Onyx" -> "White Alabaster"` text across `oral-b-io6-comparison.png`, `top-4-competitors-container-bar.{png,webp}`, `top-5-electric-toothbrushes-uk.{png,webp}`, `toothbrushes.ts`, and `toothbrushGuides.ts`. Preserved all US `link.amazon` URLs (including `https://link.amazon/B00UTJfEX` for iO7), `New Year Extended` labels, prices, ranks, pros/cons, Philips 9900 Midnight Blue, SURI Pro 2.0, and Oral-B iO3. Held locally without commit/push per Rule 4 (no publish instruction in this turn).
+- **Clean White Alabaster Extraction**:
+  - Source: Official `1200×1200` straight-front pure-white-background **Oral-B iO Series 7 White Alabaster** packshot (`i5.walmartimages.com/...`, completely unoccluded from bristle tips to silver base edge — zero puck, zero shadow, zero rupture).
+  - Extracted via OpenCV pure-white flood-fill (`min(RGB) >= 248, max-min <= 4`) + external contour fill (`cv2.FILLED`) so white handle pixels stay 100% solid opaque with smooth 1px anti-aliased borders (`85×713` trimmed, inspected on green & white backdrops).
+  - Updated:
+    1. `apps/site/public/img/toothbrushes/oral-b-io6-comparison.png` (`600×600` RGBA, `h=519px`, `34,625` bytes)
+    2. `apps/site/public/img/toothbrushes/top-4-competitors-container-bar.png` & `.webp` (`Slot 2`, `cx=430, y=83, h=265`)
+    3. `apps/site/public/img/toothbrushes/top-5-electric-toothbrushes-uk.png` & `.webp` (`Slot 2` patched cleanly from updated bar)
+- **Copy Updated**:
+  - `apps/site/src/data/toothbrushes.ts`: 4 replacements (`Black Onyx` -> `White Alabaster` across `imageAlt` and UK/US/AU reviews).
+  - `apps/site/src/data/toothbrushGuides.ts`: 1 replacement (`Black Onyx` -> `White Alabaster` in `heroAlt`).
+- **Verification Executed**:
+  - `rg -i "Black Onyx"`: `0` matches left in brush data/components.
+  - `typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): **PASS** (`0` errors).
+  - Browser QA (`60a1ba69-50dd-4875-9c2c-4e1054231ef2`) on `http://localhost:3053` (`1440×900` & `390×844`): verified HTTP `200`, zero rupture/artifacts on White Alabaster iO7 in hero banner, `#rank-3` card, comparison table, and `/miroooo-vs-oral-b-io6-us`, `NEW YEAR EXTENDED` present (`0` `Christmas`), exact US `link.amazon` links (`B09dvxR55`, `B00UTJfEX`, `B0dAGSqIf`), `0` broken visible images, `0` mobile overflow. Host-verified screenshot: `final_step_16.png`. Local server cleanly stopped.
+- **Commit & Push Status**:
+  - Local working tree only (`f3ec58b` remains `HEAD` and `origin/main`). Pending push confirmation for the combined US-only affiliate links + `New Year Extended` + White Alabaster iO7 changeset (`9` modified files including `CONTEXT.md`).
+
+
+## 2027-01-02 (Follow-up 5) — Updated US Free Gift Values (`$59`: `$31` / `$15` / `$13`) Across All 14 US Brush Pages & Pushed Combined Clean Changeset
+
+- **Date / Time**: 2027-01-02T10:19:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"fix price of free gifts in US pages see my website travel case 31, wall mount 15, heads 13 fix it on all brush pages in US only and push all clean code to github make all changes live"` (with live screenshot showing `$49 Value`, `$25 value`, `$12 value`, `$12 value`, and `Christmas Extended`).
+  - Protected Scope: US free gift values (`$59 Value` = `$31` + `$15` + `$13`) only — UK (`£39 Value`: `£19`/`£10`/`£10`) and AU (`$69 Value`: `$35`/`$18`/`$16`) preserved untouched. Publishing together with the 3 verified local follow-up edits (`US link.amazon` URLs, `New Year Extended` across all 42 pages, and clean zero-rupture **White Alabaster** Oral-B iO7 cutout/copy).
+- **Changed Files (US Free Gifts)**:
+  1. `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx` (`PackagePanel` US object: `total: "$59 Value"`, `case: "$31 value"`, `dock: "$15 value"`, `heads: "$13 value"`).
+  2. `apps/site/src/data/toothbrushes.ts` (`MIROOOO_X_DATASET_US.bundle`: `totalValue: "$59"`, items `"$31"`, `"$15"`, `"$13"`).
+  3. `apps/site/src/data/toothbrushGuidesUS.ts` (`MIROOOO_PACKAGE_CONTENTS_US` & `transformUS`: `$59`, `$31`, `$15`, `$13`).
+- **Verification Executed**:
+  - `typecheck`, `lint`, `verify:parity`, and `next build --webpack` (`130/130` static routes): **PASS** (`0` errors).
+  - Combined **42/42** built HTML audit: **42/42 PASS, 0 FAIL** covering US gift values (`$59`/`$31`/`$15`/`$13`), UK (`£39`) & AU (`$69`) intact, US `link.amazon` links with zero leaks, `New Year Extended` (`0` `Christmas`), and `White Alabaster` (`0` `Black Onyx`).
+- **Commit & Push Status**:
+  - Fetching `origin`, committing the clean 10-file changeset, and pushing to `origin/main` per explicit user instruction (`"push all clean code to github make all changes live"`).

@@ -35,11 +35,11 @@ export type ToothbrushGuideSlugUS =
   | "miroooo-brush-x-us-review-2026";
 
 export const MIROOOO_PACKAGE_CONTENTS_US = {
-  totalValue: "$45",
+  totalValue: "$59",
   items: [
     {
       name: "Luxury Travel Case",
-      value: "$20",
+      value: "$31",
       image: "/img/toothbrushes/miroooo-brush-x2-luxury-travel-case-gift.webp",
       description: "Slim aerospace-grade travel protection case",
     },
@@ -51,7 +51,7 @@ export const MIROOOO_PACKAGE_CONTENTS_US = {
     },
     {
       name: "Free Brush Heads",
-      value: "$10",
+      value: "$13",
       image: "/img/toothbrushes/miroooo-brush-x2-free-brush-heads-gift.webp",
       description: "High-density micro-diamond replacement brush heads",
     },
@@ -121,10 +121,10 @@ function transformUS(text: string): string {
     .replace(/£85/g, "$119.99")
     .replace(/£79\.99/g, "$79.99")
     .replace(/£75/g, "$79.99")
-    .replace(/£35/g, "$45")
-    .replace(/£16/g, "$20")
+    .replace(/£35/g, "$59")
+    .replace(/£16/g, "$31")
     .replace(/£10/g, "$15")
-    .replace(/£9(?!\d)/g, "$10")
+    .replace(/£9(?!\d)/g, "$13")
     // Regional terminology
     .replace(/\bRRP\b/g, "MSRP")
     .replace(/\bfree UK prepaid\b/g, "free US prepaid")
