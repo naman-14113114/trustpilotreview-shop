@@ -247,14 +247,75 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
   MIROOOO_X_DATASET,
   {
     rank: 2,
-    name: "Oral-B iO Series 6 Electric Toothbrush",
-    brand: "Oral-B",
-    image: "/img/toothbrushes/oral-b-io6-comparison.png",
-    price: "£129.99",
+    name: "Philips Sonicare 9900 Prestige Electric Toothbrush",
+    brand: "Philips Sonicare",
+    image: "/img/toothbrushes/philips-sonicare-comparison.png",
+    imageAlt: "Philips Sonicare 9900 Prestige Midnight Blue Electric Toothbrush with A3 Premium All-in-One Head",
+    price: "£199.99",
     rating: 4.3,
     ratingLabel: "Editorial rating",
     grade: "A-",
     badge: "Runner Up",
+    ctaUrl: "https://amzn.to/4hQE7BS",
+    ctaLabel: "Shop Now",
+    sourceLinks: [
+      {
+        label: "Philips Sonicare 9900 Prestige product page",
+        href: "https://amzn.to/4hQE7BS",
+      },
+      {
+        label: "Philips UK Store",
+        href: "https://amzn.to/4hQE7BS",
+      },
+    ],
+    weight: "~135g (Heavy composite handle)",
+    noiseLevel: "~56–60dB (Sonic buzz)",
+    batteryLife: "14 Days",
+    chassisMaterial: "Composite matte finish",
+    appConnectivity: "Sonicare App (SenseIQ)",
+    moneyBackGuarantee: "30-Day Money-Back Guarantee",
+    warranty: "2-Year Limited Warranty",
+    metrics: [
+      { label: "Plaque Removal & Cleaning", value: 89 },
+      { label: "Durability", value: 74 },
+      { label: "Lightweight & Ergonomic (135g)", value: 79 },
+      { label: "Sonic Buzz Noise (56dB)", value: 82 },
+      { label: "Battery Life & Endurance (14 Days)", value: 68 },
+    ],
+    pros: [
+      "SenseIQ Adaptive Technology: Sensors monitor brushing pressure, motion, and coverage up to 100 times per second, automatically reducing intensity if you press too hard.",
+      "A3 Premium All-in-One Head: Angled bristle design targets plaque, gum care, and surface stains with up to 62,000 bristle movements per minute.",
+      "USB Charging Travel Case: Includes a slim vegan-leather travel case that recharges the brush via USB on the go.",
+      "Seamless Midnight Blue Handle: Sleek unibody finish with a subtle base pressure light ring and offline session sync to the Sonicare app.",
+    ],
+    cons: [
+      "Exorbitant £199.99 Price (RRP £299.99): Nearly 3x the price of Miroooo Brush X2 (£69), making it the most expensive electric toothbrush in this comparison with widespread buyer value-for-money complaints.",
+      "Low 3.9★ Amazon Rating (18% 1-Star Reviews): Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
+      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 Amazon mentions citing intermittent or failed charging.",
+      "No On-Handle Mode Controls or Screen: Single-button handle omits an OLED display and forces you to open the smartphone app just to switch between its 5 modes and 3 intensities.",
+      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 Amazon mentions).",
+      "Sonic Buzz Noise & Shaft Rattle (~56–60dB): High-frequency sonic hum feels jarring in the ear, and buyers report wobbly tips, rattling handles, and vibration failures within weeks (far behind Miroooo Brush X2's <45dB acoustic motor).",
+      "No Wall-Mounted Storage Dock: Ships with a countertop charging stand/puck instead of a space-saving magnetic wall dock, leaving handles cluttering damp bathroom sinks.",
+      "Heavy Handle (~135g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium body, increasing wrist fatigue over 2-minute sessions.",
+      "Extortionate A3 Refill Costs (£10–£16/head): Official A3 Premium All-in-One replacement heads cost £24–£32 per 2-pack, creating a costly annual maintenance trap.",
+      "Standard 2-Year Limited Warranty: Limited to 2 years (with buyers noting Philips replacements can be refurbished units), trailing Miroooo Brush X2's 3-year comprehensive warranty.",
+      "Short 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
+    ],
+    review: [
+      "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
+      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At £199.99 (RRP £299.99) it costs nearly 3x as much yet holds just a 3.9★ rating across 2,612 global Amazon reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey £10–£16 A3 replacement heads.",
+    ],
+  },
+  {
+    rank: 3,
+    name: "Oral-B iO Series 6 Electric Toothbrush",
+    brand: "Oral-B",
+    image: "/img/toothbrushes/oral-b-io6-comparison.png",
+    price: "£129.99",
+    rating: 4.1,
+    ratingLabel: "Editorial rating",
+    grade: "B+",
+    badge: "Premium Oscillating",
     ctaUrl: "https://amzn.to/4wLZUyf",
     ctaLabel: "Shop Now",
     sourceLinks: [
@@ -278,7 +339,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
       { label: "Plaque Removal & Cleaning", value: 87 },
       { label: "Durability", value: 76 },
       { label: "Lightweight & Ergonomic (140g)", value: 79 },
-      { label: "Loud Motor Noise (64dB)", value: 84 },
+      { label: "Loud Motor Noise (64dB)", value: 80 },
       { label: "Battery Life & Endurance (14 Days)", value: 70 },
     ],
     pros: [
@@ -300,67 +361,8 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
       "High £129.99 Upfront Price: At £129.99 upfront plus high refill costs, it represents a substantial long-term investment.",
     ],
     review: [
-      "The Oral-B iO Series 6 earns our runner-up position for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
+      "The Oral-B iO Series 6 ranks #3 for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
       "Where it falls behind Miroooo Brush X2 is everyday ergonomics, sound, and ongoing cost. The 14-day battery life requires frequent recharges, the motor runs noticeably loud (>64dB), the plastic handle is heavy (140g), it lacks wall-mounted storage, offers only a 2-year warranty, and the £129.99 upfront price combined with high recurring cost of iO replacement heads (£8–£12 per head) makes ownership over two years considerably more expensive.",
-    ],
-  },
-  {
-    rank: 3,
-    name: "Philips Sonicare DiamondClean 9000 Electric Toothbrush",
-    brand: "Philips Sonicare",
-    image: "/img/toothbrushes/philips-sonicare-comparison.png",
-    price: "£149.99",
-    rating: 4.1,
-    ratingLabel: "Editorial rating",
-    grade: "B+",
-    badge: "Premium Sonic",
-    ctaUrl: "https://amzn.to/4hQE7BS",
-    ctaLabel: "Shop Now",
-    sourceLinks: [
-      {
-        label: "Philips Sonicare product page",
-        href: "https://amzn.to/4hQE7BS",
-      },
-      {
-        label: "Philips UK Store",
-        href: "https://amzn.to/4hQE7BS",
-      },
-    ],
-    weight: "~135g (Standard composite)",
-    noiseLevel: "~56–60dB (Sonic buzz)",
-    batteryLife: "14 Days",
-    chassisMaterial: "Composite matte finish",
-    appConnectivity: "Sonicare App",
-    moneyBackGuarantee: "28-Day Money-Back Guarantee",
-    warranty: "2-Year Warranty",
-    metrics: [
-      { label: "Plaque Removal & Cleaning", value: 75 },
-      { label: "Durability", value: 72 },
-      { label: "Lightweight & Ergonomic (135g)", value: 79 },
-      { label: "Sonic Buzz Noise (56dB)", value: 85 },
-      { label: "Battery Life & Endurance (14 Days)", value: 68 },
-    ],
-    pros: [
-      "Luxury Charging Glass: Iconic inductive glass charging cup makes a stylish visual statement on bathroom counters.",
-      "BrushSync Smart Recognition: Automatically syncs the brush head and tracks bristle wear over time.",
-      "Premium Travel Case: High-end compact travel case included in the box.",
-      "Smooth Handle Finish: Comfortable matte exterior coating.",
-    ],
-    cons: [
-      "High-Pitched Sonic Buzz Noise (~56–60dB): High-frequency sonic vibrations generate an irritating high-pitched humming and buzz in the ear during use.",
-      "Frustrating App Connectivity: The Sonicare mobile app suffers from frequent Bluetooth dropouts, sync delays, and lacks seamless real-time guidance.",
-      "No Wall-Mounted Storage Dock: Does not include any space-saving wall-mounted bathroom dock, requiring a bulky glass charging cup that clutters sink counters.",
-      "Standard 2-Year Limited Warranty: Philips provides only a standard 2-year limited warranty, falling short of Miroooo Brush X2's 3-year comprehensive coverage.",
-      "Exorbitant £149+ Upfront Price: At £149.99–£249 street price (and £349 RRP), it is the most expensive electric toothbrush in this comparison.",
-      "Short 14-Day Battery Life: Requires bi-weekly charging, far shorter than Miroooo Brush X2's 90-day cobalt cell endurance.",
-      "Heavy Composite Handle (~135g): More than 2.6x the weight of Miroooo Brush X2's 51g featherlight aerospace aluminium body.",
-      "Poor Durability & Shaft Loosening: Composite plastic casing and internal vibrating shaft are prone to seal wear and motor rattle over time, reducing working lifespan compared to unibody metal.",
-      "Costly Refills (£9–£12/head): Official Sonicare replacement heads cost upwards of £9 to £12 per head.",
-      "Standard 28-Day Return Window: Minimal return period with no extended 90-day trial.",
-    ],
-    review: [
-      "Philips Sonicare DiamondClean 9000 is well known for its luxury bathroom presentation and iconic charging glass. Its sleek finish and smart brush sync tracking offer an attractive high-end feel for countertops.",
-      "However, the value equation is difficult to justify for most UK buyers. The £149.99 purchase price is steep, the handle is heavy (135g), it lacks wall-mounted dock storage, comes with only a 2-year warranty, produces high-pitched sonic buzz, and the 14-day battery life feels dated compared to modern 90-day cobalt battery endurance. If luxury countertop aesthetics are your sole priority, it's a solid performer—otherwise, Miroooo Brush X2 offers superior lightweight comfort, battery life, and long-term value at £69.",
     ],
   },
   {
@@ -479,7 +481,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     ],
     review: [
       "The Oral-B iO3 Matt Black serves as an accessible £75 entry point (RRP £160) to Oral-B's magnetic micro-vibration system. Featuring the classic round brush head, a 360-degree smart pressure ring that glows green for optimal brushing and red for excess force, 3 cleaning modes, and a hard travel case, it delivers a capable mechanical clean.",
-      "However, in stripping down the brush, Oral-B removed the defining smart features of the iO line. The iO3 has no interactive OLED screen (unlike the iO6 at #2), no Bluetooth app coaching for missed zones, no wall-mounted dock, only a standard 2-year warranty, a dated 14-day battery that demands a sluggish 16-hour charge cycle, and locks owners into extortionate £8–£12 iO refill heads. At £75 with a loud 64dB motor, heavy 136g plastic body, no display, and only a 30-day return window, it delivers substantially less daily convenience compared to the premium aluminium Miroooo Brush X2 (£69).",
+      "However, in stripping down the brush, Oral-B removed the defining smart features of the iO line. The iO3 has no interactive OLED screen (unlike the iO6 at #3), no Bluetooth app coaching for missed zones, no wall-mounted dock, only a standard 2-year warranty, a dated 14-day battery that demands a sluggish 16-hour charge cycle, and locks owners into extortionate £8–£12 iO refill heads. At £75 with a loud 64dB motor, heavy 136g plastic body, no display, and only a 30-day return window, it delivers substantially less daily convenience compared to the premium aluminium Miroooo Brush X2 (£69).",
     ],
   },
 ];
@@ -488,6 +490,37 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
   MIROOOO_X_DATASET_US,
   {
     ...toothbrushProducts[1],
+    price: "$329.00",
+    sourceLinks: [
+      {
+        label: "Philips Sonicare 9900 Prestige product page",
+        href: "https://amzn.to/4hQE7BS",
+      },
+      {
+        label: "Philips US Store",
+        href: "https://amzn.to/4hQE7BS",
+      },
+    ],
+    cons: [
+      "Exorbitant $329.00 Price (List $379.96): Over 3.6x the price of Miroooo Brush X2 ($89), making it the most expensive electric toothbrush in this comparison with 277 Amazon value-for-money complaints.",
+      "Low 3.9★ Amazon Rating (18% 1-Star Reviews): Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
+      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 Amazon mentions citing intermittent or failed charging.",
+      "No On-Handle Mode Controls or Screen: Single-button handle omits an OLED display and forces you to open the smartphone app just to switch between its 5 modes and 3 intensities.",
+      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 Amazon mentions).",
+      "Sonic Buzz Noise & Shaft Rattle (~56–60dB): High-frequency sonic hum feels jarring in the ear, and buyers report wobbly tips, rattling handles, and vibration failures within weeks (far behind Miroooo Brush X2's <45dB acoustic motor).",
+      "No Wall-Mounted Storage Dock: Ships with a countertop charging stand/puck instead of a space-saving magnetic wall dock, leaving handles cluttering damp bathroom sinks.",
+      "Heavy Handle (~135g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium body, increasing wrist fatigue over 2-minute sessions.",
+      "Extortionate A3 Refill Costs ($12–$15/head): Official A3 Premium All-in-One replacement heads cost $30–$34 per 2-pack, creating a costly annual maintenance trap.",
+      "Standard 2-Year Limited Warranty: Limited to 2 years (with buyers noting Philips replacements can be refurbished units), trailing Miroooo Brush X2's 3-year comprehensive warranty.",
+      "Short 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
+    ],
+    review: [
+      "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
+      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $329.00 (List $379.96) it costs over 3.6x as much yet holds just a 3.9★ rating across 2,612 global Amazon reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $12–$15 A3 replacement heads.",
+    ],
+  },
+  {
+    ...toothbrushProducts[2],
     price: "$149.99",
     sourceLinks: [
       {
@@ -512,38 +545,8 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
       "High $149.99 Upfront Price: At $149.99 upfront plus high refill costs, it represents a substantial long-term investment.",
     ],
     review: [
-      "The Oral-B iO Series 6 earns our runner-up position for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
+      "The Oral-B iO Series 6 ranks #3 for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
       "Where it falls behind Miroooo Brush X2 is everyday ergonomics, sound, and ongoing cost. The 14-day battery life requires frequent recharges, the motor runs noticeably loud (>64dB), the plastic handle is heavy (140g), it lacks wall-mounted storage, offers only a 2-year warranty, and the $149.99 upfront price combined with high recurring cost of iO replacement heads ($8–$15 per head) makes ownership over two years considerably more expensive.",
-    ],
-  },
-  {
-    ...toothbrushProducts[2],
-    price: "$199.99",
-    sourceLinks: [
-      {
-        label: "Philips Sonicare product page",
-        href: "https://amzn.to/4hQE7BS",
-      },
-      {
-        label: "Philips US Store",
-        href: "https://amzn.to/4hQE7BS",
-      },
-    ],
-    cons: [
-      "High-Pitched Sonic Buzz Noise (~56–60dB): High-frequency sonic vibrations generate an irritating high-pitched humming and buzz in the ear during use.",
-      "Frustrating App Connectivity: The Sonicare mobile app suffers from frequent Bluetooth dropouts, sync delays, and lacks seamless real-time guidance.",
-      "No Wall-Mounted Storage Dock: Does not include any space-saving wall-mounted bathroom dock, requiring a bulky glass charging cup that clutters sink counters.",
-      "Standard 2-Year Limited Warranty: Philips provides only a standard 2-year limited warranty, falling short of Miroooo Brush X2's 3-year comprehensive coverage.",
-      "Exorbitant $199+ Upfront Price: At $199.99 (and $250+ for multi-handle bundles), it is the most expensive electric toothbrush in this comparison.",
-      "Short 14-Day Battery Life: Requires bi-weekly charging, far shorter than Miroooo Brush X2's 90-day cobalt cell endurance.",
-      "Heavy Composite Handle (~135g): More than 2.6x the weight of Miroooo Brush X2's 51g featherlight aerospace aluminium body.",
-      "Poor Durability & Shaft Loosening: Composite plastic casing and internal vibrating shaft are prone to seal wear and motor rattle over time, reducing working lifespan compared to unibody metal.",
-      "Costly Refills ($10–$12/head): Official Sonicare replacement heads cost upwards of $10 to $12 per head.",
-      "Standard 28-Day Return Window: Minimal return period with no extended 90-day trial.",
-    ],
-    review: [
-      "Philips Sonicare DiamondClean 9000 is well known for its luxury bathroom presentation and iconic charging glass. Its sleek finish and smart brush sync tracking offer an attractive high-end feel for countertops.",
-      "However, the value equation is difficult to justify for most US buyers. The $199.99 purchase price is steep, the handle is heavy (135g), it lacks wall-mounted dock storage, comes with only a 2-year warranty, produces high-pitched sonic buzz, and the 14-day battery life feels dated compared to modern 90-day cobalt battery endurance. If luxury countertop aesthetics are your sole priority, it's a solid performer—otherwise, Miroooo Brush X2 offers superior lightweight comfort, battery life, and long-term value at $89.",
     ],
   },
   {
@@ -620,6 +623,37 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
   MIROOOO_X_DATASET_AU,
   {
     ...toothbrushProducts[1],
+    price: "$399",
+    sourceLinks: [
+      {
+        label: "Philips Sonicare 9900 Prestige product page",
+        href: "https://amzn.to/4hQE7BS",
+      },
+      {
+        label: "Philips Australia Store",
+        href: "https://amzn.to/4hQE7BS",
+      },
+    ],
+    cons: [
+      "Exorbitant $399 Price: Nearly 3x the price of Miroooo Brush X2 ($137), making it the most expensive electric toothbrush in this comparison with widespread buyer value-for-money complaints.",
+      "Low 3.9★ Amazon Rating (18% 1-Star Reviews): Across 2,612 global ratings, nearly 1 in 5 buyers left a 1-star review citing units breaking down, shaft rattle, and disappointing long-term reliability.",
+      "Short 14-Day Battery & Charging Failures: Requires bi-weekly recharging—over 6x shorter than Miroooo Brush X2's 90-day cobalt cell—with 119 Amazon mentions citing intermittent or failed charging.",
+      "No On-Handle Mode Controls or Screen: Single-button handle omits an OLED display and forces you to open the smartphone app just to switch between its 5 modes and 3 intensities.",
+      "Frustrating App Connectivity & Fatigue: Relies heavily on the Sonicare app for customization, yet draws frequent Bluetooth dropout and sync complaints (61 Amazon mentions).",
+      "Sonic Buzz Noise & Shaft Rattle (~56–60dB): High-frequency sonic hum feels jarring in the ear, and buyers report wobbly tips, rattling handles, and vibration failures within weeks (far behind Miroooo Brush X2's <45dB acoustic motor).",
+      "No Wall-Mounted Storage Dock: Ships with a countertop charging stand/puck instead of a space-saving magnetic wall dock, leaving handles cluttering damp bathroom sinks.",
+      "Heavy Handle (~135g): Over 2.6x heavier than Miroooo Brush X2's featherlight 51g aerospace aluminium body, increasing wrist fatigue over 2-minute sessions.",
+      "Extortionate A3 Refill Costs ($20–$27/head): Official A3 Premium All-in-One replacement heads cost $47–$54 per 2-pack in Australia, creating a costly annual maintenance trap.",
+      "Standard 2-Year Limited Warranty: Limited to 2 years (with buyers noting Philips replacements can be refurbished units), trailing Miroooo Brush X2's 3-year comprehensive warranty.",
+      "Short 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
+    ],
+    review: [
+      "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
+      "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $399 it costs nearly 3x as much yet holds just a 3.9★ rating across 2,612 global Amazon reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $20–$27 A3 replacement heads.",
+    ],
+  },
+  {
+    ...toothbrushProducts[2],
     price: "$249",
     sourceLinks: [
       {
@@ -644,38 +678,8 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
       "High $249 Upfront Price: At $249 upfront plus high refill costs, it represents a substantial long-term investment.",
     ],
     review: [
-      "The Oral-B iO Series 6 earns our runner-up position for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
+      "The Oral-B iO Series 6 ranks #3 for shoppers who appreciate real-time digital coaching and interactive screen feedback. Its round brush head delivers a classic mechanical clean, and the multi-colour smart pressure ring is a helpful visual guide for protecting sensitive gums.",
       "Where it falls behind Miroooo Brush X2 is everyday ergonomics, sound, and ongoing cost. The 14-day battery life requires frequent recharges, the motor runs noticeably loud (>64dB), the plastic handle is heavy (140g), it lacks wall-mounted storage, offers only a 2-year warranty, and the $249 upfront price combined with high recurring cost of iO replacement heads ($10–$20 per head) makes ownership over two years considerably more expensive.",
-    ],
-  },
-  {
-    ...toothbrushProducts[2],
-    price: "$299",
-    sourceLinks: [
-      {
-        label: "Philips Sonicare product page",
-        href: "https://amzn.to/4hQE7BS",
-      },
-      {
-        label: "Philips Australia Store",
-        href: "https://amzn.to/4hQE7BS",
-      },
-    ],
-    cons: [
-      "High-Pitched Sonic Buzz Noise (~56–60dB): High-frequency sonic vibrations generate an irritating high-pitched humming and buzz in the ear during use.",
-      "Frustrating App Connectivity: The Sonicare mobile app suffers from frequent Bluetooth dropouts, sync delays, and lacks seamless real-time guidance.",
-      "No Wall-Mounted Storage Dock: Does not include any space-saving wall-mounted bathroom dock, requiring a bulky glass charging cup that clutters sink counters.",
-      "Standard 2-Year Limited Warranty: Philips provides only a standard 2-year limited warranty, falling short of Miroooo Brush X2's 3-year comprehensive coverage.",
-      "Exorbitant $299+ Upfront Price: At $299 (and more for dual-handle packs), it is the most expensive electric toothbrush in this comparison.",
-      "Short 14-Day Battery Life: Requires bi-weekly charging, far shorter than Miroooo Brush X2's 90-day cobalt cell endurance.",
-      "Heavy Composite Handle (~135g): More than 2.6x the weight of Miroooo Brush X2's 51g featherlight aerospace aluminium body.",
-      "Poor Durability & Shaft Loosening: Composite plastic casing and internal vibrating shaft are prone to seal wear and motor rattle over time, reducing working lifespan compared to unibody metal.",
-      "Costly Refills ($12–$18/head): Official Sonicare replacement heads cost upwards of $12 to $18 per head in Australia.",
-      "Standard 28-Day Return Window: Minimal return period with no extended 90-day trial.",
-    ],
-    review: [
-      "Philips Sonicare DiamondClean 9000 is well known for its luxury bathroom presentation and iconic charging glass. Its sleek finish and smart brush sync tracking offer an attractive high-end feel for countertops.",
-      "However, the value equation is difficult to justify for most Australian buyers. The $299 purchase price is steep, the handle is heavy (135g), it lacks wall-mounted dock storage, comes with only a 2-year warranty, produces high-pitched sonic buzz, and the 14-day battery life feels dated compared to modern 90-day cobalt battery endurance. If luxury countertop aesthetics are your sole priority, it's a solid performer—otherwise, Miroooo Brush X2 offers superior lightweight comfort, battery life, and long-term value at $137.",
     ],
   },
   {

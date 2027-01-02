@@ -12817,3 +12817,55 @@ ext/image unconfigured host 500 error that was crashing the page.
   - `snyk_code_scan`: Not available in the active MCP toolset.
 - **Commit & Push Status**:
   - Staging and pushing the clean 5-file US + AU changeset (`toothbrushes.ts`, `toothbrushGuidesUS.ts`, `toothbrushGuidesAU.ts`, `ElectricToothbrushesAdvertorial.tsx`, `CONTEXT.md`) to `origin/main` per explicit user instruction.
+
+
+## 2027-01-02 — Swapped #2 Oral-B iO6 & #3 Philips Across All 42 Brush Pages & Upgraded Philips to Midnight Blue Sonicare 9900 Prestige (`B08YCVJKXV`)
+
+- **Date / Time**: 2027-01-02T09:35:00+05:30
+- **Repository & Domain**: `E:\1st YEAR DTU\New folder\trustpilotreview-shop` (`https://www.trustpilotreview.shop`)
+- **User Intent & Protected Scope**:
+  - Request: `"update your memory, take pull and on brush all pages exchange #2 oral b and #3 philips from each other on all page. after doing this chaneg #2 Philips 9000 with this 9900 and its pros and cons accordingly: https://www.amazon.com/dp/B08YCVJKXV?... See this one and use that dark blue variant only brush imaeg and change it every where u using phlips image with that, and you know already my way of breaking my competitor do in same way go through your all business, context, etc all knowledge and do it and push clean code on github after taking pull"`
+  - Protected Scope: Strictly all **42 electric toothbrush (brush) pages** (14 UK, 14 US, 14 AU) and their 5 shared toothbrush PNG/WebP assets. Zero edits to LED mask pages, hair dryer pages, grounding sheets, pillows, water flossers, hearing aids, Miroooo X2 prices/offers/outbound links, SURI Pro 2.0, Oral-B iO3, or any outside repository. Preserved Sahil's existing UK Amazon Associates link (`https://amzn.to/4hQE7BS`, `tag=trustrevews-21`) instead of inserting Bing's third-party `tag=bingshoppinga-20` parameter from the pasted shopping URL.
+- **Starting & Synchronized Git State**:
+  - Branch: `main` tracking `origin/main` (`https://github.com/naman-14113114/trustpilotreview-shop.git`).
+  - Starting local `HEAD`: `de2b9e8` (clean worktree, 1 commit behind `origin/main` at `15dc092`).
+  - Pulled via `git pull --ff-only`: fast-forwarded `de2b9e8..15dc092` (`chore(mask-pages): switch Christmas Extended to New Year Sale`).
+- **Source Data Verified Live from Amazon `B08YCVJKXV` (Midnight Blue `HX9990/12`, US ZIP `10001`)**:
+  - Title: `Philips Sonicare 9900 Prestige Electric Toothbrush, 1 Brush Head, Blue | SenseIQ Adaptive Protection, 15 Brush Settings, App Connected, Charging Travel Case, HX9990/12`
+  - US Price: **`$329.00`** (List `$379.96`, `-13%`) | UK Price: **`£199.99`** (RRP `£299.99`) | AU Price: **`$399`**
+  - A3 Premium All-in-One refill heads: US `$12–$15/head` (`$30–$34` 2-pack), UK `£10–£16/head` (`£24–£32` 2-pack), AU `$20–$27/head` (`$47–$54` 2-pack)
+  - Amazon Rating: **`3.9 / 5`** (`2,612` global ratings: `18%` 1-star reviews!).
+  - Verified `"Customers say"` complaints: reliability/units breaking down (`362`), value for money (`277`), battery/charging failures (`119`), app connectivity (`61`), noise (`55`), vibration/wobbly tip (`52`), plus Philips refurbished warranty replacements.
+  - Note: `B08YCZHTMB` in the pasted URL's `ref_` was the 6th pink/champagne swatch (`$329.96` / List `$399.99`), whereas `B08YCVJKXV` pre-selected **`Midnight Blue + 1 Brush Head`** (dark blue).
+- **Changed Image Assets (Standalone Dark Blue Cutout via `rembg` from Amazon `71kcWi1gdqL._AC_SL1500_.jpg`, Zero Box/Case/Puck, Stable Paths Preserved)**:
+  1. `apps/site/public/img/toothbrushes/philips-sonicare-comparison.png` (`600×600` RGBA, `h=519px`, `y=40..558` matching Oral-B iO6 & SURI cutouts).
+  2. `apps/site/public/img/toothbrushes/top-4-competitors-container-bar.png` & `.webp` (`1536×430`): swapped left two brushes -> Slot 1 (`cx=184`) = **Philips 9900 Midnight Blue**, Slot 2 (`cx=430`) = **Oral-B iO6 silver**, Slot 3 = SURI Pro 2.0, Slot 4 = Oral-B iO3.
+  3. `apps/site/public/img/toothbrushes/top-5-electric-toothbrushes-uk.png` & `.webp` (`1536×430`): patched left region (`x=140..480, y=70..365`) from updated bar without touching center `#1 Miroooo X2` card or shadow.
+- **Changed Source Files**:
+  1. `apps/site/src/data/toothbrushes.ts`:
+     - Swapped `#2` and `#3` across `toothbrushProducts` (UK), `toothbrushProductsUS` (US), and `toothbrushProductsAU` (AU): `#2 Philips Sonicare 9900 Prestige Electric Toothbrush` (`rating: 4.3`, `grade: "A-"`, `badge: "Runner Up"`, 4 pros + 11 fact-backed cons, localized prices/refills) and `#3 Oral-B iO Series 6 Electric Toothbrush` (`rating: 4.1`, `grade: "B+"`, `badge: "Premium Oscillating"`, `"ranks #3"`).
+     - Updated `#5 Oral-B iO3` review cross-reference `(unlike the iO6 at #2)` -> `(unlike the iO6 at #3)`.
+  2. `apps/site/src/data/toothbrushGuides.ts`:
+     - Fixed array-index swaps (`miroooo-vs-oral-b-io6` -> `toothbrushProducts[2]`, `miroooo-vs-philips-sonicare` -> `toothbrushProducts[1]`).
+     - Upgraded all Philips `miroooo-vs-philips-sonicare` copy, comparison rows, Dr. Olivia verdict, buyer blocks, and FAQs from DiamondClean 9000 / charging glass / `£149.99` to **Philips Sonicare 9900 Prestige (Midnight Blue, HX9990/12)** / `£199.99` / RRP `£299.99` / `£10–£16` A3 heads / `over £130` savings / `3.9★` (`18%` 1-star) complaints.
+     - Updated price-range strings in lightweight and review guides (`£85 – £199.99`).
+  3. `apps/site/src/data/toothbrushGuidesUS.ts` & `apps/site/src/data/toothbrushGuidesAU.ts`:
+     - **Bug prevented**: Battle-page lookup previously used `ukGuide.products[1].rank` (which is overridden to `2` on every 2-way VS page!). Switched lookup to match by `product.name` (fallback `brand`), keeping `rank: 2` strictly on the 2-way card.
+     - Updated `transformUS()` and `transformAU()` with longest-match-first rules for `£199.99` -> `$329.00` / `$399`, `RRP £299.99` -> `List $379.96` / `RRP $399+`, `£10–£16` -> `$12–$15` / `$20–$27`, `£24–£32` -> `$30–$34` / `$47–$54`, and accurate savings (`over $240` US, `over $260` AU).
+  4. `apps/site/src/features/electric-toothbrushes/ElectricToothbrushesAdvertorial.tsx`:
+     - Swapped `#2` and `#3` in `TOP_5_COMPARISON_PRODUCTS_{UK,US,AU}` (`Philips 9900`, `£199.99` / `$329.00` / `$399`, `rating: 4.3`, `travelCase: true`, `moneyBackTrial: "30-Day Guarantee"`; `Oral-B iO6`, `rank: 3`, `rating: 4.1`).
+  5. `apps/site/src/app/best-electric-toothbrush-{uk,us,au}-2026/page.tsx`:
+     - Updated keyword `"philips sonicare diamondclean 9000"` -> `"philips sonicare 9900 prestige"`.
+- **Mistakes Caught & Notes**:
+  - Initial PowerShell `python -c` audit failed due to shell quoting; moved audit to scratch script `audit_42_brush.py`.
+  - Minor observations logged (not expanded outside scope): (1) AU table subtitle says `"Australian's"` (pre-existing); (2) on 2-way `miroooo-vs-oral-b-io6*` pages, Oral-B's inherited review paragraph mentions `"ranks #3"` (accurate for the Top 5 guide); (3) `#4` ribbon slightly touches `"S"` in `"SURI"` on `390px` mobile (pre-existing); (4) `snyk_code_scan` is not available in the active MCP toolset.
+- **Verification Executed**:
+  - Stale ref scan (`DiamondClean 9000`, `Philips Sonicare 9000`, `Philips 9000`, `charging glass`, `iO6 at #2`): **0 matches**.
+  - `pnpm --filter @trustpilotreview/site typecheck`: **PASS** (`0` errors).
+  - `pnpm --filter @trustpilotreview/site lint`: **PASS** (`0` errors).
+  - `pnpm verify:parity`: **PASS** (Exit Code `0`).
+  - `pnpm --filter @trustpilotreview/site exec next build --webpack`: **PASS** (`130/130` static routes).
+  - Built HTML audit across **42/42** brush pages (`audit_42_brush.py`): **UK 14/14, US 14/14, AU 14/14 — 0 FAIL**, exact card orders, exact 2-way VS competitors, exact comparison table order, zero `£` leaks in US/AU, zero mojibake.
+  - Browser QA (`fd49044e-7051-4a54-8798-c99323c628e1`) on local `http://localhost:3051` (`1440×900` & `390×844`): HTTP `200` on all 5 sampled pages (`/best-electric-toothbrush-uk-2026`, `-us-2026`, `-au-2026`, `/miroooo-vs-philips-sonicare-us`, `/miroooo-vs-oral-b-io6-us`), verified hero banner order, dark blue Midnight Blue cutout, `#2`/`#3` cards, comparison table, `0` first-party console errors, `0` mobile overflow. Host-verified screenshot: `final_step_29.png`. Local server cleanly stopped.
+- **Commit & Push Status**:
+  - Staging and pushing the clean changeset (`13` modified files + `CONTEXT.md`) to `origin/main` per explicit user instruction.

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "miroooo brush x2",
     "miroooo brush x",
     "oral b io series 6 review",
-    "philips sonicare diamondclean 9000",
+    "philips sonicare 9900 prestige",
     "suri pro 2.0 review",
     "suri pro 2.0 electric toothbrush",
     "oral b io3 review",

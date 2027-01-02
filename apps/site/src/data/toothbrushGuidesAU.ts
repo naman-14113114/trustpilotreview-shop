@@ -76,8 +76,15 @@ function transformAU(text: string): string {
       /For less than the £75 entry model, Miroooo Brush X2 \(£69\)/g,
       "For just $18 more than the $119 entry model, Miroooo Brush X2 ($137)",
     )
-    .replace(/over £150 in upfront savings/g, "over $160 in upfront savings")
-    .replace(/saves over £150 upfront/g, "saves over $160 upfront")
+    .replace(/over £130 in upfront savings/g, "over $260 in upfront savings")
+    .replace(/saves over £130 upfront/g, "saves over $260 upfront")
+    .replace(/for over £130 less/g, "for over $260 less")
+    .replace(/over £150 in upfront savings/g, "over $260 in upfront savings")
+    .replace(/saves over £150 upfront/g, "saves over $260 upfront")
+    .replace(/£10–£16 per A3 All-in-One head \(£24–£32 per 2-pack\)/g, "$20–$27 per A3 All-in-One head ($47–$54 per 2-pack)")
+    .replace(/£10–£16/g, "$20–$27")
+    .replace(/£24–£32/g, "$47–$54")
+    .replace(/RRP £299\.99/g, "RRP $399+")
     .replace(/£14\.99 per 2-pack/g, "$40–$45 per 3-pack")
     .replace(/£14\.99 for 2 heads/g, "$40–$45 for 3 heads")
     .replace(/£8–£12 per iO replacement head \(£32–£48\/year\)/g, "$10–$20 per iO replacement head ($40–$80/year)")
@@ -90,8 +97,10 @@ function transformAU(text: string): string {
     .replace(/£30 to £50 every year/g, "$40 to $80 every year")
     .replace(/~£3\/head/g, "~$9.50/head")
     .replace(/£10\/head/g, "$10–$20/head")
-    .replace(/£85 – £149\.99/g, "$150 – $299")
-    .replace(/£85 to £149 base price with £20–£40 add-on accessories/g, "$150 to $299 base price with $35–$75 add-on accessories")
+    .replace(/£85 – £199\.99/g, "$150 – $399")
+    .replace(/£85 to £199\.99 base price with £20–£40 add-on accessories/g, "$150 to $399 base price with $35–$75 add-on accessories")
+    .replace(/£85 – £149\.99/g, "$150 – $399")
+    .replace(/£85 to £149 base price with £20–£40 add-on accessories/g, "$150 to $399 base price with $35–$75 add-on accessories")
     .replace(/£20–£40 add-on/g, "$35–$75 add-on")
     .replace(/£20\+ add-on/g, "$35+ add-on")
     .replace(/RRP £349/g, "RRP $399+")
@@ -99,11 +108,11 @@ function transformAU(text: string): string {
     // Individual prices
     .replace(/£69/g, "$137")
     .replace(/£139/g, "$274")
-    .replace(/£189\.99/g, "$299")
-    .replace(/£199\.99/g, "$299")
-    .replace(/£149\.99/g, "$299")
-    .replace(/£149\+/g, "$299+")
-    .replace(/£149/g, "$299")
+    .replace(/£199\.99/g, "$399")
+    .replace(/£189\.99/g, "$399")
+    .replace(/£149\.99/g, "$399")
+    .replace(/£149\+/g, "$399+")
+    .replace(/£149/g, "$399")
     .replace(/£150\+/g, "$299+")
     .replace(/£129\.99/g, "$249")
     .replace(/£119\.99/g, "$249")
@@ -151,10 +160,11 @@ export const toothbrushGuidesAU = Object.entries(toothbrushGuides).reduce(
     let products: ToothbrushGuideProduct[];
 
     if (isBattle) {
-      const compRank = ukGuide.products[1]?.rank ?? 2;
+      const compName = ukGuide.products[1]?.name ?? "";
       const compProduct =
-        toothbrushProductsAU.find((p) => p.rank === compRank) ||
-        toothbrushProductsAU[compRank - 1];
+        toothbrushProductsAU.find((p) => p.name === compName) ||
+        toothbrushProductsAU.find((p) => p.brand === ukGuide.products[1]?.brand && p.rank !== 1) ||
+        toothbrushProductsAU[1];
 
       products = [
         {
@@ -165,6 +175,7 @@ export const toothbrushGuidesAU = Object.entries(toothbrushGuides).reduce(
         },
         {
           ...compProduct,
+          rank: 2,
           isWinner: false,
           bestFor: transformAU(ukGuide.products[1]?.bestFor || ""),
           watchouts: ukGuide.products[1]?.watchouts?.map(transformAU),
