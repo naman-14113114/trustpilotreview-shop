@@ -259,10 +259,10 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
   MIROOOO_X_DATASET,
   {
     rank: 2,
-    name: "Philips Sonicare 9900 Prestige Electric Toothbrush",
+    name: "Philips Sonicare 9900",
     brand: "Philips Sonicare",
     image: "/img/toothbrushes/philips-sonicare-comparison.png",
-    imageAlt: "Philips Sonicare 9900 Prestige Midnight Blue Electric Toothbrush with A3 Premium All-in-One Head",
+    imageAlt: "Philips Sonicare 9900 with A3 Premium All-in-One Head",
     price: "£199.99",
     rating: 4.3,
     ratingLabel: "Editorial rating",
@@ -272,7 +272,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
     ctaLabel: "Shop Now",
     sourceLinks: [
       {
-        label: "Philips Sonicare 9900 Prestige product page",
+        label: "Philips Sonicare 9900 product page",
         href: "https://amzn.to/4hQE7BS",
       },
       {
@@ -298,7 +298,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
       "SenseIQ Adaptive Technology: Sensors monitor brushing pressure, motion, and coverage up to 100 times per second, automatically reducing intensity if you press too hard.",
       "A3 Premium All-in-One Head: Angled bristle design targets plaque, gum care, and surface stains with up to 62,000 bristle movements per minute.",
       "USB Charging Travel Case: Includes a slim vegan-leather travel case that recharges the brush via USB on the go.",
-      "Seamless Midnight Blue Handle: Sleek unibody finish with a subtle base pressure light ring and offline session sync to the Sonicare app.",
+      "Seamless Unibody Handle: Sleek unibody finish with a subtle base pressure light ring and offline session sync to the Sonicare app.",
     ],
     cons: [
       "Exorbitant £199.99 Price (RRP £299.99): Nearly 3x the price of Miroooo Brush X2 (£69), making it the most expensive electric toothbrush in this comparison with widespread buyer value-for-money complaints.",
@@ -314,7 +314,7 @@ export const toothbrushProducts: RankedToothbrushProduct[] = [
       "Short 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
-      "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
+      "Before 2025, before Miroooo arrived, the Philips Sonicare 9900 was our #1 pick as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
       "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At £199.99 (RRP £299.99) it costs nearly 3x as much yet holds a 4.3★ rating across 2,612 global reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey £10–£16 A3 replacement heads.",
     ],
   },
@@ -507,7 +507,7 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
     ctaUrl: "https://link.amazon/B09dvxR55",
     sourceLinks: [
       {
-        label: "Philips Sonicare 9900 Prestige product page",
+        label: "Philips Sonicare 9900 product page",
         href: "https://link.amazon/B09dvxR55",
       },
       {
@@ -529,7 +529,7 @@ export const toothbrushProductsUS: RankedToothbrushProduct[] = [
       "Short 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
-      "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
+      "Before 2025, before Miroooo arrived, the Philips Sonicare 9900 was our #1 pick as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
       "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $329.00 (List $379.96) it costs over 3.6x as much yet holds a 4.3★ rating across 2,612 global reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $12–$15 A3 replacement heads.",
     ],
   },
@@ -671,7 +671,7 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
     price: "$399",
     sourceLinks: [
       {
-        label: "Philips Sonicare 9900 Prestige product page",
+        label: "Philips Sonicare 9900 product page",
         href: "https://amzn.to/4hQE7BS",
       },
       {
@@ -693,7 +693,7 @@ export const toothbrushProductsAU: RankedToothbrushProduct[] = [
       "Short 30-Day Return Window: Lacks extended 90-day risk-free home trial protection.",
     ],
     review: [
-      "The Philips Sonicare 9900 Prestige (Midnight Blue) earns our #2 spot as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
+      "Before 2025, before Miroooo arrived, the Philips Sonicare 9900 was our #1 pick as Philips' flagship smart sonic brush. Its SenseIQ sensors monitor pressure, motion, and coverage up to 100 times per second and automatically dial back intensity when you press too hard, paired with the angled A3 All-in-One brush head and a compact USB charging travel case.",
       "Where it falls sharply behind Miroooo Brush X2 is everyday value and long-term reliability. At $399 it costs nearly 3x as much yet holds a 4.3★ rating across 2,612 global reviews—with 18% 1-star complaints citing charging failures, shaft rattle, and early breakdowns. It has no on-handle screen or dedicated mode button (forcing app reliance), still delivers only 14 days of battery life, lacks a wall-mounted storage dock, weighs ~135g, offers only a 2-year warranty, and locks buyers into pricey $20–$27 A3 replacement heads.",
     ],
   },

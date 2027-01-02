@@ -937,7 +937,7 @@ const TOP_5_COMPARISON_PRODUCTS_UK: ComparisonTableProduct[] = [
   },
   {
     rank: 2,
-    name: "Philips Sonicare 9900 Prestige",
+    name: "Philips Sonicare 9900",
     shortName: "Philips 9900",
     image: "/img/toothbrushes/philips-sonicare-comparison.png",
     price: "£199.99",
@@ -1031,7 +1031,7 @@ const TOP_5_COMPARISON_PRODUCTS_US: ComparisonTableProduct[] = [
   },
   {
     rank: 2,
-    name: "Philips Sonicare 9900 Prestige",
+    name: "Philips Sonicare 9900",
     shortName: "Philips 9900",
     image: "/img/toothbrushes/philips-sonicare-comparison.png",
     price: "$329.00",
@@ -1125,7 +1125,7 @@ const TOP_5_COMPARISON_PRODUCTS_AU: ComparisonTableProduct[] = [
   },
   {
     rank: 2,
-    name: "Philips Sonicare 9900 Prestige",
+    name: "Philips Sonicare 9900",
     shortName: "Philips 9900",
     image: "/img/toothbrushes/philips-sonicare-comparison.png",
     price: "$399",
