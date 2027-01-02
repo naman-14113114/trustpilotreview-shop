@@ -108,7 +108,7 @@ function transformUS(text: string): string {
     .replace(/RRP £160/g, "MSRP $89.99")
     // Individual prices
     .replace(/£69/g, "$89")
-    .replace(/£139/g, "$178")
+    .replace(/£139/g, "$179")
     .replace(/£199\.99/g, "$329.00")
     .replace(/£189\.99/g, "$329.00")
     .replace(/£179\.99/g, "$215.00")
@@ -134,7 +134,19 @@ function transformUS(text: string): string {
     .replace(/\bNHS\b/g, "ADA")
     .replace(/United Kingdom/g, "United States")
     .replace(/high-street/gi, "retail")
-    .replace(/high street/gi, "retail");
+    .replace(/high street/gi, "retail")
+    // US English spelling normalization
+    .replace(/\bAluminium\b/g, "Aluminum")
+    .replace(/\baluminium\b/g, "aluminum")
+    .replace(/\bMould\b/g, "Mold")
+    .replace(/\bmould\b/g, "mold")
+    .replace(/\bColour\b/g, "Color")
+    .replace(/\bcolour\b/g, "color")
+    .replace(/\bCentre\b/g, "Center")
+    .replace(/\bcentre\b/g, "center")
+    .replace(/\bTravelling\b/g, "Traveling")
+    .replace(/\btravelling\b/g, "traveling")
+    .replace(/acoustic motor/gi, "quiet motor");
 }
 
 const UK_TO_US_SLUGS: Record<ToothbrushGuideSlug, ToothbrushGuideSlugUS> = {

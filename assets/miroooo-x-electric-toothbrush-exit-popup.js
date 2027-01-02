@@ -89,7 +89,7 @@
 
   var offerPriceText = "£69 instead of £139";
   if (window.location.pathname.indexOf("-us") !== -1) {
-    offerPriceText = "$89 instead of $178";
+    offerPriceText = "$89 instead of $179";
   } else if (window.location.pathname.indexOf("-au") !== -1) {
     offerPriceText = "$137 instead of $274";
   }

@@ -41,7 +41,7 @@ const defaultEvaluationCriteria = [
   "Lightweight ergonomic handling",
   "Long battery life & USB-C charging",
   "Travel friendly with protective travel case",
-  "Whisper-quiet acoustic motor sound",
+  "Whisper-quiet motor (<45dB)",
   "Precision 3D contour brush head quality",
   "100% mould-resistant aerospace aluminium & IPX7 waterproof",
   "Affordable long-term replacement brush heads",
@@ -211,9 +211,11 @@ function EvaluationCriteria({
     "Lightweight ergonomic handling",
     "Long battery life & USB-C charging",
     "Travel friendly with protective travel case",
-    "Whisper-quiet acoustic motor sound",
+    "Whisper-quiet motor (<45dB)",
     "Precision 3D contour brush head quality",
-    "100% mould-resistant aerospace aluminium & IPX7 waterproof",
+    market === "us"
+      ? "100% mold-resistant aerospace aluminum & IPX7 waterproof"
+      : "100% mould-resistant aerospace aluminium & IPX7 waterproof",
     "Affordable long-term replacement brush heads",
     market === "us"
       ? "Verified US customer reviews & 90-day money-back guarantee"
@@ -356,23 +358,24 @@ function PackagePanel({
 
       <div className="relative z-10">
         <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4 border border-blue-200">
-          <span className="text-lg">🎁</span> Free Gifts Included
+          <span className="text-lg">🎁</span> 3 Free Gifts Included
         </div>
 
         <h4 className="font-extrabold text-2xl md:text-3xl text-gray-900 mb-4 leading-tight">
-          Free Gifts Included in{" "}
+          3 Free Gifts Included in{" "}
           <span className="text-blue-600 bg-blue-100 px-2 rounded-md inline-block transform -rotate-1">
             Your Package ({giftValues.total})
           </span>
         </h4>
 
         <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-8">
-          While doing our research, we found that Miroooo is currently running a{" "}
+          A few times a year, Miroooo runs a special sale where they bundle 3
+          free gifts with every brush — and right now their{" "}
           <strong className="font-extrabold text-slate-900 bg-amber-100 text-amber-950 px-2 py-0.5 rounded border border-amber-300 inline-block">
             New Year Extended
           </strong>{" "}
-          where you can get these premium accessories bundled for free with
-          every Miroooo Brush X2 order.
+          sale is live, so you get all 3 premium accessories free with every
+          Miroooo Brush X2 order.
         </p>
 
         <div className="grid grid-cols-3 gap-2 sm:gap-6 mb-8">
@@ -392,7 +395,11 @@ function PackagePanel({
             >
               <img
                 src="/img/toothbrushes/miroooo-brush-x2-luxury-travel-case-gift.webp"
-                alt="Miroooo Brush X2 Luxury Aluminium Travel Case"
+                alt={
+                  market === "us"
+                    ? "Miroooo Brush X2 Luxury Aluminum Travel Case"
+                    : "Miroooo Brush X2 Luxury Aluminium Travel Case"
+                }
                 loading="lazy"
                 decoding="async"
                 className="w-full aspect-square object-cover"
@@ -556,7 +563,7 @@ function ProductCard({
                   alt={
                     product.imageAlt ||
                     (isMiroooo
-                      ? `Miroooo Brush X2 Sonic Electric Toothbrush with Precision Bristle Heads & 45° Bass Sweep - #1 Best Electric Toothbrush ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} 2026`
+                      ? `Miroooo Brush X2 Sonic Electric Toothbrush with Smart Pressure Sensor - #1 Best Electric Toothbrush ${market === "us" ? "US" : market === "au" ? "AU" : "UK"} 2026`
                       : product.name)
                   }
                   loading={isMiroooo ? "eager" : "lazy"}
@@ -1009,14 +1016,14 @@ const TOP_5_COMPARISON_PRODUCTS_US: ComparisonTableProduct[] = [
     shortName: "Miroooo X2",
     image: "/img/toothbrushes/miroooo-brush-x2-electric-toothbrush-banner.webp",
     price: "$89",
-    originalPrice: "$178",
+    originalPrice: "$179",
     rating: 4.9,
     weight: "51g",
     batteryLife: "90 Days",
     travelCase: true,
     wallMount: true,
     appTracking: true,
-    chassisMaterial: "Aluminium Alloy",
+    chassisMaterial: "Aluminum Alloy",
     freeHeads: true,
     noiseLevel: "<45dB",
     moneyBackTrial: "90-Day Money-Back",
@@ -1415,7 +1422,7 @@ export default function ElectricToothbrushesAdvertorial({
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-24 md:pb-0">
       <Script
-        src="/assets/miroooo-x-electric-toothbrush-exit-popup.js?v=20270102-01"
+        src="/assets/miroooo-x-electric-toothbrush-exit-popup.js?v=20270102-02"
         strategy="afterInteractive"
       />
       {/* Header / Hero */}
